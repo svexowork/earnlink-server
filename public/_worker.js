@@ -28,7 +28,7 @@ export default{async fetch(req,env){
   const idToken=(req.headers.get("authorization")||"").slice(7);
   const lk=await(await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+API_KEY,{method:"POST",headers:{"content-type":"application/json",referer:url.origin+"/"},body:JSON.stringify({idToken})})).json();
   const me=lk.users?.[0];if(!me||me.disabled){console.error("token",lk.error?.message);return out({err:"server"},401)}
-  const uid=me.localId,{action,li,tk}=await req.json(),day=Math.floor((Date.now()+20700000)/864e5);
+  const uid=me.localId,{action,li,tk,task}=await req.json(),day=Math.floor((Date.now()+20700000)/864e5);
 
   const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT),auth="Bearer "+await token(sa);
   const root=`projects/${sa.project_id}/databases/(default)/documents`,base="https://firestore.googleapis.com/v1/";
@@ -40,6 +40,18 @@ export default{async fetch(req,env){
 
   const [u,st]=await Promise.all([get("users/"+uid),get("settings/main")]),S=st||{};
   if(!u||(u.banActive&&(!u.banUntil||u.banUntil>Date.now())))return out({err:"ban"});
+  // Telegram task: थिच्ने बित्तिकै पोइन्ट, एक खाताले एक पटक मात्र
+  if(action==="task"){
+   if(S.ft?.task===false||!/^[A-Za-z0-9_-]{1,60}$/.test(task||""))return out({err:"off"});
+   const k=await get("manualTasks/"+task);
+   if(!k||!k.active||k.auto!==true||!/^https:\/\/t\.me\//.test(k.url||"")||!Number.isInteger(k.reward)||k.reward<1)return out({err:"off"});
+   const path=`taskSubmissions/${uid}_${task}`;
+   if(await get(path))return out({err:"done"});
+   await call(root+":commit",{writes:[
+    {update:{name:`${root}/${path}`,fields:fields({uid,taskId:task,status:"approved",reward:k.reward,auto:true,submittedAt:new Date()})},currentDocument:{exists:false}},
+    {transform:{document:`${root}/users/${uid}`,fieldTransforms:[{fieldPath:"points",increment:enc(k.reward)}]}}]});
+   return out({ok:k.reward});
+  }
   if(S.ft?.link===false)return out({err:"off"});
   const max=S.dayMax||5,mine=t=>query("claims",{uid,day},t);
 

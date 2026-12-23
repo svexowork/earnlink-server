@@ -138,7 +138,7 @@ select option{background:#14122a;color:#fff}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,writeBatch,runTransaction,query,orderBy,limit,onSnapshot,increment,where,serverTimestamp,deleteField} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,writeBatch,runTransaction,query,orderBy,limit,onSnapshot,increment,where,serverTimestamp,deleteField,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ===== यहाँ आफ्नो Firebase config हाल्नुहोस् (index.html जस्तै नै) ===== */
 const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
@@ -161,7 +161,8 @@ const num=t=>`<text x="12" y="15.8" text-anchor="middle" font-size="10.5" font-w
 const bimg=(k,title,z)=>S.badgeStyle!=="simple"&&window.BIMG?.[k]?`<img src="${window.BIMG[k]}" width="${Math.round(z*1.25)}" height="${Math.round(z*1.25)}" alt="${title}" title="${title}" style="border-radius:22%;vertical-align:-.3em;flex:0 0 auto">`:"";
 const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:n<7?14:18),"Prime "+n,z);
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.200 1.600v3.200c0 2.800-1.900 4.600-4.200 5.600-2.300-1-4.200-2.800-4.200-5.600V8.400z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.200l6 3.800-6 3.800z" fill="#fff"/>':'<path d="M8.600 8.500h6.800l2 2.700-5.400 5.600-5.400-5.600z" fill="#fff"/>'),TAGS[k][0],z):"";
-let BD={},GF=[],LG={};
+let BD={},GF=[],LG={},TK=[],TSB=[],SO={},NS={name:"",url:""},TF={title:"",url:"",pts:"20"};
+const isTg=u=>/^https:\/\/t\.me\/[\w+\/\-]+$/.test(u||"");
 const BDEF={...(window.BIMG||{})},LOGO0=LOGO;
 const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const ic=document.querySelector('link[rel="icon"]');if(ic)ic.href=LOGO};
 const LOGOS=["logo",1,2,3,4,5,6,7,8,"mod","creator","vip"];
@@ -173,6 +174,17 @@ async function setLogo(k,f){try{const im=await createImageBitmap(f),m=Math.min(i
   if(u.length>70000)return toast("यो फोटो धेरै ठूलो भयो, अर्को छान्नुहोस्");
   await setDoc(doc(db,"settings","badges"),{[k]:u},{merge:true});toast("✓ लोगो बदलियो")}catch(x){toast("Error: "+(x.code||x.message))}}
 /* Gift अनुरोध */
+function taskTab(){const on=S.ft?.task!==false;
+ return `<div class="card"><div class="row"><h2 style="margin:0">✈️ Telegram tasks</h2><button class="btn s ${on?"g":"r"}" data-ft="task">${on?"ON":"OFF"}</button></div><label>काम को नाम</label><input data-tf="title" maxlength="60" value="${esc(TF.title)}" placeholder="हाम्रो Telegram च्यानल join गर्नुहोस्"><label>Telegram link</label><input data-tf="url" value="${esc(TF.url)}" autocapitalize="none" placeholder="https://t.me/yourchannel"><label>कति पोइन्ट</label><input data-tf="pts" inputmode="numeric" value="${esc(TF.pts)}"><button class="btn w" id="tkadd">Task थप्नुहोस्</button>
+ ${TK.map(k=>`<div class="it"><b>${esc(k.title)}</b> • ${esc(k.reward)} ⭐<div class="mu">${esc(k.url)}</div><div class="acts"><button class="btn s ${k.active?"g":"r"}" data-tkon="${esc(k.id)}">${k.active?"ON":"OFF"}</button><button class="btn s o" data-tkdel="${esc(k.id)}">Delete</button><button class="btn s o" data-tkauto="${esc(k.id)}">${k.auto?"⚡ थिच्ने बित्तिकै":"✋ जाँचेर"}</button></div></div>`).join("")}</div>
+ <div class="card"><h2>जाँच्न बाँकी (${TSB.length})</h2><p class="mu">Telegram च्यानलको member सूचीमा username छ कि हेरेर मात्र Approve गर्नुहोस्।</p>${TSB.map(x=>{const u=U.find(y=>y.id==x.uid),k=TK.find(y=>y.id==x.taskId);return `<div class="it"><b>${esc(u?.name||"—")}</b> • ${esc(k?.title||"(मेटिएको task)")} • ${esc(k?.reward||0)} ⭐<div class="mu">${esc(x.proof)} • ${esc(u?.email||"")}</div><div class="acts"><button class="btn g s" data-tsa="${esc(x.id)}">Approve ✓</button><button class="btn r s" data-tsr="${esc(x.id)}">Reject</button></div></div>`}).join("")||`<p class="mu">केही छैन</p>`}</div>
+ <div class="card"><h2>▶️ YouTube / TikTok बटन</h2><p class="mu">पोइन्ट बिनाको link बटन। जति पनि थप्न मिल्छ।</p>${sList().map((x,i)=>`<div class="it"><b>${esc(x.name||"(नाम छैन)")}</b><div class="mu">${esc(x.url)}</div><div class="acts"><button class="btn s ${x.on?"g":"r"}" data-soon="${i}">${x.on?"ON":"OFF"}</button><button class="btn s o" data-sodel="${i}">Delete</button></div></div>`).join("")}<label>बटनको नाम</label><input data-so="name" maxlength="40" value="${esc(NS.name)}"><label>Link</label><input data-so="url" value="${esc(NS.url)}" autocapitalize="none" placeholder="https://www.youtube.com/@..."><button class="btn w" id="soadd">बटन थप्नुहोस्</button></div>`}
+const sList=()=>Array.isArray(SO.list)?SO.list:[["yt","YouTube"],["tt","TikTok"]].filter(([k])=>SO[k]).map(([k,n])=>({name:n,url:SO[k],on:!!SO[k+"On"]}));
+const saveSocial=list=>setDoc(doc(db,"settings","social"),{list});
+const taskDo=(id,ok)=>ok?runTransaction(db,async tx=>{const r=doc(db,"taskSubmissions",id),x=await tx.get(r);if(!x.exists()||x.data().status!=="pending")throw Error("Already processed");const d=x.data();
+  if(id!==d.uid+"_"+d.taskId)throw Error("Duplicate / गलत अनुरोध, Reject गर्नुहोस्");
+  const k=await tx.get(doc(db,"manualTasks",d.taskId)),ur=doc(db,"users",d.uid),u=await tx.get(ur),n=Number(k.exists()?k.data().reward:NaN);
+  if(!u.exists()||!Number.isInteger(n)||n<0)throw Error("Task or user missing");tx.update(ur,{points:increment(n)});tx.update(r,{status:"approved",approvedAt:serverTimestamp(),approvedBy:user.uid,reward:n})}):deleteDoc(doc(db,"taskSubmissions",id));
 const giftCard=()=>`<div class="card"><h2>🎁 Gift requests (${GF.length})</h2>${GF.map(g=>{const u=U.find(y=>y.id==g.fromUid);return `<div class="it"><b>${esc(g.fromName)} → ${esc(g.toName)}</b><div class="mu">UID ${esc(g.toPublicUid)} • ${esc(g.amount)} ⭐ • पठाउनेसँग ${esc(u?u.points||0:"?")} ⭐</div><div class="mu">${esc(u?u.email||"":"")}</div><div class="acts"><button class="btn g s" data-ga="${esc(g.id)}">Approve ✓</button><button class="btn r s" data-gr="${esc(g.id)}">Reject</button></div></div>`}).join("")||`<p class="mu">No pending gifts</p>`}</div>`;
 const giftDo=(id,ok)=>runTransaction(db,async tx=>{const r=doc(db,"transferRequests",id),s=await tx.get(r);if(!s.exists()||s.data().status!=="pending")throw Error("Already processed");const d=s.data();
   if(!ok){tx.update(r,{status:"rejected",reviewedAt:serverTimestamp(),reviewedBy:user.uid});return}
@@ -248,6 +260,9 @@ onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];gotS=gotK=dlInit=fa
     onSnapshot(query(collection(db,"rdm"),orderBy("at","desc"),limit(1000)),s=>{RD=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
     onSnapshot(collection(db,"badges"),s=>{BD={};s.docs.forEach(d=>BD[d.id]=d.data());draw()},er),
     onSnapshot(query(collection(db,"transferRequests"),where("status","==","pending")),s=>{GF=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(collection(db,"manualTasks"),s=>{TK=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(query(collection(db,"taskSubmissions"),where("status","==","pending")),s=>{TSB=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(doc(db,"settings","social"),s=>{SO=s.data()||{};draw()},er),
     onSnapshot(doc(db,"settings","badges"),s=>{LG=s.data()||{};setLogos(LG);draw()},er),
     onSnapshot(collection(db,"msgs"),s=>{MG={};s.docs.forEach(d=>MG[d.id]=d.data());draw()},er),
     onSnapshot(collection(db,"users"),s=>{U=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
@@ -267,10 +282,10 @@ const contactLine=u=>{if(!u)return"";const w=String(u.wa||"").replace(/\D/g,""),
 
 function draw(f){const A=$("#app");
   if(!user){A.innerHTML=`<div class="card" style="margin-top:60px;text-align:center"><img class="lgb" src="${LOGO}" alt=""><h1>EarnLink Admin</h1>${msg?`<p style="color:var(--er)">${esc(msg)}</p>`:""}<button class="btn w" id="gl" style="margin-top:14px">Sign in with Google</button><p class="mu">Admin: ${esc(ADMIN)}</p></div>`;return}
-  if(!f&&(at=="set"||at=="codes")&&document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(!f&&(at=="set"||at=="codes"||at=="task")&&document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(document.activeElement&&document.activeElement.id=="cq")return;
   const pc=CL.filter(x=>x.status=="pending").length,pr=RQ.filter(x=>x.status=="pending").length+GF.length;
-  let h=`<div class="row"><h1><img class="lg" src="${LOGO}" alt="">EarnLink Admin</h1><button class="btn o s" id="out">Logout</button></div><div class="tabs">${[["claims","🔗 Claims"+(pc?" ("+pc+")":"")],["reqs","📦 Requests"+(pr?" ("+pr+")":"")],["users","👥 Users"],["codes","🎟️ Codes"],["set","⚙ Settings"]].map(x=>`<button data-at="${x[0]}" class="${at==x[0]?"on":""}">${x[1]}</button>`).join("")}</div>`;
+  let h=`<div class="row"><h1><img class="lg" src="${LOGO}" alt="">EarnLink Admin</h1><button class="btn o s" id="out">Logout</button></div><div class="tabs">${[["claims","🔗 Claims"+(pc?" ("+pc+")":"")],["reqs","📦 Requests"+(pr?" ("+pr+")":"")],["users","👥 Users"],["codes","🎟️ Codes"],["task","📋 Tasks"+(TSB.length?" ("+TSB.length+")":"")],["set","⚙ Settings"]].map(x=>`<button data-at="${x[0]}" class="${at==x[0]?"on":""}">${x[1]}</button>`).join("")}</div>`;
   if(at=="claims")h+=`<div class="card"><div class="row"><h2 style="margin:0">VPlink claims</h2>${pc?`<button class="btn g s" id="aa">Approve all (${pc})</button>`:""}</div><p class="mu">Points are added automatically. Compare with VPlink dashboard views before paying withdrawals.</p>${CL.length?CL.map(x=>`<div class="it"><div class="row"><b>+${x.amt} ⭐ &nbsp;${esc(uName(x))}</b><span class="st ${esc(x.status)}">${LB[x.status]||esc(x.status)}</span></div><div class="mu">${esc(uMail(x))}</div><div class="chips">${claimChips(x)}</div><div class="mu">${new Date(x.at).toLocaleString()}</div>${x.status=="pending"?`<div class="row" style="margin-top:8px"><button class="btn g s" data-ca="${esc(x.id)}">Approve ✓</button><button class="btn r s" data-cr="${esc(x.id)}">Reject</button></div>`:""}</div>`).join(""):`<p class="mu">No claims</p>`}</div>`;
   if(at=="reqs"){const cnt=t=>RQ.filter(x=>t=="all"||x.status==t).length,L=RQ.filter(x=>RF=="all"||x.status==RF);
    h+=giftCard()+`<div class="card"><h2>📦 Withdraw & diamond requests</h2><div class="tabs sub">${[["all","All"],["pending","Pending"],["completed","Done"],["rejected","Rejected"]].map(f=>`<button data-rf="${f[0]}" class="${RF==f[0]?"on":""}">${f[1]} (${cnt(f[0])})</button>`).join("")}</div>
@@ -299,6 +314,7 @@ function draw(f){const A=$("#app");
    <div class="chips"><span class="chip mu">+${esc(c.pts)} ⭐</span><span class="chip mu">👥 ${esc(c.used||0)} / ${esc(c.max)}</span><span class="chip mu">${c.exp?"⏳ until "+esc(new Date(c.exp).toLocaleString()):"♾ no expiry"}</span></div>
    ${who.length?`<div class="mu">Used by: ${who.slice(0,8).map(x=>esc(x.name||x.email||"—")).join(", ")}${who.length>8?" +"+(who.length-8)+" more":""}</div>`:""}
    <div class="row" style="margin-top:8px"><button class="btn o s" data-cc="${esc(c.id)}">Copy</button><button class="btn ${c.on?"o":"g"} s" data-ct="${esc(c.id)}">${c.on?"Turn OFF":"Turn ON"}</button><button class="btn r s" data-cd="${esc(c.id)}">Delete</button></div></div>`}).join("")||`<p class="mu">No codes yet</p>`}</div>`}
+  if(at=="task")h+=taskTab();
   if(at=="set"){initDraft();
    if(!D)h+=`<div class="card"><p class="mu">Loading settings…</p></div>`;
    else{
@@ -317,6 +333,7 @@ const rulesB=`<label>🇮🇳 UPI: ₹1 = कति पोइन्ट</label><i
   A.innerHTML=h}
 
 document.addEventListener("input",e=>{const el=e.target,d=el.dataset||{};
+  if(d.tf){TF[d.tf]=el.value;return}if(d.so){NS[d.so]=el.value;return}
   if(el.id=="cq"){cq=el.value;const p=el.selectionStart;draw(1);const n=$("#cq");if(n){n.focus();n.setSelectionRange(p,p)}}
   else if(d.rc!==undefined){RC[d.rc]=d.rc=="custom"?el.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,20):el.value;if(d.rc=="custom")el.value=RC.custom}
   else if(d.lu!==undefined)DL[+d.lu].u=el.value;
@@ -354,7 +371,15 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   if(id=="pktog"){try{await setDoc(doc(db,"settings","main"),{primeKeep:S.primeKeep===false},{merge:true});toast("✓ Saved")}catch(x){toast("Error: "+x.code)}return}
   if(busy)return;busy=true;
   try{
-  if(d.blx){await setDoc(doc(db,"settings","badges"),{[d.blx]:deleteField()},{merge:true});toast("✓ पुरानै लोगो")}
+  if(d.soon){const L=sList().map((x,i)=>i==+d.soon?{...x,on:!x.on}:x);await saveSocial(L)}
+  else if(d.sodel){if(await ask({icon:"🗑️",title:"बटन मेट्ने?",ok:"Delete",danger:true}))await saveSocial(sList().filter((x,i)=>i!=+d.sodel))}
+  else if(id=="soadd"){const name=NS.name.trim(),url=NS.url.trim();if(!name||!/^https:\/\/([\w-]+\.)?(youtube|tiktok)\.com\//.test(url))return toast("नाम र https:// वाला YouTube/TikTok link हाल्नुहोस्");await saveSocial([...sList(),{name,url,on:true}]);NS={name:"",url:""};draw(1);toast("✓ थपियो")}
+  else if(id=="tkadd"){const title=TF.title.trim(),url=TF.url.trim(),n=Number(TF.pts);if(!title||!isTg(url)||!Number.isInteger(n)||n<1)return toast("नाम, https://t.me/... link र पोइन्ट हाल्नुहोस्");await addDoc(collection(db,"manualTasks"),{title,url,reward:n,category:"Telegram",active:true,auto:true,createdAt:serverTimestamp(),createdBy:user.uid});TF={title:"",url:"",pts:"20"};draw(1);toast("✓ थपियो")}
+  else if(d.tkon){const k=TK.find(y=>y.id==d.tkon);if(k)await updateDoc(doc(db,"manualTasks",k.id),{active:!k.active})}
+  else if(d.tkauto){const k=TK.find(y=>y.id==d.tkauto);if(k)await updateDoc(doc(db,"manualTasks",k.id),{auto:!k.auto})}
+  else if(d.tkdel){if(await ask({icon:"🗑️",title:"Task मेट्ने?",ok:"Delete",danger:true}))await deleteDoc(doc(db,"manualTasks",d.tkdel))}
+  else if(d.tsa||d.tsr){await taskDo(d.tsa||d.tsr,!!d.tsa);toast("✓ Done")}
+  else if(d.blx){await setDoc(doc(db,"settings","badges"),{[d.blx]:deleteField()},{merge:true});toast("✓ पुरानै लोगो")}
   else if(d.ga||d.gr){const g=GF.find(y=>y.id==(d.ga||d.gr));if(g&&await ask({icon:"🎁",title:d.ga?"Gift approve गर्ने?":"Gift reject गर्ने?",msg:`${g.fromName} → ${g.toName} (UID ${g.toPublicUid}) • ${g.amount} points`,ok:d.ga?"Approve":"Reject",danger:!d.ga})){await giftDo(g.id,!!d.ga);toast("✓ Done")}}
   else if(id=="aatog"){const v=!S.autoApprove;await setDoc(doc(db,"settings","main"),{autoApprove:v},{merge:true});toast(v?"⚡ Auto-approve ON":"Auto-approve OFF")}
    else if(id=="rctog"){const v=!S.rcOn;await setDoc(doc(db,"settings","main"),{rcOn:v},{merge:true});toast(v?"✓ Redeem codes ON":"✓ Redeem codes OFF")}

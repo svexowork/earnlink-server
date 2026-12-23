@@ -202,7 +202,13 @@ const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.200 1.600v3.200c0 2.800-1.900 4.600-4.200 5.600-2.300-1-4.200-2.800-4.200-5.600V8.400z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.200l6 3.800-6 3.800z" fill="#fff"/>':'<path d="M8.600 8.500h6.800l2 2.700-5.400 5.600-5.400-5.600z" fill="#fff"/>'),TAGS[k][0],z):"";
 const BDEF={...(window.BIMG||{})},LOGO0=LOGO;
 const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const ic=document.querySelector('link[rel="icon"]');if(ic)ic.href=LOGO};
-let BDT=false;
+let BDT=false,TK=[],TS={},SO={};
+const isTg=u=>/^https:\/\/t\.me\/[\w+\/\-]+$/.test(u||"");
+const webUrl=(u,h)=>{try{const x=new URL(u);return x.protocol=="https:"&&(x.hostname==h||x.hostname.endsWith("."+h))}catch(e){return false}};
+function taskCard(){if(!on("task"))return "";const L=TK.filter(k=>isTg(k.url));if(!L.length)return "";
+ return `<div class="card"><h2>✈️ ${tx("Telegram tasks","Telegram का काम","Telegram टास्क")}</h2>${L.map(k=>{const st0=TS[k.id];return `<div class="it" style="display:block"><b>${esc(k.title)}</b> <span class="pos">+${Number(k.reward||0)} ⭐</span>${st0=="approved"?`<div class="okb">✅ ${t("completed")}</div>`:st0=="pending"?`<div class="note">⏳ ${t("pend")}</div>`:k.auto?`<a class="btn lk tg" style="text-align:center;margin-top:8px" data-auto="${esc(k.id)}" href="${esc(k.url)}" target="_blank" rel="noopener">✈️ ${tx("Join","Join गर्नुहोस्","Join करें")}</a>`:`<a class="btn s lk tg" style="display:block;text-align:center;margin:8px 0" href="${esc(k.url)}" target="_blank" rel="noopener">① ${tx("Join","Join गर्नुहोस्","Join करें")}</a><button class="btn" data-tk="${esc(k.id)}">② ${tx("I joined","मैले join गरेँ","मैंने join किया")}</button>`}</div>`}).join("")}<p class="mu">${L.some(k=>!k.auto)?tx("Tasks with step ②: set your Telegram username in Account; points come after admin checks.","② भएका काममा Account मा Telegram username राख्नुहोस्; Admin ले जाँचेपछि पोइन्ट आउँछ।","② वाले काम में Account में Telegram username डालें; Admin की जाँच के बाद पॉइंट मिलेंगे।"):""}</p></div>`}
+const socials=()=>(Array.isArray(SO.list)?SO.list:[{url:SO.yt,on:SO.ytOn},{url:SO.tt,on:SO.ttOn}]).filter(x=>x&&x.on&&(webUrl(x.url,"youtube.com")||webUrl(x.url,"tiktok.com")));
+function socialCard(){const a=socials();return a.length?`<div class="card"><h2>${tx("Follow us","हामीलाई follow गर्नुहोस्","हमें follow करें")}</h2>${a.map(x=>`<a class="btn o" style="text-align:center" href="${esc(x.url)}" target="_blank" rel="noopener">${webUrl(x.url,"tiktok.com")?"🎵":"▶️"} ${esc(x.name||(webUrl(x.url,"tiktok.com")?"TikTok":"YouTube"))}</a>`).join("")}</div>`:""}
 let BG={},gifts=[],G={uid:"",amt:"100",to:null};
 const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
 const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
@@ -246,8 +252,9 @@ if(left>0){left--;if(!o){o=document.createElement("div");o.id="cdov";o.style.css
 o?.remove();if(!user||!k||fin)return;fin=true;const r=await api({action:"finish",tk:k});
 if(r.wait)left=r.wait;else{ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}fin=false},1000);
 onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
+onSnapshot(doc(db,"settings","social"),x=>{SO=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
-onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];G={uid:"",amt:"100",to:null};
+onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];TK=[];TS={};G={uid:"",amt:"100",to:null};
   if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now()})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
    const er=e=>toast((e&&e.code)||"error");
    unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet||"",walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
@@ -257,6 +264,8 @@ onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={poi
     onSnapshot(query(collection(db,"rdm"),where("uid","==",u.uid)),x=>{rdms=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
     onSnapshot(doc(db,"badges",u.uid),x=>{BG=x.exists()?x.data():{};render()},()=>{}),
     onSnapshot(query(collection(db,"transferRequests"),where("fromUid","==",u.uid)),x=>{gifts=x.docs.map(d=>d.data());render()},()=>{}),
+    onSnapshot(query(collection(db,"manualTasks"),where("active","==",true)),x=>{TK=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
+    onSnapshot(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)),x=>{TS={};x.docs.forEach(d=>TS[d.data().taskId]=d.data().status);render()},()=>{}),
     onSnapshot(doc(db,"msgs",u.uid),x=>{DM=x.exists()?x.data():null;render()},()=>{})]}
   render()});
 
@@ -319,7 +328,7 @@ function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN
 function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
 return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
-function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}`}
+function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}${socialCard()}`}
 
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
 const ordRows=()=>reqs.filter(r=>r.type!="wd").map(r=>({at:r.at,n:t("c_dia")+" • "+esc(lbl(r.pk))+" • "+esc(r.ffid||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
@@ -380,7 +389,7 @@ function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</s
 
 function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow(),c='padding:8px 4px;border-bottom:1px solid var(--b)';
  return `<div class="card" style="text-align:center"><h2>🏅 ${tx("My rank","मेरो र्‍याङ्क","मेरी रैंक")}</h2>
- <div style="margin:6px 0;${n?"":"filter:grayscale(1);opacity:.45"}">${primeSvg(n||1,150)}</div>
+ <div style="margin:6px 0;">${primeSvg(n||1,150)}</div>
  <p style="margin:10px 0 0;font-weight:700">${n?"Prime "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</p>${b?`<p class="mu" style="margin:2px 0 0">+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}</p>`:""}
  <button class="btn o" id="bdt">${BDT?tx("Hide details","विवरण लुकाउनुहोस्","विवरण छिपाएँ"):tx("View details","विवरण हेर्नुहोस्","विवरण देखें")}</button>
  ${BDT?`${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}
@@ -455,7 +464,9 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
   if(id=="fp"){e.preventDefault();if(!st.em.trim())return toast(t("ee"));try{auth.languageCode=L;await sendPasswordResetEmail(auth,st.em.trim());toast(t("rs"))}catch(x){toast(errT(x.code))}return}
   if(busy)return;
   try{busy=true;
-  if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
+  if(d.tk){if(!W.tg)return toast(tx("Add your Telegram username in Account","Account मा Telegram username राख्नुहोस्","Account में Telegram username डालें"));
+   await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:"@"+W.tg,rewardPending:true});toast(t("pend"))}
+  else if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
    if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw)}
    else await signInWithEmailAndPassword(auth,em,pw)}
   else if(id=="gg"){try{await signInWithPopup(auth,(p=>(p.setCustomParameters({prompt:"select_account"}),p))(new GoogleAuthProvider()))}catch(x){if(x.code!="auth/popup-closed-by-user"&&x.code!="auth/cancelled-popup-request")toast(errT(x.code))}}
@@ -490,6 +501,8 @@ else if(id=="vpo2"&&sOk()){window.open(links()[SS.li],"_blank")}
    B.set(doc(db,"reqs",user.uid+"_"+W.n),{uid:user.uid,name:nm(),email:user.email||"",type:"wd",esewa:ph,method:U?"upi":"esewa",cost:a,rs:net(a,U,taxOf(U)),tax:taxOf(U),status:"pending",at:Date.now()});await B.commit();st.wa="";toast(t("wdok"))}
   }catch(x){toast(t("e4")+" ("+(errT(x.code)||x.message)+")")}finally{busy=false}});
 
+document.addEventListener("click",async e=>{const a=e.target.closest("a[data-auto]");if(!a||!user)return;const r=await api({action:"task",task:a.dataset.auto});
+ toast(r.ok?"✅ +"+r.ok+" ⭐":r.err=="done"?tx("Already received","पोइन्ट पहिल्यै पाइसक्नुभयो","पॉइंट पहले ही मिल चुके"):emsg(r.err))});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&!user&&e.target.tagName=="INPUT")$("#go")&&$("#go").click()});
 // होम मा: प्रतीक्षा गर्दा हरेक सेकेन्ड (काउन्टडाउन), नत्र ५ सेकेन्डमा
 setInterval(()=>{if(user&&tab=="home"){tick++;if(waitLeft()>0||tick%5==0)render()}},1000);
