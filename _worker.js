@@ -1,0 +1,78 @@
+// EarnLink: Netlify link function को Cloudflare Pages संस्करण
+const API_KEY="AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg"; // index.html कै public key
+const out=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json"}});
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const str=s=>b64(new TextEncoder().encode(s));
+let cache={t:"",exp:0};
+async function token(sa){
+  if(Date.now()<cache.exp)return cache.t;
+  const n=Math.floor(Date.now()/1000);
+  const body=str(JSON.stringify({alg:"RS256",typ:"JWT"}))+"."+str(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/datastore",aud:"https://oauth2.googleapis.com/token",iat:n,exp:n+3600}));
+  const der=Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----|\s/g,"")),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey("pkcs8",der,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]);
+  const sig=b64(await crypto.subtle.sign("RSASSA-PKCS1-v1_5",key,new TextEncoder().encode(body)));
+  const r=await(await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:`grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${body}.${sig}`})).json();
+  if(!r.access_token)throw new Error("auth "+r.error);
+  cache={t:r.access_token,exp:Date.now()+3000e3};return cache.t;
+}
+const enc=v=>typeof v=="string"?{stringValue:v}:typeof v=="boolean"?{booleanValue:v}:v instanceof Date?{timestampValue:v.toISOString()}:Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+const fields=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,enc(v)]));
+const dec=v=>"integerValue" in v?Number(v.integerValue):"mapValue" in v?obj(v.mapValue.fields):"timestampValue" in v?new Date(v.timestampValue):"nullValue" in v?null:Object.values(v)[0];
+const obj=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,dec(v)]));
+
+export default{async fetch(req,env){
+ const url=new URL(req.url);
+ if(url.pathname!=="/.netlify/functions/link")return env.ASSETS.fetch(req);
+ try{
+  if(req.method!=="POST")return out({err:"server"},405);
+  const idToken=(req.headers.get("authorization")||"").slice(7);
+  const lk=await(await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+API_KEY,{method:"POST",headers:{"content-type":"application/json",referer:url.origin+"/"},body:JSON.stringify({idToken})})).json();
+  const me=lk.users?.[0];if(!me||me.disabled){console.error("token",lk.error?.message);return out({err:"server"},401)}
+  const uid=me.localId,{action,li,tk}=await req.json(),day=Math.floor((Date.now()+20700000)/864e5);
+
+  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT),auth="Bearer "+await token(sa);
+  const root=`projects/${sa.project_id}/databases/(default)/documents`,base="https://firestore.googleapis.com/v1/";
+  const call=async(path,body,method)=>{const r=await fetch(base+path,{method:method||(body?"POST":"GET"),headers:{authorization:auth,"content-type":"application/json"},body:body&&JSON.stringify(body)});if(r.status==404)return null;const j=await r.json();if(!r.ok)throw new Error(JSON.stringify(j));return j};
+  const get=async p=>{const d=await call(root+"/"+p);return d&&obj(d.fields)};
+  const query=async(col,where,transaction)=>{const f=Object.entries(where).map(([k,v])=>({fieldFilter:{field:{fieldPath:k},op:"EQUAL",value:enc(v)}}));
+   const r=await call(root+":runQuery",{structuredQuery:{from:[{collectionId:col}],where:{compositeFilter:{op:"AND",filters:f}}},transaction});
+   return r.filter(x=>x.document).map(x=>({name:x.document.name,data:obj(x.document.fields)}))};
+
+  const [u,st]=await Promise.all([get("users/"+uid),get("settings/main")]),S=st||{};
+  if(!u||(u.banActive&&(!u.banUntil||u.banUntil>Date.now())))return out({err:"ban"});
+  if(S.ft?.link===false)return out({err:"off"});
+  const max=S.dayMax||5,mine=t=>query("claims",{uid,day},t);
+
+  if(action==="start"){
+   if(!Number.isInteger(li)||li<0||li>99)return out({err:"server"});
+   const c=await mine();
+   if(c.length>=max||c.some(d=>d.data.li===li))return out({err:"lim"});
+   const path=`tokens/${uid}_${day}_${li}`,old=await get(path);
+   if(old){await call(`${root}/${path}?updateMask.fieldPaths=at`,{fields:fields({at:new Date()})},"PATCH");return out({url:old.url})}
+   const k=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
+   const dest=`${env.URL||url.origin}/?tk=${k}`;
+   const r=await(await fetch(`https://vplink.in/api?api=${env.VPLINK_TOKEN}&url=${encodeURIComponent(dest)}`)).json();
+   if(r.status!=="success"){console.error("vplink",r.message);return out({err:"vp"})}
+   await call(`${root}/${path}`,{fields:fields({uid,day,li,k,url:r.shortenedUrl,at:new Date()})},"PATCH");
+   return out({url:r.shortenedUrl});
+  }
+
+  if(action==="finish"){
+   const {transaction}=await call(root+":beginTransaction",{});
+   const stop=async o=>{await call(root+":rollback",{transaction});return out(o)};
+   const t=(await query("tokens",{k:String(tk)},transaction))[0];
+   if(!t||t.data.uid!==uid||t.data.day!==day)return stop({err:"bad"});
+   const c=await mine(transaction);
+   if(c.length>=max||c.some(d=>d.data.li===t.data.li))return stop({err:"lim"});
+   const sec=(Date.now()-t.data.at.getTime())/1000,min=S.minSec||45;
+   if(sec<min)return stop({wait:Math.ceil(min-sec)});
+   const amt=S.claimPts;
+   await call(root+":commit",{transaction,writes:[
+    {update:{name:`${root}/claims/${uid}_${day}_${c.length}`,fields:fields({uid,name:u.name||"",email:me.email||"",amt,day,li:t.data.li,status:"completed",at:Date.now()})},currentDocument:{exists:false},updateTransforms:[{fieldPath:"ts",setToServerValue:"REQUEST_TIME"}]},
+    {transform:{document:`${root}/users/${uid}`,fieldTransforms:[{fieldPath:"points",increment:enc(amt)}]}},
+    {delete:t.name,currentDocument:{exists:true}}]});
+   return out({ok:amt});
+  }
+  return out({err:"server"},400);
+ }catch(e){console.error(e.message);return out({err:"server"},500)}
+}};
