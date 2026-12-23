@@ -181,6 +181,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ब्याज: सबै लगइन भएकाले एउटा हेर्न सक्छन्, दिन/हटाउन एडमिनले मात्र
+    match /badges/{uid} {
+      allow get: if signedIn();
+      allow list, write: if isAdmin();
+    }
+
     match /settings/{id} {
       allow read: if true;
       allow write: if isAdmin();
