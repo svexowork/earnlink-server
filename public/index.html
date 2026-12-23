@@ -518,32 +518,63 @@ onAuthStateChanged(getAuth(getApp()),u=>{let b=document.getElementById("elx-laun
 <script type="module" id="live-loc">
 import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const auth=getAuth(getApp()),db=getFirestore(getApp());
-let watch=null,last=0,uid=null,btn=null;
-const T={en:["📍 Share location","⏹ Stop sharing","The admin will see your live location while this page is open. Continue?","Location not available"],
-ne:["📍 लोकेसन सेयर","⏹ सेयर बन्द","यो पेज खुला हुँदासम्म एडमिनले तपाईंको लाइभ लोकेसन देख्नेछ। अगाडि बढ्ने?","लोकेसन पाइएन"],
-hi:["📍 लोकेशन शेयर","⏹ शेयर बंद","यह पेज खुला रहने तक एडमिन आपकी लाइव लोकेशन देखेगा। आगे बढ़ें?","लोकेशन नहीं मिली"]};
-const tr=i=>{let l="";try{l=localStorage.getItem("el_lang")||""}catch(e){}return (T[l]||T.en)[i]};
-const label=()=>{if(btn)btn.textContent=tr(watch===null?0:1)};
-async function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;label();
- if(uid)await deleteDoc(doc(db,"locations",uid)).catch(()=>{})}
-function start(){
- if(!navigator.geolocation)return alert(tr(3));
- if(!confirm(tr(2)))return;
- watch=navigator.geolocation.watchPosition(p=>{
-  if(Date.now()-last<15000)return;last=Date.now();
-  setDoc(doc(db,"locations",uid),{lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,email:auth.currentUser.email||"",at:serverTimestamp()}).catch(e=>alert(e.message));
- },e=>{alert(tr(3));stop()},{enableHighAccuracy:true});
- label();
+let watch=null,last=0,uid=null,ask=null,pill=null,prev=null;
+const far=(a,b)=>Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos(a.lat*Math.PI/180))*111320;
+function keep(c){
+ const now={lat:c.latitude,lng:c.longitude,t:Date.now()};
+ if(prev&&far(prev,now)<100&&now.t-prev.t<600000)return;prev=now;
+ addDoc(collection(db,"locHist"),{uid,lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:serverTimestamp()}).catch(()=>{prev=null});
 }
+function beat(){if(uid&&document.visibilityState==="visible")setDoc(doc(db,"presence",uid),{email:auth.currentUser.email||"",at:serverTimestamp()}).catch(()=>{})}
+const gone=()=>{if(uid)deleteDoc(doc(db,"presence",uid)).catch(()=>{})};
+setInterval(beat,60000);
+document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?beat():gone());
+const T={en:{t:"Live location",on:"On · admin can see it",off:"Off",q:"Share your live location?",d:"The admin will see your live location while this site is open, and your location history is saved for 30 days. It stays on until you turn it off in Account.",y:"OK, allow",n:"Not now",e:"Location not available"},
+ne:{t:"लाइभ लोकेसन",on:"चालु · एडमिनले देख्छ",off:"बन्द",q:"लाइभ लोकेसन सेयर गर्ने?",d:"यो साइट खुलेको बेला एडमिनले तपाईंको लाइभ लोकेसन देख्नेछ, र लोकेसन history ३० दिनसम्म सेभ हुन्छ। Account बाट बन्द नगरेसम्म चालु रहन्छ।",y:"ठीक छ, Allow",n:"अहिले होइन",e:"लोकेसन पाइएन"},
+hi:{t:"लाइव लोकेशन",on:"चालू · एडमिन देख सकता है",off:"बंद",q:"लाइव लोकेशन शेयर करें?",d:"यह साइट खुली होने पर एडमिन आपकी लाइव लोकेशन देखेगा, और लोकेशन history 30 दिन तक सेव रहेगी। Account से बंद करने तक चालू रहेगा।",y:"ठीक है, Allow",n:"अभी नहीं",e:"लोकेशन नहीं मिली"}};
+const get=(s,k)=>{try{return s.getItem(k)}catch(e){return null}},put=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
+const tr=()=>T[get(localStorage,"el_lang")]||T.en;
+const pref=()=>get(localStorage,"el_loc2_"+uid);
+function halt(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;prev=null}
+function start(){
+ if(watch!==null||!navigator.geolocation)return;
+ watch=navigator.geolocation.watchPosition(p=>{
+  if(Date.now()-last<15000)return;last=Date.now();keep(p.coords);
+  setDoc(doc(db,"locations",uid),{lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,email:auth.currentUser.email||"",at:serverTimestamp()}).catch(()=>{last=0});
+ },e=>{if(e.code===1){halt();put(localStorage,"el_loc2_"+uid,"0");paint(true);alert(tr().e)}},{enableHighAccuracy:true});
+}
+function set(on){
+ put(localStorage,"el_loc2_"+uid,on?"1":"0");
+ if(on)start();else{halt();deleteDoc(doc(db,"locations",uid)).catch(()=>{})}
+ paint(true);
+}
+function paint(force){
+ const nav=document.getElementById("nav"),ready=uid&&nav&&nav.style.display!=="none";
+ if(force)document.getElementById("locrow")?.remove();
+ if(watch!==null&&!pill){pill=document.createElement("div");pill.textContent="📍 Live";
+  pill.style.cssText="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:45;padding:2px 10px;border-radius:10px;background:#14532d;color:#bbf7d0;font-size:11px;pointer-events:none";document.body.appendChild(pill)}
+ if(watch===null&&pill){pill.remove();pill=null}
+ if(!ready)return;
+ const lang=document.querySelector("[data-lo]");
+ if(lang&&!document.getElementById("locrow")){
+  const c=document.createElement("div");c.className="card";c.id="locrow";const on=pref()==="1";
+  c.innerHTML=`<button class="lrow" type="button"><span class="gi">📍</span><span class="lt"><b>${tr().t}</b><small>${on?tr().on:tr().off}</small></span><span class="lc">${on?"🟢":"⚪"}</span></button>`;
+  c.firstChild.onclick=()=>set(pref()!=="1");
+  (lang.closest(".card")||lang).after(c);
+ }
+ if(pref()===null){put(localStorage,"el_loc2_"+uid,"1");start()}
+}
+new MutationObserver(()=>paint()).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
 onAuthStateChanged(auth,u=>{
- if(!u){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;uid=null;btn?.remove();btn=null;return}
- uid=u.uid;if(btn)return;
- btn=document.createElement("button");
- btn.style.cssText="position:fixed;left:12px;bottom:150px;z-index:40;width:auto;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff";
- btn.onclick=()=>watch===null?start():stop();
- document.body.appendChild(btn);label();
+ halt();ask?.remove();ask=null;uid=u?u.uid:null;
+ if(!u){paint(true);return}
+ if(!get(sessionStorage,"el_ll_"+uid)){put(sessionStorage,"el_ll_"+uid,"1");
+  addDoc(collection(db,"loginLogs"),{uid,email:u.email||"",at:serverTimestamp(),ua:navigator.userAgent.slice(0,200)}).catch(()=>{})}
+ beat();
+ if(pref()==="1")start();
+ paint(true);
 });
 </script>
 </body>

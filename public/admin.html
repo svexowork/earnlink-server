@@ -300,7 +300,7 @@ function draw(f){const A=$("#app");
   if(at=="users"){const q=cq.toLowerCase(),L=U.filter(u=>!q||[u.name,u.email,u.id,u.wa,u.tg].join(" ").toLowerCase().includes(q));
    h+=`<div class="card"><h2>👥 Users (${U.length})</h2><input id="cq" placeholder="Search name / email / number" value="${esc(cq)}">${L.map(u=>{const k="u:"+u.id,o=isOpen(k),bn=banned(u),w=String(u.wa||"").replace(/\D/g,""),t=String(u.tg||"").replace(/\W/g,""),mc=CL.filter(x=>x.uid==u.id),mr=RQ.filter(x=>x.uid==u.id),cn=z=>mc.filter(x=>x.status==z).length,rn=z=>mr.filter(x=>x.status==z).length;
    return `<div class="item"><button class="hd" data-tg="${esc(k)}"><span class="ic">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="" width="34" height="34" style="border-radius:50%;object-fit:cover;vertical-align:middle">`:"👤"}</span><span class="mn"><b>${esc(u.name||"—")}${bdg(u.id)}</b><span class="mu sb">${esc(u.email||"")}</span></span>${bn?`<span class="chip bad">Banned</span>`:""}<span class="pts">${u.points||0} ⭐</span><span class="cv">${o?"▾":"▸"}</span></button>
-   ${o?`<div class="bd">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="Profile photo" style="display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;margin:4px auto 10px">`:`<p class="mu" style="text-align:center">प्रोफाइल फोटो राखेको छैन</p>`}${kv("Status",bn?`<span class="chip bad">BANNED ${u.banUntil?"until "+esc(new Date(u.banUntil).toLocaleString()):"permanently"}</span>`:`<span class="chip ok">Active</span>`)}${kv("UID",esc(u.pid||"—"))}<button class="btn o s" data-uidc="${esc(u.id)}">✏️ Change UID</button>${kv("Email",esc(u.email||""))}${w?kv("WhatsApp",`<a href="https://wa.me/${w}" target="_blank" rel="noopener">${esc(w)}</a>`):""}${t?kv("Telegram",`<a href="https://t.me/${t}" target="_blank" rel="noopener">@${esc(t)}</a>`):""}${kv("Points",(u.points||0)+" ⭐")}${typeof u.at=="number"&&u.at?kv("Joined",esc(new Date(u.at).toLocaleDateString())):""}${kv("Claims",`${cn("completed")} done • ${cn("pending")} pending • ${cn("rejected")} rejected`)}${kv("Requests",`${rn("completed")} done • ${rn("pending")} pending • ${rn("rejected")} rejected`)}${u.note?`<div class="kv"><span>📝 Note</span><span style="white-space:pre-wrap">${esc(u.note)}</span></div>`:""}${MG[u.id]&&String(MG[u.id].m||"").trim()?`<div class="kv"><span>✉ Sent message</span><span style="white-space:pre-wrap">${esc(MG[u.id].m)}</span></div>`:""}${kv("User ID",`<span class="mu" style="font-size:11px">${esc(u.id)}</span>`)}
+   ${o?`<div class="bd">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="Profile photo" style="display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;margin:4px auto 10px">`:`<p class="mu" style="text-align:center">प्रोफाइल फोटो राखेको छैन</p>`}${kv("Status",bn?`<span class="chip bad">BANNED ${u.banUntil?"until "+esc(new Date(u.banUntil).toLocaleString()):"permanently"}</span>`:`<span class="chip ok">Active</span>`)}${kv("UID",esc(u.pid||"—"))}<button class="btn o s" data-uidc="${esc(u.id)}">✏️ Change UID</button>${kv("Email",esc(u.email||""))}${w?kv("WhatsApp",`<a href="https://wa.me/${w}" target="_blank" rel="noopener">${esc(w)}</a>`):""}${t?kv("Telegram",`<a href="https://t.me/${t}" target="_blank" rel="noopener">@${esc(t)}</a>`):""}${kv("Points",(u.points||0)+" ⭐")}${typeof u.at=="number"&&u.at?kv("Joined",esc(new Date(u.at).toLocaleString())):""}${kv("Login",`<button class="btn o s" data-lh="${esc(u.id)}">🕘 History</button>`)}${kv("Location",`<button class="btn o s" data-loch="${esc(u.id)}">📍 History</button>`)}${kv("Claims",`${cn("completed")} done • ${cn("pending")} pending • ${cn("rejected")} rejected`)}${kv("Requests",`${rn("completed")} done • ${rn("pending")} pending • ${rn("rejected")} rejected`)}${u.note?`<div class="kv"><span>📝 Note</span><span style="white-space:pre-wrap">${esc(u.note)}</span></div>`:""}${MG[u.id]&&String(MG[u.id].m||"").trim()?`<div class="kv"><span>✉ Sent message</span><span style="white-space:pre-wrap">${esc(MG[u.id].m)}</span></div>`:""}${kv("User ID",`<span class="mu" style="font-size:11px">${esc(u.id)}</span>`)}
    <div class="kv"><span>🏅 Badges</span><span>${bdg(u.id)||"—"}</span></div><div class="acts"><button class="btn ${(BD[u.id]||{}).verified?"r":"g"} s" data-bv="${esc(u.id)}">${(BD[u.id]||{}).verified?"Remove blue tick":"Give blue tick"}</button></div><label>Prime (हातैले दिने)</label><select data-bp="${esc(u.id)}">${[0,1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${((BD[u.id]||{}).prime||0)==n?"selected":""}>${n?"Prime "+n:"Auto (points अनुसार)"}</option>`).join("")}</select><label>Special badge</label><select data-bt="${esc(u.id)}"><option value="">None</option>${Object.keys(TAGS).map(k=>`<option value="${k}" ${(BD[u.id]||{}).tag==k?"selected":""}>${TAGS[k][0]}</option>`).join("")}</select>
    <div class="acts"><button class="btn o s" data-adj="${esc(u.id)}">± Points</button><button class="btn g s" data-dm="${esc(u.id)}">✉ Message</button>${MG[u.id]&&String(MG[u.id].m||"").trim()?`<button class="btn r s" data-dmx="${esc(u.id)}">Remove msg</button>`:""}${bn?`<button class="btn g s" data-unban="${esc(u.id)}">Unban</button>`:`<button class="btn r s" data-ban="${esc(u.id)}">Ban user</button>`}</div></div>`:""}</div>`}).join("")||`<p class="mu">No users</p>`}</div>`}
   if(at=="codes"){const now=Date.now();
@@ -423,23 +423,28 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
 <script type="module" id="live-loc-admin">
 import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,collection,query,where,limit,getDocs,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const auth=getAuth(getApp()),db=getFirestore(getApp());
-let un=null,rows=[],btn=null,box=null,err="",timer=null;
+let un=[],pr=[],loc={},btn=null,box=null,err="",timer=null;
+const online=()=>pr.filter(r=>Date.now()-r.t<150000).sort((a,b)=>b.t-a.t);
 function draw(){
- if(btn)btn.textContent=`📍 Live (${rows.filter(r=>Date.now()-r.t<120000).length})`;
+ const on=online();
+ if(btn)btn.textContent=`🟢 Live (${on.length})`;
  if(!box)return;box.innerHTML="";
  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.appendChild(e);return e};
  add("button","✕ बन्द").onclick=()=>{box.remove();box=null};
- if(err)add("p",err);else if(!rows.length)add("p","अहिले कसैले लोकेसन सेयर गरेको छैन।");
- [...rows].sort((a,b)=>b.t-a.t).forEach(r=>{
-  const a=add("a",`${Date.now()-r.t<120000?"🟢":"⚪"} ${r.email||r.id} · ${new Date(r.t).toLocaleString()} · ±${Math.round(r.acc||0)}m — नक्सा खोल्नुहोस्`);
-  a.href=`https://www.google.com/maps?q=${Number(r.lat)},${Number(r.lng)}`;a.target="_blank";a.rel="noopener";
-  a.style.cssText="display:block;margin:12px 0;color:#4ade80";
- });
+ if(err)add("p",err);
+ const row=(text,l)=>{const e=add(l?"a":"p",text+(l?" — 📍 नक्सा":""));e.style.cssText="display:block;margin:12px 0;color:#4ade80";
+  if(l){e.href=`https://www.google.com/maps?q=${Number(l.lat)},${Number(l.lng)}`;e.target="_blank";e.rel="noopener"}};
+ add("h3",`अहिले अनलाइन: ${on.length} जना`);
+ on.forEach(r=>row(`🟢 ${r.email||r.id}`,loc[r.id]));
+ const ids=new Set(on.map(r=>r.id)),off=Object.values(loc).filter(l=>!ids.has(l.id)).sort((a,b)=>b.t-a.t);
+ add("h3","अफलाइन (अन्तिम लोकेसन)");
+ off.forEach(l=>row(`⚪ ${l.email||l.id} · ${new Date(l.t).toLocaleString()}`,l));
 }
+const read=s=>s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});
 onAuthStateChanged(auth,u=>{
- un?.();un=null;clearInterval(timer);rows=[];err="";btn?.remove();box?.remove();btn=box=null;
+ un.forEach(f=>f());un=[];clearInterval(timer);pr=[];loc={};err="";btn?.remove();box?.remove();btn=box=null;
  if(!u||(u.email||"").toLowerCase()!=="ffcrs139@gmail.com")return;
  btn=document.createElement("button");
  btn.style.cssText="position:fixed;right:12px;bottom:90px;z-index:60;width:auto;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff";
@@ -447,8 +452,44 @@ onAuthStateChanged(auth,u=>{
   box.style.cssText="position:fixed;inset:0;z-index:70;overflow:auto;padding:20px;background:#051e14;color:#fff";
   document.body.appendChild(box);draw()};
  document.body.appendChild(btn);
- un=onSnapshot(collection(db,"locations"),s=>{rows=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});err="";draw()},e=>{err=e.message;draw()});
+ const bad=e=>{err=e.message;draw()};
+ un=[onSnapshot(collection(db,"presence"),s=>{pr=read(s);draw()},bad),
+  onSnapshot(collection(db,"locations"),s=>{loc=Object.fromEntries(read(s).map(x=>[x.id,x]));draw()},bad)];
+ getDocs(query(collection(db,"locHist"),where("at","<",new Date(Date.now()-30*864e5)),limit(300)))
+  .then(s=>s.docs.forEach(d=>deleteDoc(d.ref))).catch(()=>{});
  timer=setInterval(draw,30000);draw();
+});
+</script>
+<script type="module" id="login-history">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const db=getFirestore(getApp());
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-lh]");if(!b)return;
+ const box=document.createElement("div");box.style.cssText="position:fixed;inset:0;z-index:80;overflow:auto;padding:20px;background:#051e14;color:#fff";
+ const add=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;box.appendChild(x);return x};
+ add("button","✕ बन्द").onclick=()=>box.remove();
+ const info=add("p","…");document.body.appendChild(box);
+ try{
+  const s=await getDocs(query(collection(db,"loginLogs"),where("uid","==",b.dataset.lh)));
+  const rows=s.docs.map(d=>d.data()).sort((a,c)=>c.at.toMillis()-a.at.toMillis());
+  info.textContent=rows.length?`जम्मा ${rows.length} पटक`:"अहिलेसम्म history छैन।";
+  rows.slice(0,100).forEach(r=>add("p",`🕘 ${r.at.toDate().toLocaleString()} · ${/Android/.test(r.ua)?"Android":/iPhone|iPad/.test(r.ua)?"iPhone":"Computer"}`));
+ }catch(x){info.textContent=x.message}
+});
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-loch]");if(!b)return;
+ const box=document.createElement("div");box.style.cssText="position:fixed;inset:0;z-index:80;overflow:auto;padding:20px;background:#051e14;color:#fff";
+ const add=(tag,text)=>{const x=document.createElement(tag);x.textContent=text;box.appendChild(x);return x};
+ add("button","✕ बन्द").onclick=()=>box.remove();
+ const info=add("p","…");document.body.appendChild(box);
+ try{
+  const s=await getDocs(query(collection(db,"locHist"),where("uid","==",b.dataset.loch)));
+  const rows=s.docs.map(d=>d.data()).sort((a,c)=>c.at.toMillis()-a.at.toMillis()).slice(0,200);
+  info.textContent=rows.length?"पछिल्लो लोकेसनहरू":"अहिलेसम्म history छैन।";
+  rows.forEach(r=>{const x=add("a",`📍 ${r.at.toDate().toLocaleString()} · ±${Math.round(r.acc||0)}m`);
+   x.href=`https://www.google.com/maps?q=${Number(r.lat)},${Number(r.lng)}`;x.target="_blank";x.rel="noopener";x.style.cssText="display:block;margin:12px 0;color:#4ade80"});
+ }catch(x){info.textContent=x.message}
 });
 </script>
 </body>
