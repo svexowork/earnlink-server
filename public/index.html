@@ -290,6 +290,7 @@ function checkDone(){if(!user||$("#ov").classList.contains("on"))return;
     if(r.type=="wd"&&r.method=="upi")showMsg("✅",t("ps_t"),"₹"+pay(r)+" → "+esc(r.esewa||""));
      else if(r.type=="wd")showMsg("✅",t("ps_t"),fmt(t("ps_m"),{rs:pay(r),num:r.esewa||""}));
     else showMsg("💎",t("dl_t"),fmt(t("dl_m"),{pk:lbl(r.pk).replace(" 💎","")+(PKG[r.pk]=="wk"||PKG[r.pk]=="mo"?"":" 💎"),uid:r.ffid||""}))}
+  else if(r.status=="rejected"&&r.type=="wd")wdDetail(r,"Withdrawal Rejected");
   else if(r.status=="rejected")showMsg("↩️",t("rj_t"),fmt(t("rj_m"),{n:r.cost||0}))}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#ov").classList.contains("on"))closeOv()});
 
@@ -329,9 +330,22 @@ return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा �
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
 function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
 
-const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
+const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"${x.id?` data-wd="${esc(x.id)}" role="button" tabindex="0" style="cursor:pointer"`:""}><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
 const ordRows=()=>reqs.filter(r=>r.type!="wd").map(r=>({at:r.at,n:t("c_dia")+" • "+esc(lbl(r.pk))+" • "+esc(r.ffid||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
-const wdRows=()=>reqs.filter(r=>r.type=="wd").map(r=>({at:r.at,n:t("c_wd")+" • "+esc(r.esewa||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
+const ordinal=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const wdNo=id=>ordinal(reqs.filter(r=>r.type=="wd").sort((a,b)=>a.at-b.at).findIndex(r=>r.id==id)+1)+" Withdrawal";
+const meth=r=>r.method=="upi"?"UPI":"eSewa";
+const when=v=>v?new Date(v).toLocaleString(LOC()):"—";
+function wdDetail(r,head){const o=$("#ov"),row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #8884;text-align:left"><span>${k}</span><b style="text-align:right;overflow-wrap:anywhere">${esc(v)}</b></div>`,rj=r.status=="rejected";
+  o.innerHTML=`<div class="lmb" role="dialog" aria-modal="true" style="max-height:90vh;overflow:auto"><h3>${esc(head||wdNo(r.id))}</h3>${head?`<p>${esc(fmt(tx("Your {n} points have been refunded to your account.","तपाईंको {n} पोइन्ट खातामा फिर्ता भयो।","आपके {n} पॉइंट खाते में वापस आ गए।"),{n:r.cost||0}))}</p>`:""}
+  ${head?row("Withdrawal",wdNo(r.id)):""}${row("Payment Method",meth(r))}${row(meth(r)+(r.method=="upi"?" ID":" Number"),r.esewa||"—")}${row("Withdrawal Amount",(r.method=="upi"?"₹":"Rs ")+pay(r))}${row("Points Deducted",(r.cost||0)+" ⭐")}${row("Tax",(r.tax||0)+"%")}${row("Request Date & Time",when(r.at))}${row("Status",t(r.status))}
+  ${rj?row("Refunded Points",(r.cost||0)+" ⭐")+row("Refund Date & Time",when(r.doneAt))+row("Reason",r.reason||"—")+row("Message",r.adminMsg||"—"):""}
+  <button class="btn" data-x="1" style="margin-top:14px">${t("ok")}</button></div>`;
+  o.classList.add("on");document.body.style.overflow="hidden";o.onclick=e=>{if(e.target==o||e.target.closest("[data-x]"))closeOv()}}
+const openWd=e=>{const el=e.target.closest("[data-wd]"),r=el&&reqs.find(x=>x.id==el.dataset.wd);if(r)wdDetail(r)};
+document.addEventListener("click",openWd);
+document.addEventListener("keydown",e=>{if(e.key=="Enter")openWd(e)});
+const wdRows=()=>reqs.filter(r=>r.type=="wd").map(r=>({id:r.id,at:r.at,n:wdNo(r.id)+" • "+meth(r)+" • "+esc(r.esewa||"")+" ›",a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
 const giftCard=()=>`${on("gift")?`<div class="card"><button class="lrow" data-tab="gift"><span class="gi">🎁</span><span class="lt"><b>${tx("Gift points","पोइन्ट गिफ्ट","पॉइंट गिफ्ट")}</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}`;
 const rcCard=()=>S.rcOn?`<div class="card"><h2>${t("rc_t")}</h2><p class="mu" style="margin:0 0 8px">${t("rc_s")}</p><input id="rci" data-k="rc" value="${esc(st.rc)}" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="${esc(t("rc_ph"))}" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" id="rcb">${t("rc_btn")}</button></div>`:"";
 function redeemHTML(){const active=PKG.map((p,i)=>i).filter(i=>S.pkgOn?.[i]!==false);if(!active.includes(sel))sel=active[0]??0;const c=S.costs[sel];return giftCard()+rcCard()+`<div class="card"><div class="row"><b>${W.points} ⭐</b><span class="mu">≈ Rs ${Math.floor(W.points/S.ptRs)}</span></div></div>
@@ -346,7 +360,7 @@ function wdHTML(){const U=st.wm=="upi",min=U?S.upiMin:S.minWd,rate=U?S.upiPtRs:S
 <p class="note" id="wds">${wdSum()}</p><button class="btn" id="wdb">${t("wdbtn")}</button></div>
 <div class="card"><h2>${t("wdh")}</h2>${rowsHTML(wdRows())}</div>`}
 
-function histHTML(){const rows=[...claims.map(c=>({at:c.at,n:t("c_claim"),a:c.amt,s:c.status,sign:c.status=="completed"?1:0})),...ordRows().map(x=>x),...rdms.map(r=>({at:r.at||0,n:t("c_rc")+" • "+esc(r.code||""),a:r.amt,s:"completed",sign:1}))].sort((a,b)=>b.at-a.at);
+function histHTML(){const rows=[...claims.map(c=>({at:c.at,n:t("c_claim"),a:c.amt,s:c.status,sign:c.status=="completed"?1:0})),...ordRows(),...wdRows(),...rdms.map(r=>({at:r.at||0,n:t("c_rc")+" • "+esc(r.code||""),a:r.amt,s:"completed",sign:1}))].sort((a,b)=>b.at-a.at);
   return `<div class="card"><h2>${t("hist")}</h2>${rowsHTML(rows)}</div>`}
 
 const aboutHTML=()=>{const w=String(S.wa||"").replace(/\D/g,"")||"9779768230944",wd=(w.startsWith("977")&&w.length>10)?w.slice(3):w,
@@ -422,7 +436,7 @@ function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(docume
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home","🏠",t("home")],["redeem","🎁",t("redeem")],["wd","💸",t("wdt")],["hist","🧾",t("hist")],["acct","👤",t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
   if(tab=="gift"?!on("gift"):!on(tab))tab="home";
-  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}${myBadges(20)}</h1><b>${W.points} ⭐</b></div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700">👤 ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
 
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
   if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);            // eSewa नम्बर: १० अंकभन्दा बढी हुँदैन
