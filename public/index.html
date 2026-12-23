@@ -320,8 +320,9 @@ function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
 const ordRows=()=>reqs.filter(r=>r.type!="wd").map(r=>({at:r.at,n:t("c_dia")+" • "+esc(lbl(r.pk))+" • "+esc(r.ffid||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
 const wdRows=()=>reqs.filter(r=>r.type=="wd").map(r=>({at:r.at,n:t("c_wd")+" • "+esc(r.esewa||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
+const giftCard=()=>`${on("gift")?`<div class="card"><button class="lrow" data-tab="gift"><span class="gi">🎁</span><span class="lt"><b>${tx("Gift points","पोइन्ट गिफ्ट","पॉइंट गिफ्ट")}</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}`;
 const rcCard=()=>S.rcOn?`<div class="card"><h2>${t("rc_t")}</h2><p class="mu" style="margin:0 0 8px">${t("rc_s")}</p><input id="rci" data-k="rc" value="${esc(st.rc)}" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="${esc(t("rc_ph"))}" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" id="rcb">${t("rc_btn")}</button></div>`:"";
-function redeemHTML(){const active=PKG.map((p,i)=>i).filter(i=>S.pkgOn?.[i]!==false);if(!active.includes(sel))sel=active[0]??0;const c=S.costs[sel];return rcCard()+`<div class="card"><div class="row"><b>${W.points} ⭐</b><span class="mu">≈ Rs ${Math.floor(W.points/S.ptRs)}</span></div></div>
+function redeemHTML(){const active=PKG.map((p,i)=>i).filter(i=>S.pkgOn?.[i]!==false);if(!active.includes(sel))sel=active[0]??0;const c=S.costs[sel];return giftCard()+rcCard()+`<div class="card"><div class="row"><b>${W.points} ⭐</b><span class="mu">≈ Rs ${Math.floor(W.points/S.ptRs)}</span></div></div>
 <div class="card"><h2>${t("dia")}</h2><div class="grid">${PKG.map((p,i)=>S.pkgOn?.[i]===false?"":`<button class="pk ${sel==i?"on":""}" data-pk="${i}"><b>${esc(lbl(i))}</b>${S.costs[i]} ⭐</button>`).join("")}</div>
 <label>${t("ff")}</label><input id="ff" data-k="ff" inputmode="numeric" maxlength="14" value="${esc(st.ff)}"><button class="btn" id="buy" ${W.points<c?"disabled":""}>${t("buy")} • ${c} ⭐</button>${W.points<c?`<p class="mu">${t("low")}</p>`:""}</div>
 <div class="card"><h2>${t("dh")}</h2>${rowsHTML(ordRows())}</div>`}
@@ -371,18 +372,16 @@ function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</s
  const head=`<div class="prof"><label class="av avp" aria-label="Photo">${W.photo?`<img src="${esc(W.photo)}" alt="">`:esc((nm()||"?").trim().charAt(0).toUpperCase())}<em>📷</em><input type="file" id="phf" accept="image/*" hidden></label><div style="flex:1;min-width:0;overflow:hidden"><h2 style="margin:0">${esc(nm())}${myBadges(19)}</h2><div class="mu">${esc(user.email||"")}</div></div><button class="lcb" id="edt" aria-label="Edit profile">${ed?"✕":"✏️"}</button></div>
  <div class="row" style="margin-top:12px"><span>🆔 UID: <b style="letter-spacing:2px">${W.pid||"…"}</b></span><button class="lcb" id="cpuid">📋 Copy</button></div>`;
  const body=ed?`${W.photo?`<button class="btn o" id="phx">${tx("Remove photo","फोटो हटाउनुहोस्","फोटो हटाएँ")}</button>`:""}${fieldsHTML()}${walletHTML()}<label>${t("note_l")}</label><textarea data-k="pnote" maxlength="300">${esc(st.pnote)}</textarea><button class="btn" id="psv">${t("save")}</button>`:row("WhatsApp",W.wa)+row("Telegram",W.tg?"@"+W.tg:"")+row(W.wallet=="upi"?"UPI":"eSewa",W.walletId)+row(t("note_l"),W.note);
- return `<div class="card">${head}${body}</div>${badgeCard()}${on("gift")?`<div class="card"><button class="lrow" data-tab="gift"><span class="gi">🎁</span><span class="lt"><b>${tx("Gift points","पोइन्ट गिफ्ट","पॉइंट गिफ्ट")}</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
+ return `<div class="card">${head}${body}</div>${badgeCard()}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
 
-let BDT=false;
-function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow();
- const mine=(n?primeSvg(n,76):"")+tagSvg(BG.tag,76)+(BG.verified?tickSvg(46):"");
+function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow(),c='padding:8px 4px;border-bottom:1px solid var(--b)';
  return `<div class="card" style="text-align:center"><h2>🏅 ${tx("My rank","मेरो र्‍याङ्क","मेरी रैंक")}</h2>
- ${mine?`<div style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap">${mine}</div>`:""}
+ ${n?primeSvg(n,76):""}
  <p style="margin:10px 0 0;font-weight:700">${n?"Prime "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</p>${b?`<p class="mu" style="margin:2px 0 0">+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}</p>`:""}
- <button class="btn o" id="bdt">${BDT?tx("Hide details","विवरण लुकाउनुहोस्","विवरण छिपाएँ"):tx("View details","विवरण हेर्नुहोस्","विवरण देखें")}</button>
- ${BDT?`${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}
- <p class="mu" style="margin:8px 0 0">${S.primeKeep===false?tx("Prime follows your current balance.","Prime अहिलेको ब्यालेन्स अनुसार मिल्छ।","Prime मौजूदा बैलेंस के अनुसार है।"):tx("Total earned from links","लिङ्कबाट जम्मा कमाएको","लिंक से कुल कमाई")+": "+base+" ⭐"}</p>
- <div class="pgrid">${m.map((v,i)=>v>0?`<div class="${i<n?"got":""}">${primeSvg(i+1,44)}<b>${v}</b><small>+${parseInt(S.primeBonus?.[i])||0}/link</small></div>`:"").join("")}</div>`:""}</div>`}
+ ${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}
+ <p class="mu" style="margin:8px 0">${S.primeKeep===false?tx("Prime follows your current balance.","Prime अहिलेको ब्यालेन्स अनुसार मिल्छ।","Prime मौजूदा बैलेंस के अनुसार है।"):tx("Total earned from links","लिङ्कबाट जम्मा कमाएको","लिंक से कुल कमाई")+": "+base+" ⭐"}</p>
+ <table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="mu"><th style="${c}">${tx("Level","लेभल","लेवल")}</th><th style="${c}">${tx("Points","पोइन्ट","पॉइंट")}</th><th style="${c}">${tx("Bonus/link","बोनस/लिङ्क","बोनस/लिंक")}</th><th style="${c}"></th></tr>
+ ${PDEF.map((d,i)=>{const v=m[i]??d;return `<tr style="${i+1==n?"background:#22c55e33":""}"><td style="${c};text-align:left;white-space:nowrap">${primeSvg(i+1,28)} ${i+1}</td><td style="${c}">${v>0?v:"—"}</td><td style="${c}">+${parseInt(S.primeBonus?.[i])||0}</td><td style="${c}">${i<n?"✅":"🔒"}</td></tr>`}).join("")}</table></div>`}
 function giftHTML(){const a=parseInt(G.amt)||0,to=G.to,ok=to&&a>=100&&a<=W.points,ST={pending:t("pending"),approved:t("completed"),rejected:t("rejected")};
  return `<div class="gh"><div class="gbox">🎁</div><h2>${tx("Gift points","पोइन्ट गिफ्ट गर्नुहोस्","पॉइंट गिफ्ट करें")}</h2><p>${tx("Your balance","तपाईंको ब्यालेन्स","आपका बैलेंस")}: <b>${W.points} ⭐</b></p></div>
  <div class="card"><h2><span class="num">1</span>${tx("Who gets it?","कसलाई पठाउने?","किसे भेजना है?")}</h2><div class="find"><input id="gu" data-g="uid" inputmode="numeric" maxlength="6" value="${esc(G.uid)}" placeholder="${tx("6-digit UID","६ अंकको UID","6 अंकों की UID")}"><button class="btn" id="gfind">🔍</button></div>
@@ -437,7 +436,7 @@ return R("The server rejected it. Please tell the admin.","सर्भरले
 document.addEventListener("click",async e=>{const b=e.target.closest("button,a[id]");if(!b||b.closest("#ov"))return;const d=b.dataset,id=b.id;
   if(d.eye){pwShow=!pwShow;const p=$("#ap");if(p){p.type=pwShow?"text":"password";b.textContent=pwShow?"🙈":"👁️"}return}
   if(d.lo){return openLang()}
-  if(id=="bdt"){BDT=!BDT;return render()}
+  
   if(d.tab){tab=d.tab;ed=false;if(tab=="wd"){st.wm=W.wallet=="upi"?"upi":"es";st.we=W.walletId||"";st.wa=""}return render()}
   if(d.wl){st.sm=d.wl;st.sid=W.walletId&&W.wallet==d.wl?W.walletId:"";return render()}
   if(id=="phx"){updateDoc(doc(db,"users",user.uid),{photo:""}).catch(()=>toast(t("e4")));return}
