@@ -515,5 +515,36 @@ onAuthStateChanged(getAuth(getApp()),u=>{let b=document.getElementById("elx-laun
  if(b)return;b=document.createElement("button");b.id="elx-launch";b.textContent="✦ Admin Panel";b.style.cssText="position:fixed;right:12px;bottom:150px;z-index:40;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff";b.onclick=()=>location.href="/admin.html";document.body.appendChild(b)});
 </script>
 
+<script type="module" id="live-loc">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const auth=getAuth(getApp()),db=getFirestore(getApp());
+let watch=null,last=0,uid=null,btn=null;
+const T={en:["📍 Share location","⏹ Stop sharing","The admin will see your live location while this page is open. Continue?","Location not available"],
+ne:["📍 लोकेसन सेयर","⏹ सेयर बन्द","यो पेज खुला हुँदासम्म एडमिनले तपाईंको लाइभ लोकेसन देख्नेछ। अगाडि बढ्ने?","लोकेसन पाइएन"],
+hi:["📍 लोकेशन शेयर","⏹ शेयर बंद","यह पेज खुला रहने तक एडमिन आपकी लाइव लोकेशन देखेगा। आगे बढ़ें?","लोकेशन नहीं मिली"]};
+const tr=i=>{let l="";try{l=localStorage.getItem("el_lang")||""}catch(e){}return (T[l]||T.en)[i]};
+const label=()=>{if(btn)btn.textContent=tr(watch===null?0:1)};
+async function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;label();
+ if(uid)await deleteDoc(doc(db,"locations",uid)).catch(()=>{})}
+function start(){
+ if(!navigator.geolocation)return alert(tr(3));
+ if(!confirm(tr(2)))return;
+ watch=navigator.geolocation.watchPosition(p=>{
+  if(Date.now()-last<15000)return;last=Date.now();
+  setDoc(doc(db,"locations",uid),{lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,email:auth.currentUser.email||"",at:serverTimestamp()}).catch(e=>alert(e.message));
+ },e=>{alert(tr(3));stop()},{enableHighAccuracy:true});
+ label();
+}
+onAuthStateChanged(auth,u=>{
+ if(!u){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;uid=null;btn?.remove();btn=null;return}
+ uid=u.uid;if(btn)return;
+ btn=document.createElement("button");
+ btn.style.cssText="position:fixed;left:12px;bottom:150px;z-index:40;width:auto;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff";
+ btn.onclick=()=>watch===null?start():stop();
+ document.body.appendChild(btn);label();
+});
+</script>
 </body>
 </html>

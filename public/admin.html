@@ -420,5 +420,36 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
 
 
 
+<script type="module" id="live-loc-admin">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const auth=getAuth(getApp()),db=getFirestore(getApp());
+let un=null,rows=[],btn=null,box=null,err="",timer=null;
+function draw(){
+ if(btn)btn.textContent=`📍 Live (${rows.filter(r=>Date.now()-r.t<120000).length})`;
+ if(!box)return;box.innerHTML="";
+ const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.appendChild(e);return e};
+ add("button","✕ बन्द").onclick=()=>{box.remove();box=null};
+ if(err)add("p",err);else if(!rows.length)add("p","अहिले कसैले लोकेसन सेयर गरेको छैन।");
+ [...rows].sort((a,b)=>b.t-a.t).forEach(r=>{
+  const a=add("a",`${Date.now()-r.t<120000?"🟢":"⚪"} ${r.email||r.id} · ${new Date(r.t).toLocaleString()} · ±${Math.round(r.acc||0)}m — नक्सा खोल्नुहोस्`);
+  a.href=`https://www.google.com/maps?q=${Number(r.lat)},${Number(r.lng)}`;a.target="_blank";a.rel="noopener";
+  a.style.cssText="display:block;margin:12px 0;color:#4ade80";
+ });
+}
+onAuthStateChanged(auth,u=>{
+ un?.();un=null;clearInterval(timer);rows=[];err="";btn?.remove();box?.remove();btn=box=null;
+ if(!u||(u.email||"").toLowerCase()!=="ffcrs139@gmail.com")return;
+ btn=document.createElement("button");
+ btn.style.cssText="position:fixed;right:12px;bottom:90px;z-index:60;width:auto;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff";
+ btn.onclick=()=>{if(box)return;box=document.createElement("div");
+  box.style.cssText="position:fixed;inset:0;z-index:70;overflow:auto;padding:20px;background:#051e14;color:#fff";
+  document.body.appendChild(box);draw()};
+ document.body.appendChild(btn);
+ un=onSnapshot(collection(db,"locations"),s=>{rows=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});err="";draw()},e=>{err=e.message;draw()});
+ timer=setInterval(draw,30000);draw();
+});
+</script>
 </body>
 </html>
