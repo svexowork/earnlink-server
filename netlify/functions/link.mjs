@@ -19,7 +19,7 @@ export default async req=>{try{
  const max=S.dayMax||5;
 
  if(action==="start"){
-  if(!Number.isInteger(li)||li<0||li>9)return out({err:"server"});
+  if(!Number.isInteger(li)||li<0||li>99)return out({err:"server"});
   const c=await mine.get();
   if(c.size>=max||c.docs.some(d=>d.data().li===li))return out({err:"lim"});
   const ref=db.doc(`tokens/${uid}_${day}_${li}`),old=(await ref.get()).data();
