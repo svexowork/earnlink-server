@@ -206,11 +206,12 @@ service cloud.firestore {
     match /loginLogs/{id} {
       allow read, delete: if isAdmin();
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['uid','email','at','ua'])
+        && request.resource.data.keys().hasOnly(['uid','email','at','ua','bat'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.at == request.time
-        && request.resource.data.ua is string && request.resource.data.ua.size() <= 200;
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 200
+        && (!('bat' in request.resource.data) || request.resource.data.bat == null || (request.resource.data.bat is int && request.resource.data.bat >= 0 && request.resource.data.bat <= 100));
     }
 
     // अनलाइन को-को छन्
