@@ -114,6 +114,11 @@ nav button.on{background:linear-gradient(160deg,rgba(74,222,128,.4),rgba(34,197,
 .rcp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;background:#22c55e22;border:1px solid #4ade80}
 .chipsg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.chipsg button{padding:11px 0;border-radius:14px;border:1px solid var(--b);background:#ffffff10;color:var(--tx);font-weight:700}.chipsg button.on{background:#22c55e44;border-color:#4ade80}
 </style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db8dbdf4-c85b-470e-8813-a1c8e9213a2c"})});
+</script>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -401,9 +406,9 @@ function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</s
  return `<div class="card">${head}${body}</div>${badgeCard()}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
 
 function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow(),c='padding:8px 4px;border-bottom:1px solid var(--b)';
- return `<div class="card" style="text-align:center"><h2>🏅 ${tx("My rank","मेरो र्‍याङ्क","मेरी रैंक")}</h2>
+ return `<div class="card" style="text-align:center"><h2>🏅 ${"Prime Level"}</h2>
  <div style="margin:6px 0;">${primeSvg(n||1,150)}</div>
- <p style="margin:10px 0 0;font-weight:700">${n?"Prime "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</p>${b?`<p class="mu" style="margin:2px 0 0">+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}</p>`:""}
+ <p style="margin:10px 0 0;font-weight:700">${n?"Prime Level "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</p>${b?`<p class="mu" style="margin:2px 0 0">+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}</p>`:""}
  <button class="btn o" id="bdt">${BDT?tx("Hide details","विवरण लुकाउनुहोस्","विवरण छिपाएँ"):tx("View details","विवरण हेर्नुहोस्","विवरण देखें")}</button>
  ${BDT?`${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}
  <p class="mu" style="margin:8px 0">${S.primeKeep===false?tx("Prime follows your current balance.","Prime अहिलेको ब्यालेन्स अनुसार मिल्छ।","Prime मौजूदा बैलेंस के अनुसार है।"):tx("Total earned from links","लिङ्कबाट जम्मा कमाएको","लिंक से कुल कमाई")+": "+base+" ⭐"}</p>
@@ -436,7 +441,7 @@ function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(docume
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home","🏠",t("home")],["redeem","🎁",t("redeem")],["wd","💸",t("wdt")],["hist","🧾",t("hist")],["acct","👤",t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
   if(tab=="gift"?!on("gift"):!on(tab))tab="home";
-  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700">👤 ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px">${W.photo?`<img src="${esc(W.photo)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">`:"👤"} ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
 
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
   if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);            // eSewa नम्बर: १० अंकभन्दा बढी हुँदैन
