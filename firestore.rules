@@ -202,6 +202,37 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
     }
 
+    // Login history: ग्राहकले आफ्नो नयाँ रेकर्ड मात्र बनाउने, पढ्ने एडमिनले मात्र
+    match /loginLogs/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','email','at','ua'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.at == request.time
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 200;
+    }
+
+    // अनलाइन को-को छन्
+    match /presence/{uid} {
+      allow read: if isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','at'])
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Location history: ग्राहकले आफ्नो मात्र थप्ने, पढ्ने/मेट्ने एडमिनले मात्र
+    match /locHist/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','lat','lng','acc','at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.lat is number
+        && request.resource.data.lng is number
+        && request.resource.data.at == request.time;
+    }
+
     match /settings/{id} {
       allow read: if true;
       allow write: if isAdmin();
