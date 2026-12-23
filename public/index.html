@@ -202,14 +202,11 @@ const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.200 1.600v3.200c0 2.800-1.900 4.600-4.200 5.600-2.300-1-4.200-2.800-4.200-5.600V8.400z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.200l6 3.800-6 3.800z" fill="#fff"/>':'<path d="M8.600 8.500h6.800l2 2.700-5.400 5.600-5.400-5.600z" fill="#fff"/>'),TAGS[k][0],z):"";
 const BDEF={...(window.BIMG||{})},LOGO0=LOGO;
 const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const ic=document.querySelector('link[rel="icon"]');if(ic)ic.href=LOGO};
-let BDT=false,TK=[],TS={},SO={};
+let BDT=false,TK=[],TS={};
 const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
-const isTg=u=>/^https:\/\/t\.me\/[\w+\/\-]+$/.test(u||"");
-const webUrl=(u,h)=>{try{const x=new URL(u);return x.protocol=="https:"&&(x.hostname==h||x.hostname.endsWith("."+h))}catch(e){return false}};
-function taskCard(){if(!on("task"))return "";const L=TK.filter(k=>isTg(k.url));if(!L.length)return "";
- return `<div class="card"><h2>✈️ ${tx("Telegram tasks","Telegram का काम","Telegram टास्क")}</h2>${L.map(k=>{const st0=TS[k.id];return `<div class="it" style="display:block">${icoImg(k.icon,32)}<b>${esc(k.title)}</b> <span class="pos">+${Number(k.reward||0)} ⭐</span>${st0=="approved"?`<div class="okb">✅ ${t("completed")}</div>`:st0=="pending"?`<div class="note">⏳ ${t("pend")}</div>`:k.auto?`<a class="btn lk tg" style="text-align:center;margin-top:8px" data-auto="${esc(k.id)}" href="${esc(k.url)}" target="_blank" rel="noopener">✈️ ${tx("Join","Join गर्नुहोस्","Join करें")}</a>`:`<a class="btn s lk tg" style="display:block;text-align:center;margin:8px 0" href="${esc(k.url)}" target="_blank" rel="noopener">① ${tx("Join","Join गर्नुहोस्","Join करें")}</a><button class="btn" data-tk="${esc(k.id)}">② ${tx("I joined","मैले join गरेँ","मैंने join किया")}</button>`}</div>`}).join("")}<p class="mu">${L.some(k=>!k.auto)?tx("Tasks with step ②: set your Telegram username in Account; points come after admin checks.","② भएका काममा Account मा Telegram username राख्नुहोस्; Admin ले जाँचेपछि पोइन्ट आउँछ।","② वाले काम में Account में Telegram username डालें; Admin की जाँच के बाद पॉइंट मिलेंगे।"):""}</p></div>`}
-const socials=()=>(Array.isArray(SO.list)?SO.list:[{url:SO.yt,on:SO.ytOn},{url:SO.tt,on:SO.ttOn}]).filter(x=>x&&x.on&&(webUrl(x.url,"youtube.com")||webUrl(x.url,"tiktok.com")));
-function socialCard(){const a=socials();return a.length?`<div class="card"><h2>${tx("Follow us","हामीलाई follow गर्नुहोस्","हमें follow करें")}</h2>${a.map(x=>`<a class="btn o" style="text-align:center" href="${esc(x.url)}" target="_blank" rel="noopener">${icoImg(x.icon)||(webUrl(x.url,"tiktok.com")?"🎵 ":"▶️ ")}${esc(x.name||(webUrl(x.url,"tiktok.com")?"TikTok":"YouTube"))}</a>`).join("")}</div>`:""}
+const isLink=u=>{try{return new URL(u).protocol=="https:"}catch(e){return false}};
+function taskCard(){if(!on("task"))return "";const L=TK.filter(k=>isLink(k.url));if(!L.length)return "";
+ return `<div class="card"><h2>📋 ${tx("Tasks","कामहरू","टास्क")}</h2>${L.map(k=>{const st0=TS[k.id],lb=esc(k.btn||"Follow");return `<div class="it" style="display:block">${icoImg(k.icon,32)}<b>${esc(k.title)}</b> <span class="pos">+${Number(k.reward||0)} ⭐</span>${st0=="approved"?`<div class="okb">✅ ${t("completed")}</div>`:st0=="pending"?`<div class="note">⏳ ${t("pend")}</div>`:k.auto?`<a class="btn lk tg" style="text-align:center;margin-top:8px" data-auto="${esc(k.id)}" href="${esc(k.url)}" target="_blank" rel="noopener">${lb}</a>`:`<a class="btn s lk tg" style="display:block;text-align:center;margin:8px 0" href="${esc(k.url)}" target="_blank" rel="noopener">① ${lb}</a><button class="btn" data-tk="${esc(k.id)}">② ${tx("Done","मैले गरेँ","मैंने कर लिया")}</button>`}</div>`}).join("")}${L.some(k=>!k.auto)?`<p class="mu">${tx("For tasks with step ②, points come after admin checks.","② भएका काममा Admin ले जाँचेपछि पोइन्ट आउँछ।","② वाले काम में Admin की जाँच के बाद पॉइंट मिलेंगे।")}</p>`:""}</div>`}
 let BG={},gifts=[],G={uid:"",amt:"100",to:null};
 const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
 const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
@@ -253,7 +250,6 @@ if(left>0){left--;if(!o){o=document.createElement("div");o.id="cdov";o.style.css
 o?.remove();if(!user||!k||fin)return;fin=true;const r=await api({action:"finish",tk:k});
 if(r.wait)left=r.wait;else{ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}fin=false},1000);
 onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
-onSnapshot(doc(db,"settings","social"),x=>{SO=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];TK=[];TS={};G={uid:"",amt:"100",to:null};
   if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now()})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
@@ -329,7 +325,7 @@ function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN
 function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
 return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
-function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}${socialCard()}`}
+function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
 
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
 const ordRows=()=>reqs.filter(r=>r.type!="wd").map(r=>({at:r.at,n:t("c_dia")+" • "+esc(lbl(r.pk))+" • "+esc(r.ffid||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
@@ -465,8 +461,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
   if(id=="fp"){e.preventDefault();if(!st.em.trim())return toast(t("ee"));try{auth.languageCode=L;await sendPasswordResetEmail(auth,st.em.trim());toast(t("rs"))}catch(x){toast(errT(x.code))}return}
   if(busy)return;
   try{busy=true;
-  if(d.tk){if(!W.tg)return toast(tx("Add your Telegram username in Account","Account मा Telegram username राख्नुहोस्","Account में Telegram username डालें"));
-   await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:"@"+W.tg,rewardPending:true});toast(t("pend"))}
+  if(d.tk){
+   await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:W.tg?"@"+W.tg:(W.name||user.email||""),rewardPending:true});toast(t("pend"))}
   else if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
    if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw)}
    else await signInWithEmailAndPassword(auth,em,pw)}

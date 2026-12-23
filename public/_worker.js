@@ -40,11 +40,11 @@ export default{async fetch(req,env){
 
   const [u,st]=await Promise.all([get("users/"+uid),get("settings/main")]),S=st||{};
   if(!u||(u.banActive&&(!u.banUntil||u.banUntil>Date.now())))return out({err:"ban"});
-  // Telegram task: थिच्ने बित्तिकै पोइन्ट, एक खाताले एक पटक मात्र
+  // Task: थिच्ने बित्तिकै पोइन्ट, एक खाताले एक पटक मात्र
   if(action==="task"){
    if(S.ft?.task===false||!/^[A-Za-z0-9_-]{1,60}$/.test(task||""))return out({err:"off"});
    const k=await get("manualTasks/"+task);
-   if(!k||!k.active||k.auto!==true||!/^https:\/\/t\.me\//.test(k.url||"")||!Number.isInteger(k.reward)||k.reward<1)return out({err:"off"});
+   if(!k||!k.active||k.auto!==true||!/^https:\/\//.test(k.url||"")||!Number.isInteger(k.reward)||k.reward<1)return out({err:"off"});
    const path=`taskSubmissions/${uid}_${task}`;
    if(await get(path))return out({err:"done"});
    await call(root+":commit",{writes:[
