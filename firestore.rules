@@ -114,6 +114,10 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == "pending"
         && ftOn(request.resource.data.type == 'wd' ? 'wd' : 'redeem')
+        // Moderator ले पैसा निकाल्न पाउँदैन
+        && !(request.resource.data.type == 'wd'
+          && exists(/databases/$(database)/documents/badges/$(request.auth.uid))
+          && get(/databases/$(database)/documents/badges/$(request.auth.uid)).data.get('tag', '') == 'mod')
         && id == request.auth.uid + "_" + string(get(userPath(request.auth.uid)).data.n)
         && getAfter(userPath(request.auth.uid)).data.n == get(userPath(request.auth.uid)).data.n + 1
         && getAfter(userPath(request.auth.uid)).data.points == get(userPath(request.auth.uid)).data.points - request.resource.data.cost
