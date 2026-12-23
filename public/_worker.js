@@ -66,10 +66,18 @@ export default{async fetch(req,env){
    if(c.length>=max||c.some(d=>d.data.li===t.data.li))return stop({err:"lim"});
    const sec=(Date.now()-t.data.at.getTime())/1000,min=S.minSec||45;
    if(sec<min)return stop({wait:Math.ceil(min-sec)});
-   const amt=S.claimPts;
+   // Prime बोनस: सर्भरले नै हिसाब गर्छ
+   const bd=(await get("badges/"+uid))||{},nums=v=>v?.values?.map(x=>Number(x.integerValue||0));
+   const pm=nums(S.primeMin)||[500,1000,2000,3500,5000,7500,10000,20000],pb=nums(S.primeBonus)||[];
+   // लिङ्कबाट जम्मा कमाएको: पहिलो पटक पुराना दाबीबाट जोडिन्छ
+   const earned=bd.earned??(await query("claims",{uid,status:"completed"},transaction)).reduce((a,x)=>a+Number(x.data.amt||0),0);
+   const base_=S.primeKeep===false?(u.points||0):earned;
+   let pr=0;pm.forEach((v,i)=>{if(v>0&&base_>=v)pr=i+1});pr=Math.max(pr,Math.min(8,bd.prime||0));
+   const amt=S.claimPts+(pr?pb[pr-1]||0:0);
    await call(root+":commit",{transaction,writes:[
     {update:{name:`${root}/claims/${uid}_${day}_${c.length}`,fields:fields({uid,name:u.name||"",email:me.email||"",amt,day,li:t.data.li,status:"completed",at:Date.now()})},currentDocument:{exists:false},updateTransforms:[{fieldPath:"ts",setToServerValue:"REQUEST_TIME"}]},
     {transform:{document:`${root}/users/${uid}`,fieldTransforms:[{fieldPath:"points",increment:enc(amt)}]}},
+    {update:{name:`${root}/badges/${uid}`,fields:fields({earned:earned+amt})},updateMask:{fieldPaths:["earned"]}},
     {delete:t.name,currentDocument:{exists:true}}]});
    return out({ok:amt});
   }

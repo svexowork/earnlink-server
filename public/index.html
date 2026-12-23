@@ -105,6 +105,13 @@ nav button.on{background:linear-gradient(160deg,rgba(74,222,128,.4),rgba(34,197,
 .sts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.sts div{background:linear-gradient(145deg,#ffffff24,#22c55e1a);border:1px solid #ffffff38;color:var(--tx);border-radius:22px;padding:16px}.sts i{font-style:normal;font-size:22px}.sts b{display:block;font-size:26px;margin:8px 0 2px}.sts span{color:var(--mu);font-size:14px}
 .pl{height:28px;vertical-align:middle}.pl.up{background:#fff;border-radius:6px;padding:2px 6px}
 .avp{position:relative;margin:0;cursor:pointer;color:#fff}.avp img{width:100%;height:100%;border-radius:50%;object-fit:cover}.avp em{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:14px;background:#0d0b1a;border-radius:50%;padding:3px}
+.bb button{padding:13px 4px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.pgrid div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid var(--b);opacity:.45;font-size:13px}.pgrid div.got{opacity:1;background:#22c55e26;border-color:#4ade80}.pgrid small{color:var(--mu);font-size:11px}
+.gh{text-align:center;padding:22px 16px;margin-bottom:12px;border-radius:28px;border:1px solid #f9a8d466;background:linear-gradient(145deg,#ec489955,#8b5cf644 55%,#22c55e33)}.gh h2{margin:8px 0 4px;font-size:22px}.gh p{margin:0}.gbox{font-size:56px;line-height:1}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:#22c55e;color:#04210f;font-size:14px;margin-right:8px}
+.find{display:flex;gap:8px}.find input{letter-spacing:4px;font-size:20px}.find .btn{width:58px;margin:0;flex:0 0 58px}
+.rcp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;background:#22c55e22;border:1px solid #4ade80}
+.chipsg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.chipsg button{padding:11px 0;border-radius:14px;border:1px solid var(--b);background:#ffffff10;color:var(--tx);font-weight:700}.chipsg button.on{background:#22c55e44;border-color:#4ade80}
 </style>
 </head>
 <body>
@@ -126,7 +133,7 @@ const DEF={claimPts:10,dayMax:5,rcOn:false,minWd:500,ptRs:10,upiPtRs:16,upiMin:8
 
 const T={en:{
  sub:"Complete links, earn points",login:"Log in",signup:"Create account",nm:"Name",em:"Email",pw:"Password (min 6)",go:"Continue",goog:"Continue with Google",or:"or",fp:"Forgot password?",rs:"Reset link sent to your email (check Spam too)",ee:"Enter your email above, then tap again",
- no_acc:"No account? Create account",has_acc:"Have an account? Log in",need:"Fill in everything",home:"Home",redeem:"Redeem",hist:"History",acct:"Account",
+ no_acc:"Create account",has_acc:"Have an account? Log in",need:"Fill in everything",home:"Home",redeem:"Redeem",hist:"History",acct:"Account",
  pts:"points",bal:"Your points",earn:"Earn points by completing a link",today:"Today",get:"Get link",again:"Open link again",wait:"Finish the link steps and come back here. The claim button will appear.",claim:"✅ I finished — claim",lim:"Daily limit reached, come back tomorrow",soon:"Link coming soon",pend:"Waiting for admin approval",sent:"Claim sent. Points are added after admin approval",
  how:"How: ① Tap a mission ② Finish the ad steps ③ You come back here ④ Claim — points are added after admin approves.",
  back:"You're back! Almost there.",wait_s:"Claim opens in",badkey:"Link check failed. Please get a new link and finish all the steps.",exp:"Session expired. Please get a new link.",
@@ -143,7 +150,7 @@ const T={en:{
   e_cred:"Wrong email or password",e_used:"Email already registered",e_weak:"Password too short",e_mail:"Invalid email",e_many:"Too many tries, wait a bit",e_net:"No internet",e_dom:"Domain not authorized in Firebase",e_op:"Sign-in method not enabled in Firebase"},
 ne:{
  sub:"लिङ्क पूरा गर्नुहोस्, पोइन्ट कमाउनुहोस्",login:"लगइन",signup:"खाता बनाउनुहोस्",nm:"नाम",em:"इमेल",pw:"पासवर्ड (कम्तिमा ६)",go:"जारी राख्नुहोस्",goog:"Google बाट जारी राख्नुहोस्",or:"वा",fp:"पासवर्ड बिर्सनुभयो?",rs:"रिसेट लिङ्क इमेलमा पठाइयो (Spam पनि हेर्नुहोस्)",ee:"माथि इमेल लेखेर फेरि थिच्नुहोस्",
- no_acc:"खाता छैन? खाता बनाउनुहोस्",has_acc:"खाता छ? लगइन",need:"सबै कुरा भर्नुहोस्",home:"होम",redeem:"पोइन्ट प्रयोग",hist:"इतिहास",acct:"खाता",
+ no_acc:"खाता बनाउनुहोस्",has_acc:"खाता छ? लगइन",need:"सबै कुरा भर्नुहोस्",home:"होम",redeem:"पोइन्ट प्रयोग",hist:"इतिहास",acct:"खाता",
  pts:"पोइन्ट",bal:"तपाईंको पोइन्ट",earn:"लिङ्क पूरा गरी पोइन्ट कमाउनुहोस्",today:"आज",get:"लिङ्क लिनुहोस्",again:"लिङ्क फेरि खोल्नुहोस्",wait:"लिङ्कका चरण पूरा गरेर यहीँ फर्कनुहोस्। फर्केपछि दाबी बटन आउँछ।",claim:"✅ पूरा गरें — दाबी गर्नुहोस्",lim:"आजको सीमा सकियो, भोलि फेरि आउनुहोस्",soon:"लिङ्क छिट्टै आउँदैछ",pend:"एडमिन स्वीकार पर्खिँदै",sent:"दाबी पठाइयो। एडमिनले स्वीकार गरेपछि पोइन्ट जोडिन्छ",
  how:"कसरी: ① लिङ्क लिनुहोस् ② विज्ञापनका चरण पूरा गर्नुहोस् ③ यहीँ फर्कनुहोस् ④ दाबी गर्नुहोस् — एडमिनले स्वीकार गरेपछि पोइन्ट जोडिन्छ।",
  back:"तपाईं फर्कनुभयो! अलि बाँकी छ।",wait_s:"दाबी खुल्न बाँकी",badkey:"लिङ्क जाँच असफल भयो। नयाँ लिङ्क लिएर सबै चरण पूरा गर्नुहोस्।",exp:"समय सकियो। नयाँ लिङ्क लिनुहोस्।",
@@ -160,7 +167,7 @@ ne:{
   e_cred:"इमेल वा पासवर्ड मिलेन",e_used:"यो इमेल पहिल्यै दर्ता भइसकेको छ",e_weak:"पासवर्ड धेरै छोटो छ",e_mail:"इमेल मिलेन",e_many:"धेरै प्रयास भयो, अलि पर्खनुहोस्",e_net:"इन्टरनेट छैन",e_dom:"Firebase मा डोमेन अनुमति छैन",e_op:"Firebase मा साइन-इन तरिका खुलेको छैन"},
 hi:{
  sub:"लिंक पूरा करें, पॉइंट कमाएँ",login:"लॉगिन",signup:"खाता बनाएँ",nm:"नाम",em:"ईमेल",pw:"पासवर्ड (कम से कम 6)",go:"जारी रखें",goog:"Google से जारी रखें",or:"या",fp:"पासवर्ड भूल गए?",rs:"रीसेट लिंक ईमेल पर भेज दिया गया है (Spam भी देखें)",ee:"ऊपर ईमेल लिखकर फिर दबाएँ",
- no_acc:"खाता नहीं है? खाता बनाएँ",has_acc:"खाता है? लॉगिन करें",need:"सब कुछ भरें",home:"होम",redeem:"पॉइंट उपयोग",hist:"इतिहास",acct:"खाता",
+ no_acc:"खाता बनाएँ",has_acc:"खाता है? लॉगिन करें",need:"सब कुछ भरें",home:"होम",redeem:"पॉइंट उपयोग",hist:"इतिहास",acct:"खाता",
  pts:"पॉइंट",bal:"आपके पॉइंट",earn:"लिंक पूरा करके पॉइंट कमाएँ",today:"आज",get:"लिंक लें",again:"लिंक फिर खोलें",wait:"लिंक के स्टेप पूरे करके यहीं लौटें। लौटने के बाद क्लेम बटन आएगा।",claim:"✅ पूरा किया — क्लेम करें",lim:"आज की सीमा खत्म, कल फिर आएँ",soon:"लिंक जल्द आ रहा है",pend:"एडमिन की मंज़ूरी का इंतज़ार",sent:"क्लेम भेज दिया गया। एडमिन की मंज़ूरी के बाद पॉइंट जुड़ेंगे",
  how:"कैसे: ① लिंक लें ② विज्ञापन के स्टेप पूरे करें ③ यहीं लौटें ④ क्लेम करें — एडमिन की मंज़ूरी के बाद पॉइंट जुड़ेंगे।",
  back:"आप लौट आए! बस थोड़ा और।",wait_s:"क्लेम खुलने में",badkey:"लिंक जाँच विफल रही। नया लिंक लें और सभी स्टेप पूरे करें।",exp:"समय खत्म हो गया। नया लिंक लें।",
@@ -181,6 +188,20 @@ Object.assign(T.hi,{rc_t:"🎟️ रिडीम कोड",rc_s:"रिडी�
 const LN={en:"English",ne:"नेपाली",hi:"हिन्दी"};
 const ERR={"auth/invalid-credential":"e_cred","auth/wrong-password":"e_cred","auth/user-not-found":"e_cred","auth/email-already-in-use":"e_used","auth/weak-password":"e_weak","auth/invalid-email":"e_mail","auth/too-many-requests":"e_many","auth/network-request-failed":"e_net","auth/unauthorized-domain":"e_dom","auth/operation-not-allowed":"e_op"};
 
+const PCOL=["#94a3b8","#cd7f32","#c0c8d8","#fbbf24","#34d399","#38bdf8","#a78bfa","#f472b6","#ef4444"];
+const PDEF=[500,1000,2000,3500,5000,7500,10000,20000];
+const TAGS={mod:["Moderator","#10b981","M"],creator:["Creator","#a855f7","C"],vip:["VIP","#f59e0b","★"]};
+const svgB=(body,title,z)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="vertical-align:-.22em;flex:0 0 auto" role="img" aria-label="${title}"><title>${title}</title>${body}</svg>`;
+const tickSvg=(z=18)=>svgB('<circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',"Verified",z);
+const primeSvg=(n,z=20)=>svgB(`<path d="M12 1l9.5 5.5v11L12 23l-9.500-5.500v-11z" fill="${PCOL[n]}"/><path d="M12 4l7 4v8l-7 4-7-4V8z" fill="#10231c"/><text x="12" y="16.2" text-anchor="middle" font-size="11.5" font-weight="900" font-family="system-ui,sans-serif" fill="${PCOL[n]}">${n}</text>`,"Prime "+n,z);
+const tagSvg=(k,z=20)=>TAGS[k]?svgB(`<rect x="1" y="1" width="22" height="22" rx="7" fill="${TAGS[k][1]}"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" font-family="system-ui,sans-serif" fill="#fff">${TAGS[k][2]}</text>`,TAGS[k][0],z):"";
+let BG={},gifts=[],G={uid:"",amt:"100",to:null};
+const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
+const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
+const primeBase=()=>S.primeKeep===false?W.points:earnedAll();
+const primeNow=()=>Math.max(autoPrime(primeBase()),Math.min(8,Math.max(0,+BG.prime||0)));
+const bonusNow=()=>{const n=primeNow();return n?Math.max(0,parseInt(S.primeBonus?.[n-1])||0):0};
+const myBadges=z=>(BG.verified?" "+tickSvg(z):"")+(primeNow()?" "+primeSvg(primeNow(),z):"")+(BG.tag?" "+tagSvg(BG.tag,z):"");
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},r:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 // भाषा: सुरु मा English। खाता (Account) मा गएर मात्र बदल्न मिल्छ
@@ -217,7 +238,7 @@ if(left>0){left--;if(!o){o=document.createElement("div");o.id="cdov";o.style.css
 o?.remove();if(!user||!k||fin)return;fin=true;const r=await api({action:"finish",tk:k});
 if(r.wait)left=r.wait;else{ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}fin=false},1000);
 onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
-onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;
+onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];G={uid:"",amt:"100",to:null};
   if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now()})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
    const er=e=>toast((e&&e.code)||"error");
    unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet||"",walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
@@ -225,6 +246,8 @@ onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={poi
     onSnapshot(query(collection(db,"claims"),where("uid","==",u.uid)),x=>{claims=x.docs.map(d=>({id:d.id,...d.data()}));render()},er),
     onSnapshot(query(collection(db,"reqs"),where("uid","==",u.uid)),x=>{reqs=x.docs.map(d=>({id:d.id,...d.data()}));render();checkDone()},er),
     onSnapshot(query(collection(db,"rdm"),where("uid","==",u.uid)),x=>{rdms=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
+    onSnapshot(doc(db,"badges",u.uid),x=>{BG=x.exists()?x.data():{};render()},()=>{}),
+    onSnapshot(query(collection(db,"transferRequests"),where("fromUid","==",u.uid)),x=>{gifts=x.docs.map(d=>d.data());render()},()=>{}),
     onSnapshot(doc(db,"msgs",u.uid),x=>{DM=x.exists()?x.data():null;render()},()=>{})]}
   render()});
 
@@ -274,18 +297,18 @@ const nextLink=()=>{const u=usedToday(),f=links().map((x,i)=>i).filter(i=>!u.has
 const earned=()=>claims.filter(c=>c.day==dayN()&&c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0)+rdms.filter(r=>Math.floor((r.at+20700000)/864e5)==dayN()).reduce((a,r)=>a+Number(r.amt||0),0);
 let making=false;
 async function makePid(){if(making)return;making=true;try{const id=String(Math.floor(100000+Math.random()*900000));await runTransaction(db,async tx=>{const dr=doc(db,"uidDirectory",id),ur=doc(db,"users",user.uid),x=await tx.get(dr),me=await tx.get(ur);if(me.data().pid)return;if(x.exists())throw new Error("taken");tx.set(dr,{authUid:user.uid,name:String(me.data().name||"").slice(0,60),createdAt:serverTimestamp()});tx.update(ur,{pid:id})});making=false}catch(e){console.warn(e);setTimeout(()=>{making=false},5000)}}
-function missions(){const u=usedToday();return links().map((x,i)=>u.has(i)?"":`<button class="btn" data-mi="${i}" style="margin-top:8px">🎯 Mission ${i+1} (+${S.claimPts} ⭐)</button>`).join("")}
+function missions(){const u=usedToday();return links().map((x,i)=>u.has(i)?"":`<button class="btn" data-mi="${i}" style="margin-top:8px">🎯 Mission ${i+1} (+${S.claimPts+bonusNow()} ⭐)</button>`).join("")}
 function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN()).length,pn=claims.filter(c=>c.status=="pending").length,ok=sOk(),vk=ls.g("el_vk")||"",w=waitLeft(),ms=(S.minSec||45)*1000;let b;
   if(!links().length)b=`<p class="mu">${t("soon")}</p>`;
   else if(td>=S.dayMax)b=`<p class="mu">${t("lim")}</p>`;
   else if(!ok&&nextLink()<0)b=`<p class="mu">✅ आजका सबै लिङ्क पूरा भए। भोलि फेरि आउनुहोस्।</p>`;
-  else if(ok&&vk&&w<=0)b=`<div class="okb">🎉 ${t("back")}</div><button class="btn" id="vpc">${t("claim")} (+${S.claimPts})</button>`;
+  else if(ok&&vk&&w<=0)b=`<div class="okb">🎉 ${t("back")}</div><button class="btn" id="vpc">${t("claim")} (+${S.claimPts+bonusNow()})</button>`;
   else if(ok&&vk)b=`<div class="okb">🎉 ${t("back")}</div><div class="bar"><i style="width:${Math.min(100,Math.max(4,100-w*1000/ms*100))}%"></i></div><p class="mu" style="margin:6px 0 0;text-align:center">${t("wait_s")} <b>${w}s</b></p>`;
     else b=missions();
   return `<div class="card" id="mis"><h2>🔗 ${t("earn")}</h2><p class="mu" style="margin:0 0 10px">${t("today")}: ${td}/${S.dayMax}${pn?" • "+t("pend")+": "+pn:""}</p>${b}<div class="note">${t("how")}</div></div>`}
 
 function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
-return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
+return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
 function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}`}
 
@@ -340,18 +363,45 @@ async function saveProfile(setup){const n=st.pn.trim(),wa=st.pwa.replace(/\D/g,"
  const o={name:n,wa,tg,note:(st.pnote||"").trim().slice(0,300)};if(id){o.wallet=st.sm;o.walletId=id}
  await updateDoc(doc(db,"users",user.uid),o);try{await updateProfile(user,{displayName:n})}catch(x){}ed=false;document.activeElement?.blur();toast(t("saved"));render()}
 function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</span><b style="word-break:break-all;text-align:right">${esc(v)}</b></div>`:"";
- const head=`<div class="prof"><label class="av avp" aria-label="Photo">${W.photo?`<img src="${esc(W.photo)}" alt="">`:esc((nm()||"?").trim().charAt(0).toUpperCase())}<em>📷</em><input type="file" id="phf" accept="image/*" hidden></label><div style="flex:1;min-width:0;overflow:hidden"><h2 style="margin:0">${esc(nm())}</h2><div class="mu">${esc(user.email||"")}</div></div><button class="lcb" id="edt" aria-label="Edit profile">${ed?"✕":"✏️"}</button></div>
+ const head=`<div class="prof"><label class="av avp" aria-label="Photo">${W.photo?`<img src="${esc(W.photo)}" alt="">`:esc((nm()||"?").trim().charAt(0).toUpperCase())}<em>📷</em><input type="file" id="phf" accept="image/*" hidden></label><div style="flex:1;min-width:0;overflow:hidden"><h2 style="margin:0">${esc(nm())}${myBadges(19)}</h2><div class="mu">${esc(user.email||"")}</div></div><button class="lcb" id="edt" aria-label="Edit profile">${ed?"✕":"✏️"}</button></div>
  <div class="row" style="margin-top:12px"><span>🆔 UID: <b style="letter-spacing:2px">${W.pid||"…"}</b></span><button class="lcb" id="cpuid">📋 Copy</button></div>`;
  const body=ed?`${W.photo?`<button class="btn o" id="phx">${tx("Remove photo","फोटो हटाउनुहोस्","फोटो हटाएँ")}</button>`:""}${fieldsHTML()}${walletHTML()}<label>${t("note_l")}</label><textarea data-k="pnote" maxlength="300">${esc(st.pnote)}</textarea><button class="btn" id="psv">${t("save")}</button>`:row("WhatsApp",W.wa)+row("Telegram",W.tg?"@"+W.tg:"")+row(W.wallet=="upi"?"UPI":"eSewa",W.walletId)+row(t("note_l"),W.note);
- return `<div class="card">${head}${body}</div>${on("gift")?`<div class="card"><button class="lrow" id="gftb"><span class="gi">🎁</span><span class="lt"><b>Gift points</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
+ return `<div class="card">${head}${body}</div>${badgeCard()}${on("gift")?`<div class="card"><button class="lrow" data-tab="gift"><span class="gi">🎁</span><span class="lt"><b>${tx("Gift points","पोइन्ट गिफ्ट","पॉइंट गिफ्ट")}</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}${on("task")||on("notice")?`<div class="card"><button class="lrow" id="tskb"><span class="gi">🎯</span><span class="lt"><b>${tx("Tasks & Notices","टास्क र सूचना","टास्क और सूचना")}</b></span><span class="lc">▸</span></button></div>`:""}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
+
+function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow();
+ return `<div class="card"><h2>🏅 ${tx("My badges","मेरो ब्याज","मेरे बैज")}</h2>
+ <div class="row" style="justify-content:flex-start">${n?primeSvg(n,44):""}${BG.verified?tickSvg(38):""}${tagSvg(BG.tag,40)}<div><b>${n?"Prime "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</b><div class="mu">${b?`+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}`:""}</div></div></div>
+ ${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}
+ <p class="mu" style="margin:8px 0 0">${S.primeKeep===false?tx("Prime follows your current balance.","Prime अहिलेको ब्यालेन्स अनुसार मिल्छ।","Prime मौजूदा बैलेंस के अनुसार है।"):tx("Total earned from links","लिङ्कबाट जम्मा कमाएको","लिंक से कुल कमाई")+": "+base+" ⭐"}</p>
+ <div class="pgrid">${m.map((v,i)=>v>0?`<div class="${i<n?"got":""}">${primeSvg(i+1,34)}<b>${v}</b><small>+${parseInt(S.primeBonus?.[i])||0}/link</small></div>`:"").join("")}</div></div>`}
+function giftHTML(){const a=parseInt(G.amt)||0,to=G.to,ok=to&&a>=100&&a<=W.points,ST={pending:t("pending"),approved:t("completed"),rejected:t("rejected")};
+ return `<div class="gh"><div class="gbox">🎁</div><h2>${tx("Gift points","पोइन्ट गिफ्ट गर्नुहोस्","पॉइंट गिफ्ट करें")}</h2><p>${tx("Your balance","तपाईंको ब्यालेन्स","आपका बैलेंस")}: <b>${W.points} ⭐</b></p></div>
+ <div class="card"><h2><span class="num">1</span>${tx("Who gets it?","कसलाई पठाउने?","किसे भेजना है?")}</h2><div class="find"><input id="gu" data-g="uid" inputmode="numeric" maxlength="6" value="${esc(G.uid)}" placeholder="${tx("6-digit UID","६ अंकको UID","6 अंकों की UID")}"><button class="btn" id="gfind">🔍</button></div>
+ ${to?`<div class="rcp"><span class="av">${esc(to.name.charAt(0).toUpperCase())}</span><div><b>${esc(to.name)}${to.b.verified?" "+tickSvg(17):""}${to.b.prime?" "+primeSvg(to.b.prime,18):""}</b><div class="mu">UID ${esc(to.id)}</div></div><span style="margin-left:auto">✅</span></div>`:""}</div>
+ <div class="card"><h2><span class="num">2</span>${tx("How many points?","कति पोइन्ट?","कितने पॉइंट?")}</h2><div class="chipsg">${[100,250,500,1000].map(v=>`<button data-ga="${v}" class="${a==v?"on":""}">${v}</button>`).join("")}</div>
+ <input data-g="amt" inputmode="numeric" maxlength="7" value="${esc(G.amt)}" style="text-align:center;font-size:30px;font-weight:800"><p class="mu" style="text-align:center">${tx("Minimum 100. Admin approves the request.","कम्तीमा १००। एडमिनले स्वीकार गरेपछि पठाइन्छ।","कम से कम 100। एडमिन की मंज़ूरी के बाद भेजा जाएगा।")}</p>
+ <button class="btn" id="gsend" ${ok?"":"disabled"}>🎁 ${tx("Send gift","गिफ्ट पठाउनुहोस्","गिफ्ट भेजें")}</button></div>
+ <div class="card"><h2>${tx("Gift history","गिफ्टको इतिहास","गिफ्ट इतिहास")}</h2>${gifts.length?gifts.slice().sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)).map(x=>`<div class="it"><div><b>${esc(x.toName)}</b><div class="mu">UID ${esc(x.toPublicUid)}</div></div><div style="text-align:right"><b>${x.amount} ⭐</b><br><span class="st ${x.status=="approved"?"completed":esc(x.status)}">${ST[x.status]||esc(x.status)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`}</div>`}
+async function giftClick(b){const d=b.dataset,id=b.id;
+ if(d.ga){G.amt=d.ga;document.activeElement?.blur();return render()}
+ if(id!="gfind"&&id!="gsend")return;if(busy)return;busy=true;document.activeElement?.blur();
+ try{if(id=="gfind"){G.to=null;const u=G.uid;if(!/^\d{6}$/.test(u))return toast(tx("Enter a 6-digit UID","६ अंकको UID लेख्नुहोस्","6 अंकों की UID डालें"));
+   const x=await getDoc(doc(db,"uidDirectory",u));if(!x.exists())return toast(tx("User not found","ग्राहक भेटिएन","यूज़र नहीं मिला"));const v=x.data();if(v.authUid==user.uid)return toast(tx("That is your own UID","यो तपाईंकै UID हो","यह आपकी ही UID है"));
+   let bb={};try{bb=(await getDoc(doc(db,"badges",v.authUid))).data()||{}}catch(e){}G.to={id:u,authUid:v.authUid,name:v.name||"EarnLink user",b:bb}}
+  else{const a=parseInt(G.amt)||0,to=G.to;if(!to||a<100||a>W.points)return;
+   await setDoc(doc(collection(db,"transferRequests")),{fromUid:user.uid,fromName:nm()||"Customer",toUid:to.authUid,toPublicUid:to.id,toName:to.name,amount:a,status:"pending",createdAt:serverTimestamp()});G={uid:"",amt:"100",to:null};showMsg("🎁",tx("Gift sent","गिफ्ट अनुरोध पठाइयो","गिफ्ट भेजा गया"),tx("Points move after admin approval.","एडमिनले स्वीकार गरेपछि पोइन्ट जान्छ।","एडमिन की मंज़ूरी के बाद पॉइंट जाएंगे।"))}
+ }catch(x){toast(t("e4")+" ("+(x.code||x.message)+")")}finally{busy=false;render()}}
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.g;if(!k)return;el.value=el.value.replace(/\D/g,"").slice(0,k=="uid"?6:7);G[k]=el.value;
+ if(k=="uid")G.to=null;const a=parseInt(G.amt)||0,s=$("#gsend");if(s)s.disabled=!(G.to&&a>=100&&a<=W.points)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#ov"))giftClick(b)});
 
 function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){dirty=true;return}dirty=false;
   const A=$("#app"),N=$("#nav");
   if(!user){N.style.display="none";A.innerHTML=authHTML().replaceAll("⭐",STAR);return}if(W.banActive&&(!W.banUntil||W.banUntil>Date.now())){N.style.display="none";A.innerHTML=`<div class="card" style="margin-top:15vh;text-align:center"><h2>🚫 Account suspended</h2><p>This account is currently banned from EarnLink Nepal.</p>${W.banUntil?`<p>Unban time: ${new Date(W.banUntil).toLocaleString()}</p>`:"<p>Ban: permanent</p>"}<button class="btn o" id="logout">Log out</button></div>`;return}
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home","🏠",t("home")],["redeem","🎁",t("redeem")],["wd","💸",t("wdt")],["hist","🧾",t("hist")],["acct","👤",t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
-  if(!on(tab))tab="home";
-  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
+  if(tab=="gift"?!on("gift"):!on(tab))tab="home";
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}${myBadges(20)}</h1><b>${W.points} ⭐</b></div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
 
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
   if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);            // eSewa नम्बर: १० अंकभन्दा बढी हुँदैन
@@ -360,7 +410,7 @@ document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset
   st[k]=el.value;if(k=="wa"){const s=$("#wds");if(s)s.textContent=wdSum()}}});
 document.addEventListener("click",e=>{const id=e.target.closest("button")?.id;
   if(id=="cpuid"&&W.pid)navigator.clipboard.writeText(W.pid).then(()=>toast("✓ "+W.pid),()=>toast(W.pid));
-  if(id=="gftb"){$("#elx-launch")?.click();setTimeout(()=>document.getElementById("elx-uid")?.scrollIntoView({block:"center"}),900)}});
+  if(id=="tskb")$("#elx-launch")?.click()});
 document.addEventListener("focusout",()=>{setTimeout(()=>{if(dirty&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))render()},150)});
 
 /* ===== claim failure diagnosis (shows WHY the claim was refused) ===== */
@@ -388,7 +438,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
   if(d.lang){L=d.lang;ls.s("el_lang",L);document.documentElement.lang=L;return render()}
   if(id=="sw"){e.preventDefault();mode=mode=="login"?"signup":"login";return render()}
   if(id=="out"||id=="logout"){return signOut(auth)}
-  if(id=="fp"){e.preventDefault();if(!st.em.trim())return toast(t("ee"));try{await sendPasswordResetEmail(auth,st.em.trim());toast(t("rs"))}catch(x){toast(errT(x.code))}return}
+  if(id=="fp"){e.preventDefault();if(!st.em.trim())return toast(t("ee"));try{auth.languageCode=L;await sendPasswordResetEmail(auth,st.em.trim());toast(t("rs"))}catch(x){toast(errT(x.code))}return}
   if(busy)return;
   try{busy=true;
   if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
@@ -442,16 +492,13 @@ const $=id=>document.getElementById(id);
 let currentUser=null,isAdmin=false,selectedRecipient=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const addon_css=`<style>#elx-launch{display:none;position:fixed;right:12px;bottom:110px;z-index:9000;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff}#elx-panel{display:none;position:fixed;inset:0;z-index:9500;overflow:auto;background:#07241b;color:#fff;padding:16px}#elx-panel.open{display:block}.elx-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.elx-card{border:1px solid #ffffff33;border-radius:16px;padding:14px;margin-bottom:12px}.elx-input{display:block;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #888}.elx-btn,.elx-close{padding:10px 14px;margin:6px 6px 6px 0;border:0;border-radius:10px;background:#22c55e;color:#fff}.elx-muted{opacity:.8}</style>`;
-function shell(){if($("elx-launch"))return;document.body.insertAdjacentHTML("beforeend",`${addon_css}<button id="elx-launch">✦ More Features</button><div id="elx-panel"><div class="elx-wrap"><div class="elx-head"><div><b style="font-size:20px">EarnLink Nepal</b><div class="elx-muted">Tasks · Notices · Gift / Transfer</div></div><button class="elx-close" id="elx-close">✕ Close</button></div><div id="elx-content"></div></div></div>`);$("elx-launch").onclick=()=>openPanel();$("elx-close").onclick=()=>$("elx-panel").classList.remove("open")}
+function shell(){if($("elx-launch"))return;document.body.insertAdjacentHTML("beforeend",`${addon_css}<button id="elx-launch">✦ More Features</button><div id="elx-panel"><div class="elx-wrap"><div class="elx-head"><div><b style="font-size:20px">EarnLink Nepal</b><div class="elx-muted">Tasks · Notices</div></div><button class="elx-close" id="elx-close">✕ Close</button></div><div id="elx-content"></div></div></div>`);$("elx-launch").onclick=()=>openPanel();$("elx-close").onclick=()=>$("elx-panel").classList.remove("open")}
 function openPanel(){if(!currentUser){alert("Please login first.");return}$("elx-panel").classList.add("open");renderCustomer()}
 function msg(t){alert(t)}
 async function renderCustomer(){
  const root=$("elx-content");root.innerHTML=`<section class="elx-card"><h3>📌 Notices</h3><div id="elx-notices" class="elx-muted">Loading...</div></section>
- <section class="elx-card"><h3>🎯 Available Tasks</h3><div id="elx-tasks" class="elx-muted">Loading...</div></section>
- <section class="elx-card"><h3>🎁 Gift / Transfer Points</h3><div class="elx-muted">Send points to another verified EarnLink member. Minimum 100 points; Admin reviews the request.</div><label>Receiver 6-digit UID</label><input class="elx-input" id="elx-uid" inputmode="numeric" maxlength="6" placeholder="Enter receiver UID"><button class="elx-btn alt" id="elx-find">Find customer</button><div id="elx-recipient" class="elx-muted"></div><label>Points to send</label><input class="elx-input" id="elx-amount" type="number" min="100" value="100"><button class="elx-btn" id="elx-transfer">Submit transfer request</button><div id="elx-transfer-msg" class="elx-muted"></div></section>`;
- await loadNotices();await loadTasks();try{const F=(await getDoc(doc(db,"settings","main"))).data()?.ft||{};for(const [k,id] of [["notice","elx-notices"],["task","elx-tasks"],["gift","elx-uid"]])if(F[k]===false)$(id).closest("section").style.display="none"}catch(e){}
- $("elx-find").onclick=async()=>{const uid=$("elx-uid").value.trim();selectedRecipient=null;if(!/^\d{6}$/.test(uid)){msg("Enter a valid 6-digit UID.");return}try{const s=await getDoc(doc(db,"uidDirectory",uid));if(!s.exists()){msg("Customer not found.");return}const d=s.data();if(d.authUid===currentUser.uid){msg("You cannot transfer points to yourself.");return}selectedRecipient={uid,authUid:d.authUid,name:d.name||"EarnLink Customer"};$("elx-recipient").innerHTML=`Selected: <b>${esc(selectedRecipient.name)}</b> · UID ${uid}`;}catch(e){msg("Could not find customer: "+e.message)}};
- $("elx-transfer").onclick=async()=>{const amount=Number($("elx-amount").value);if(!selectedRecipient){msg("Find and select receiver first.");return}if(!Number.isInteger(amount)||amount<100){msg("Minimum transfer is 100 points.");return}try{const me=await getDoc(doc(db,"users",currentUser.uid));if(!me.exists()||Number(me.data().points||0)<amount){msg("Insufficient points.");return}await addDoc(collection(db,"transferRequests"),{fromUid:currentUser.uid,fromName:currentUser.displayName||me.data().name||"Customer",toUid:selectedRecipient.authUid,toPublicUid:selectedRecipient.uid,toName:selectedRecipient.name,amount,status:"pending",createdAt:serverTimestamp()});$("elx-transfer-msg").textContent="Request submitted. Points will move only after Admin approval.";msg("Transfer request submitted for Admin review.");}catch(e){msg("Transfer request failed: "+e.message)}};
+ <section class="elx-card"><h3>🎯 Available Tasks</h3><div id="elx-tasks" class="elx-muted">Loading...</div></section>`;
+ await loadNotices();await loadTasks();try{const F=(await getDoc(doc(db,"settings","main"))).data()?.ft||{};for(const [k,id] of [["notice","elx-notices"],["task","elx-tasks"]])if(F[k]===false)$(id).closest("section").style.display="none"}catch(e){}
 }
 async function loadNotices(){const el=$("elx-notices");try{const s=await getDocs(query(collection(db,"notices"),where("active","==",true),limit(30)));el.innerHTML=s.empty?"No active notices.":s.docs.map(x=>`<div class="elx-item"><b>${esc(x.data().title)}</b><div>${esc(x.data().body)}</div><div class="elx-muted">${x.data().createdAt?.toDate?.().toLocaleString?.()||""}</div></div>`).join("")}catch(e){el.textContent="Notice loading unavailable."}}
 async function loadTasks(){const el=$("elx-tasks");try{const s=await getDocs(query(collection(db,"manualTasks"),where("active","==",true),limit(50)));el.innerHTML=s.empty?"No available tasks yet.":s.docs.map(x=>{const d=x.data();return `<div class="elx-item"><b>${esc(d.title)}</b> <span class="elx-pill">${esc(d.category||"Custom")}</span><div>${esc(d.description||"")}</div><div class="elx-muted">Reward: ${Number(d.reward||0)} points · ${esc(d.deadline||"No deadline")}</div>${d.url?`<p><a style="color:#69dfb0" href="${esc(d.url)}" target="_blank" rel="noopener">Open task link</a></p>`:""}<button class="elx-btn" data-task="${x.id}">Accept task</button></div>`}).join("");el.querySelectorAll("[data-task]").forEach(b=>b.onclick=async()=>{try{const proof=prompt("Enter your task completion proof (short text or screenshot URL):");if(!proof||!proof.trim()){msg("Please provide proof before submitting.");return}const ref=doc(db,"taskSubmissions",currentUser.uid+"_"+b.dataset.task);await setDoc(ref,{uid:currentUser.uid,taskId:b.dataset.task,status:"pending",submittedAt:serverTimestamp(),proof:proof.trim().slice(0,1000),rewardPending:true},{merge:false});msg("Task accepted. Reward will remain Pending until verification.");b.disabled=true;b.textContent="Accepted / Pending"}catch(e){msg("Could not accept task: "+e.message)}})}catch(e){el.textContent="Task loading unavailable."}}
