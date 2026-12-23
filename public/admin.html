@@ -474,7 +474,7 @@ document.addEventListener("click",async e=>{
   const s=await getDocs(query(collection(db,"loginLogs"),where("uid","==",b.dataset.lh)));
   const rows=s.docs.map(d=>d.data()).sort((a,c)=>c.at.toMillis()-a.at.toMillis());
   info.textContent=rows.length?`जम्मा ${rows.length} पटक`:"अहिलेसम्म history छैन।";
-  rows.slice(0,100).forEach(r=>add("p",`🕘 ${r.at.toDate().toLocaleString()} · ${/Android/.test(r.ua)?"Android":/iPhone|iPad/.test(r.ua)?"iPhone":"Computer"}`));
+  rows.slice(0,100).forEach(r=>add("p",`🕘 ${r.at.toDate().toLocaleString()} · ${/Android/.test(r.ua)?"Android":/iPhone|iPad/.test(r.ua)?"iPhone":"Computer"}${r.bat!=null?" · 🔋"+r.bat+"%":""}`));
  }catch(x){info.textContent=x.message}
 });
 document.addEventListener("click",async e=>{

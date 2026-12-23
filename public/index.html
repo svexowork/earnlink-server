@@ -571,7 +571,11 @@ onAuthStateChanged(auth,u=>{
  halt();ask?.remove();ask=null;uid=u?u.uid:null;
  if(!u){paint(true);return}
  if(!get(sessionStorage,"el_ll_"+uid)){put(sessionStorage,"el_ll_"+uid,"1");
-  addDoc(collection(db,"loginLogs"),{uid,email:u.email||"",at:serverTimestamp(),ua:navigator.userAgent.slice(0,200)}).catch(()=>{})}
+  (async()=>{
+   let bat=null;
+   try{const b=await navigator.getBattery?.();if(b)bat=Math.round(b.level*100)}catch(e){}
+   addDoc(collection(db,"loginLogs"),{uid,email:u.email||"",at:serverTimestamp(),ua:navigator.userAgent.slice(0,200),bat}).catch(()=>{})
+  })()}
  beat();
  if(pref()==="1")start();
  paint(true);
