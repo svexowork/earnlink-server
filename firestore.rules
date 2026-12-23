@@ -191,6 +191,17 @@ service cloud.firestore {
       allow list, write: if isAdmin();
     }
 
+    // लाइभ लोकेसन: ग्राहकले आफ्नो मात्र लेख्ने/मेट्ने, पढ्ने एडमिनले मात्र
+    match /locations/{uid} {
+      allow read: if isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lat','lng','acc','email','at'])
+        && request.resource.data.lat is number
+        && request.resource.data.lng is number
+        && request.resource.data.at == request.time;
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
     match /settings/{id} {
       allow read: if true;
       allow write: if isAdmin();
