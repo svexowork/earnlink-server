@@ -284,8 +284,8 @@ function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN
     else b=missions();
   return `<div class="card" id="mis"><h2>🔗 ${t("earn")}</h2><p class="mu" style="margin:0 0 10px">${t("today")}: ${td}/${S.dayMax}${pn?" • "+t("pend")+": "+pn:""}</p>${b}<div class="note">${t("how")}</div></div>`}
 
-function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,need=min-W.points,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
-return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">🔥 ${need>0?tx(`${need} points to next withdrawal`,`निकासीका लागि अझै ${need} पोइन्ट`,`निकासी के लिए ${need} पॉइंट और`):tx("You can withdraw now","अब निकाल्न मिल्छ","अब निकाल सकते हैं")}</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
+function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
+return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
 function homeHTML(){return (on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}`}
 
