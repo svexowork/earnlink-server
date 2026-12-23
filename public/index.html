@@ -215,7 +215,7 @@ const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a
 const primeBase=()=>S.primeKeep===false?W.points:earnedAll();
 const primeNow=()=>Math.max(autoPrime(primeBase()),Math.min(8,Math.max(0,+BG.prime||0)));
 const bonusNow=()=>{const n=primeNow();return n?Math.max(0,parseInt(S.primeBonus?.[n-1])||0):0};
-const myBadges=z=>(BG.verified?" "+tickSvg(z):"")+(BG.tag?" "+tagSvg(BG.tag,z):"");
+const myBadges=z=>(BG.verified?" "+tickSvg(z):"")+(primeNow()?" "+primeSvg(primeNow(),z):"")+(BG.tag?" "+tagSvg(BG.tag,z):"");
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},r:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 // भाषा: सुरु मा English। खाता (Account) मा गएर मात्र बदल्न मिल्छ
@@ -422,7 +422,7 @@ function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(docume
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home","🏠",t("home")],["redeem","🎁",t("redeem")],["wd","💸",t("wdt")],["hist","🧾",t("hist")],["acct","👤",t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
   if(tab=="gift"?!on("gift"):!on(tab))tab="home";
-  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}${myBadges(20)}</h1><b>${W.points} ⭐</b></div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
 
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
   if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);            // eSewa नम्बर: १० अंकभन्दा बढी हुँदैन
