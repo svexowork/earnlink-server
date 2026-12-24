@@ -1,1 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EarnLink Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23052e16' stroke='%2322c55e' stroke-width='4'/%3E%3Cpath d='M21 19h23v7H29v5h13v6H29v5h15v7H21z' fill='%23fff'/%3E%3C/svg%3E">
+<script src="/badges.js"></script>
+<script id="desk-fit">
+(function(){function fit(){var d=document.documentElement,w=screen.width;d.style.zoom="";var k=(navigator.maxTouchPoints>0&&w<600&&window.innerWidth>w*1.5)||window.innerWidth>=900;d.classList.toggle("desk",k);
+if(navigator.maxTouchPoints>0&&w<600&&window.innerWidth>w*1.5)d.style.zoom=window.innerWidth/w}
+fit();addEventListener("orientationchange",function(){setTimeout(fit,300)})})();
+</script>
+<style>
+:root{--bg:#060e0b;--sf:rgba(255,255,255,.06);--sf2:rgba(255,255,255,.09);--bd:rgba(255,255,255,.12);--tx:#f1f5f3;--mu:#94a89e;--pr:#22c55e;--ok:#34d399;--er:#f87171;--wa:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(900px 450px at 0% -10%,rgba(16,85,55,.42),transparent),radial-gradient(700px 400px at 100% 0%,rgba(14,116,144,.2),transparent),var(--bg);min-height:100vh;padding:14px 14px 104px;font-variant-numeric:tabular-nums}
+.wrap{max-width:580px;margin:0 auto;position:relative;z-index:1}
+.desk .wrap{max-width:920px;padding-left:82px}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}h2{margin:0 0 10px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:13px;line-height:1.45}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.lg{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid var(--bd)}.lgb{display:block;width:88px;height:88px;border-radius:22px;margin:0 auto 12px;border:1px solid var(--bd)}
+.card{background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--bd);border-top-color:rgba(255,255,255,.2);border-radius:18px;padding:15px;margin-bottom:12px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row.nw{flex-wrap:nowrap}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}.desk .grid2{grid-template-columns:1.25fr 1fr}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}.desk .kpis{grid-template-columns:repeat(3,1fr)}
+.kpi{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.kpi:hover,.kpi:active{background:var(--sf2);border-color:rgba(34,197,94,.45)}
+.kpi .kh{display:flex;align-items:center;justify-content:space-between;color:var(--mu);font-size:12px;font-weight:600}
+.kpi b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.kpi small{font-size:11px;color:var(--mu)}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:rgba(0,0,0,.28);color:var(--tx);font-size:15px;margin:4px 0 10px;outline:none;font-family:inherit;max-width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+textarea{resize:vertical;min-height:84px}select option{background:#0b1713;color:#fff}
+label{display:block;font-size:12px;color:var(--mu);font-weight:600;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border:1px solid rgba(74,222,128,.35);border-radius:12px;background:linear-gradient(155deg,#22c55e,#16a34a);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s,opacity .15s}
+.btn:active{transform:scale(.97)}.btn.g{background:linear-gradient(155deg,#10b981,#059669)}.btn.r{background:linear-gradient(155deg,#ef4444,#b91c1c);border-color:rgba(248,113,113,.35)}
+.btn.o{background:rgba(255,255,255,.06);border-color:var(--bd);color:var(--tx)}.btn.w{width:100%}.btn.s{padding:7px 11px;font-size:13px;border-radius:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.subtabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.subtabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:11px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.subtabs button.on{background:rgba(34,197,94,.2);border-color:rgba(74,222,128,.65);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);cursor:pointer}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);font-weight:600}
+.chip.ok{color:var(--ok);border-color:#34d39955;background:#34d39914}.chip.warn{color:var(--wa);border-color:#fbbf2455;background:#fbbf2414}.chip.bad{color:var(--er);border-color:#f8717155;background:#f8717114}.chip.mu{color:var(--mu)}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);font-weight:600}
+.st.pending{color:var(--wa);border-color:#fbbf2455;background:#fbbf2414}.st.completed{color:var(--ok);border-color:#34d39955;background:#34d39914}.st.rejected{color:var(--er);border-color:#f8717155;background:#f8717114}
+.it{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.it:last-child{border:0}
+.hd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;color:var(--tx);font-family:inherit}
+.hd .mn{flex:1;min-width:0;display:flex;flex-direction:column}.hd .mn b{font-size:15px}
+.sb{font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cv{color:var(--mu);font-size:14px;width:16px;text-align:center}.ic{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.acc{padding:0;overflow:hidden}.acc .hd{padding:14px}.acc.open .hd{border-bottom:1px solid rgba(255,255,255,.08)}.acc .bd{padding:14px;animation:fadeIn .18s ease}
+.item{border-bottom:1px solid rgba(255,255,255,.08)}.item:last-child{border:0}.item .hd{padding:11px 0}.item .bd{padding:0 0 12px 40px;animation:fadeIn .18s ease}
+.item.pend{border-left:3px solid var(--wa);padding-left:10px;margin-left:-3px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;font-size:13px;border-bottom:1px dashed rgba(255,255,255,.09)}
+.kv>span:first-child{color:var(--mu);flex:0 0 auto}.kv>span:last-child{text-align:right;word-break:break-word}
+.pkr{display:grid;grid-template-columns:1fr 104px auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.pkr:last-child{border:0}.pkr input:not([type=checkbox]){margin:0;padding:8px 10px}
+.tgl{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mu)}.tgl input{width:18px;height:18px;margin:0}
+.lkb{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.03)}
+.savebar{position:sticky;bottom:76px;z-index:15;padding:8px;background:rgba(8,18,14,.92);border:1px solid var(--bd);border-radius:14px;backdrop-filter:blur(12px)}
+.desk .savebar{bottom:12px}
+a{color:#86efac}
+.donut{width:110px;height:110px;border-radius:50%;margin:8px auto;display:grid;place-content:center;text-align:center}.donut b{width:78px;height:78px;border-radius:50%;background:#0a1511;display:grid;place-content:center;font-size:18px}
+.pres{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+.pres button{height:38px;border-radius:10px;border:2px solid var(--bd);cursor:pointer}
+.pres button.on{border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.35)}
+/* Bottom dock (Mobile) & Left rail (Desktop) — matching index.html */
+#adnav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:rgba(10,20,16,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 10px 28px rgba(0,0,0,.45);z-index:25}
+#adnav button{position:relative;flex:1;max-width:90px;background:none;border:0;color:var(--mu);font-size:11px;font-weight:600;padding:6px 2px;border-radius:14px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+#adnav button.on{color:#fff;background:rgba(34,197,94,.22);border:1px solid rgba(74,222,128,.35)}
+#adnav .bdg{position:absolute;top:3px;right:10px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--wa);color:#052010;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.desk #adnav{left:8px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:70px;flex-direction:column;padding:8px 5px;gap:6px}
+.desk #adnav button{flex:0 0 auto;width:100%;max-width:none;padding:8px 2px}
+.desk #adnav .bdg{right:6px}
+.railout{display:none!important}.desk .railout{display:flex!important}
+/* Modals & Toast */
+#md{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,7,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:50}
+#md.on{display:flex;animation:fadeIn .15s ease-out}
+.mb{width:100%;max-width:400px;max-height:86vh;overflow:auto;background:#0e1c17;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 55px rgba(0,0,0,.6)}
+.mb h3{margin:8px 0 6px;font-size:18px}.mb p{margin:0 0 12px;color:var(--mu);font-size:13px;line-height:1.45}
+.mi{width:50px;height:50px;margin:0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.4);color:#86efac}
+.mi.d{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#fca5a5}
+.mr{display:flex;gap:8px;margin-top:10px}.mr .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#13251e;border:1px solid rgba(74,222,128,.35);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:70;max-width:90%;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#wl{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,8,7,.5);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+#wl.on{opacity:1;pointer-events:auto}
+.wb{width:100%;max-width:320px;text-align:center;background:#0e1c17;border:1px solid rgba(74,222,128,.35);border-radius:24px;padding:24px 20px}
+/* Crisp fast reveal (blur clears by ~120ms) */
+#bga{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;overflow:hidden}
+#bga i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(rgba(34,197,94,.18),transparent 65%);animation:bgm 16s ease-in-out infinite alternate}
+#bga i+i{right:0;bottom:0;background:radial-gradient(rgba(14,165,233,.14),transparent 65%);animation-delay:-8s}
+@keyframes bgm{to{transform:translate(20vw,18vh) scale(1.2)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rv>*{animation:rvl .24s cubic-bezier(.22,1,.36,1) both}
+.rv>:nth-child(2){animation-delay:.02s}.rv>:nth-child(3){animation-delay:.04s}.rv>:nth-child(n+4){animation-delay:.05s}
+@keyframes rvl{0%{opacity:0;filter:blur(3px);transform:translateY(8px) scale(.99)}50%{opacity:1;filter:blur(0px)}100%{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.rv>*,.acc .bd,.item .bd{animation:none}}
+</style>
+</head>
+<body>
+<div id="bga"><i></i><i></i></div>
+<div class="wrap" id="app"></div>
+<nav id="adnav" style="display:none"></nav>
+<div id="md"></div>
+<div id="wl"></div>
+<div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,writeBatch,runTransaction,query,orderBy,limit,onSnapshot,increment,where,getDocs,serverTimestamp,deleteField,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
+const ADMIN="ffcrs139@gmail.com";
+const PKG=["115","240","355","480","610","725","850","965","1090","1240","2530","5060","Weekly","Monthly"];
+const RS=[110,220,330,440,550,670,820,910,1000,1050,2060,4100,210,1030];
+const DEFSITE="https://earnlinknepal.pages.dev/";
+const DEF={siteUrl:DEFSITE,claimPts:10,dayMax:5,rcOn:false,minWd:500,ptRs:10,upiPtRs:16,upiMin:800,minSec:45,vpUrls:[],wa:"",tg:"",chLink:"",notice:"",noticeAt:0,costs:RS.map(r=>r*10),pkgOn:Array(14).fill(true)};
+
+const IC={
+ home:'<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ queue:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 5h6M9 12l2 2 4-4"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ promo:'<path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
+ design:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+ set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+ wallet:'<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20"/>',
+ gem:'<path d="M6 3h12l4 6-10 12L2 9z"/>',
+ gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ map:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
+ edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/>',
+ copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>',
+ tag:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/>'
+};
+const ic=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto">${IC[k]||""}</svg>`;
+const LOGO0=document.querySelector('link[rel="icon"]')?.href||"";let LOGO=LOGO0;
+const PCOL=["#94a3b8","#cd7f32","#c0c8d8","#fbbf24","#34d399","#38bdf8","#a78bfa","#f472b6","#ef4444"];
+const PDEF=[500,1000,2000,3500,5000,7500,10000,20000];
+const TAGS={mod:["Moderator","#10b981","M"],creator:["Creator","#a855f7","C"],vip:["VIP","#f59e0b","★"]};
+const svgB=(body,title,z)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="vertical-align:-.22em;flex:0 0 auto" role="img" aria-label="${title}"><title>${title}</title>${body}</svg>`;
+const tickSvg=(z=18)=>svgB('<circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',"Verified",z);
+const rays=(n,R,r)=>Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;return (12+q*Math.cos(a)).toFixed(2)+","+(12+q*Math.sin(a)).toFixed(2)}).join(" ");
+const medal=(c,inner,n=12)=>`<polygon points="${rays(n,11.8,10)}" fill="#b7791f"/><circle cx="12" cy="12" r="9.6" fill="#fcd34d"/><circle cx="12" cy="12" r="8" fill="#fff3bf"/><circle cx="12" cy="12" r="7" fill="${c}"/>${inner}`;
+const num=t=>`<text x="12" y="15.8" text-anchor="middle" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif" fill="#fff">${t}</text>`;
+const bimg=(k,title,z)=>S.badgeStyle!=="simple"&&window.BIMG?.[k]?`<img src="${window.BIMG[k]}" width="${Math.round(z*1.25)}" height="${Math.round(z*1.25)}" alt="${title}" title="${title}" style="border-radius:22%;vertical-align:-.3em;flex:0 0 auto">`:"";
+const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:n<7?14:18),"Prime "+n,z);
+const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.2 1.6v3.2c0 2.8-1.9 4.6-4.2 5.6-2.3-1-4.2-2.8-4.2-5.6V8.4z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.2l6 3.8-6 3.8z" fill="#fff"/>':'<path d="M8.6 8.5h6.8l2 2.7-5.4 5.6-5.4-5.6z" fill="#fff"/>'),TAGS[k][0],z):"";
+const BDEF={...(window.BIMG||{})};
+const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const x=document.querySelector('link[rel="icon"]');if(x&&LOGO)x.href=LOGO};
+const LOGOS=["logo",1,2,3,4,5,6,7,8,"mod","creator","vip"],lgName=k=>k=="logo"?"Website logo":TAGS[k]?TAGS[k][0]:"Prime "+k;
+const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
+
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3000)};
+const LB={pending:"Pending",completed:"Done",rejected:"Rejected"},pk=i=>PKG[i]!=null?PKG[i]+(i<12?" Diamonds":""):"?";
+const genKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(48)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
+const ms=v=>v&&v.toMillis?v.toMillis():0;
+
+function ask(o){return new Promise(res=>{const m=$("#md");
+  m.innerHTML=`<div class="mb" role="dialog" aria-modal="true"><div class="mi ${o.danger?"d":""}">${o.icon||ic("shield",24)}</div><h3>${esc(o.title)}</h3>${o.msg?`<p>${esc(o.msg)}</p>`:""}${o.html||""}${o.area?`<textarea id="mv" rows="4" maxlength="${o.max||400}" placeholder="${esc(o.ph||"")}">${esc(o.val||"")}</textarea>`:o.input?`<input id="mv" type="text" value="${esc(o.val||"")}" inputmode="${o.mode||"text"}" placeholder="${esc(o.ph||"")}" autocomplete="off">`:""}<div class="mr">${o.onlyOk?"":`<button class="btn o" id="mn">Cancel</button>`}<button class="btn ${o.danger?"r":"g"}" id="my">${esc(o.ok||"OK")}</button></div></div>`;
+  m.classList.add("on");const v=$("#mv");if(v)setTimeout(()=>v.focus(),50);
+  const done=x=>{m.classList.remove("on");m.innerHTML="";res(x)};
+  if($("#mn"))$("#mn").onclick=()=>done(false);$("#my").onclick=()=>done(v?v.value:true);
+  m.onclick=e=>{if(e.target===m)done(false)};if(v&&!o.area)v.onkeydown=e=>{if(e.key=="Enter")done(v.value);if(e.key=="Escape")done(false)}})}
+
+if(FB.apiKey.startsWith("PASTE")){$("#app").innerHTML='<div class="card"><h2>Setup needed</h2><p class="mu">Paste Firebase config in admin.html.</p></div>';throw new Error("no config")}
+const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+let VT="",user=null,OP=new Set(["d:hbg","s:ft"]),RF="all",UF="all",D=null,at="dash",sub={reqs:"wd",users:"list",promo:"codes"},cq="",CL=[],RQ=[],CD=[],RD=[],RC={pts:"50",max:"1",dur:"24",unit:"h",custom:"",cnt:"1"},U=[],MG={},S={...DEF},SK=[],DL=[],gotS=false,gotK=false,dlInit=false,unsubs=[],busy=false,dirty=false,msg="",BD={},GF=[],LG={},TK=[],TSB=[],TF0={id:"",title:"",url:"",btn:"Follow",pts:"20",icon:"",auto:"1"},TF={...TF0},LBG={},HBG={},PR=[],LOCS={},ANIM=false,BNR={},BNF=null,BNT=null,BTG=null;
+
+const site=()=>{let t=String((D&&D.siteUrl)||S.siteUrl||DEFSITE).trim();return t.endsWith("/")?t:t+"/"};
+function initDraft(){if(dlInit||!gotS||!gotK)return;DL=(Array.isArray(S.vpUrls)?S.vpUrls:[]).map((u,i)=>({u,k:SK[i]||String(i+1)}));D={vpt:VT,claimPts:S.claimPts,dayMax:S.dayMax,minSec:S.minSec,ptRs:S.ptRs,minWd:S.minWd,upiPtRs:S.upiPtRs,upiMin:S.upiMin,esTaxOn:S.esTaxOn?"1":"0",esTax:S.esTax||0,upiTaxOn:S.upiTaxOn?"1":"0",upiTax:S.upiTax||0,wa:S.wa||"",tg:S.tg||"",chLink:S.chLink||"",siteUrl:S.siteUrl||DEFSITE,costs:RS.map((r,i)=>S.costs&&S.costs[i]!=null?S.costs[i]:r*10),pkgOn:PKG.map((p,i)=>S.pkgOn?.[i]!==false)};PDEF.forEach((v,i)=>{D["pm"+i]=S.primeMin?.[i]??v;D["pb"+i]=S.primeBonus?.[i]??0});dlInit=true}
+const isOpen=k=>OP.has(k),uPhoto=u=>typeof u.photo=="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u.photo)?u.photo:"",banned=u=>u.banActive&&(!u.banUntil||u.banUntil>Date.now());
+const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><span>${v}</span></div>`:"";
+const acc=(k,icon,t,sub2,body)=>`<div class="card acc ${isOpen(k)?"open":""}"><button class="hd" data-tg="${k}"><span class="ic">${ic(icon,17)}</span><span class="mn"><b>${t}</b>${sub2?`<span class="mu sb">${sub2}</span>`:""}</span><span class="cv">${isOpen(k)?"▾":"▸"}</span></button>${isOpen(k)?`<div class="bd">${body}</div>`:""}</div>`;
+const rsOf=i=>Math.floor((parseInt(D.costs[i])||0)/Math.max(1,parseInt(D.ptRs)||10));
+
+async function smallImg(f){const im=await createImageBitmap(f),m=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=96;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);let q=.9,u=c.toDataURL("image/webp",q);while(u.length>20000&&q>.3)u=c.toDataURL("image/webp",q-=.1);return u}
+async function setIcon(k,f){try{const u=await smallImg(f);if(k=="new-task")TF.icon=u;else if(k.startsWith("t:"))await updateDoc(doc(db,"manualTasks",k.slice(2)),{icon:u});draw(1);toast("✓ Icon saved")}catch(x){toast("Error: "+(x.code||x.message))}}
+const pick=(k,has)=>`<label class="btn s o" style="display:inline-flex;margin:0;cursor:pointer">${ic("photo",14)} ${has?"Saved":"Icon"}<input type="file" accept="image/*" data-ic="${k}" hidden></label>`;
+async function setLogo(k,f){try{const im=await createImageBitmap(f),m=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);let q=.9,u=c.toDataURL("image/webp",q);while(u.length>70000&&q>.3)u=c.toDataURL("image/webp",q-=.1);if(u.length>70000)return toast("Photo too large, choose another");await setDoc(doc(db,"settings","badges"),{[k]:u},{merge:true});toast("✓ Logo updated")}catch(x){toast("Error: "+(x.code||x.message))}}
+
+let wlPend=false,wlT=0;
+function wlHide(){$("#wl")?.classList.remove("on")}
+function wlShow(){const w=$("#wl");if(!w)return;w.innerHTML=`<div class="wb"><img class="lgb" src="${LOGO}" alt=""><h3>EarnLink Admin</h3><p class="mu">Console ready</p></div>`;w.classList.add("on");clearTimeout(wlT);wlT=setTimeout(wlHide,1200)}
+function wlVoice(){try{const a=new Audio("welcome.mp3");a.play().catch(()=>{})}catch(x){}}
+function welcome(){try{if(sessionStorage.getItem("wl"))return;sessionStorage.setItem("wl","1")}catch(x){}wlShow();wlVoice()}
+document.addEventListener("click",e=>{if(e.target.closest?.("#wl"))wlHide()});
+
+let aab=false;const AAD=new Set();
+async function autoApprove(){if(!user||!S.autoApprove||aab)return;
+ const P=CL.filter(x=>x.status=="pending"&&x.uid&&Number(x.amt)>0&&!AAD.has(x.id));if(!P.length)return;aab=true;let ok=0;
+ try{for(const x of P){AAD.add(x.id);const done=await runTransaction(db,async tx=>{const cr=doc(db,"claims",x.id),cs=await tx.get(cr);if(!cs.exists()||cs.data().status!="pending")return false;tx.update(cr,{status:"completed",doneAt:Date.now(),auto:true});tx.update(doc(db,"users",cs.data().uid),{points:increment(Number(cs.data().amt))});return true});if(done)ok++}if(ok)toast("Auto-approved "+ok+" claim"+(ok>1?"s":""))}
+ catch(e){toast("Auto-approve error: "+(e.code||e.message))}finally{aab=false}}
+
+const readTs=s=>s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});
+onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];gotS=gotK=dlInit=false;D=null;
+  if(u&&(u.email||"").toLowerCase()!==ADMIN.toLowerCase()){signOut(auth);msg="This account is not admin.";user=null;return draw()}
+  user=u;if(u){msg="";welcome();const er=e=>toast("Error: "+e.code);
+   unsubs=[onSnapshot(query(collection(db,"claims"),orderBy("at","desc"),limit(300)),s=>{CL=s.docs.map(d=>({id:d.id,...d.data()}));draw();autoApprove()},er),
+    onSnapshot(query(collection(db,"reqs"),orderBy("at","desc"),limit(300)),s=>{RQ=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(query(collection(db,"codes"),orderBy("at","desc"),limit(300)),s=>{CD=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(query(collection(db,"rdm"),orderBy("at","desc"),limit(1000)),s=>{RD=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(collection(db,"badges"),s=>{BD={};s.docs.forEach(d=>BD[d.id]=d.data());draw()},er),
+    onSnapshot(query(collection(db,"transferRequests"),where("status","==","pending")),s=>{GF=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(collection(db,"manualTasks"),s=>{TK=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(query(collection(db,"taskSubmissions"),where("status","==","pending")),s=>{TSB=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(collection(db,"presence"),s=>{PR=readTs(s);draw()},er),
+    onSnapshot(collection(db,"locations"),s=>{LOCS=Object.fromEntries(readTs(s).map(x=>[x.id,x]));draw()},er),
+    onSnapshot(doc(db,"settings","loginbg"),s=>{LBG=s.data()||{};draw()},er),
+    onSnapshot(doc(db,"settings","homebg"),s=>{HBG=s.data()||{};draw()},er),
+    onSnapshot(doc(db,"settings","banner"),s=>{BNR=s.data()||{};draw()},er),
+    onSnapshot(doc(db,"settings","anim"),s=>{ANIM=!!s.data()?.on;$("#bga").style.display=ANIM?"block":"none";draw()},()=>{}),
+    onSnapshot(doc(db,"settings","badges"),s=>{LG=s.data()||{};setLogos(LG);draw()},er),
+    onSnapshot(collection(db,"msgs"),s=>{MG={};s.docs.forEach(d=>MG[d.id]=d.data());draw()},er),
+    onSnapshot(collection(db,"users"),s=>{U=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
+    onSnapshot(doc(db,"settings","main"),s=>{if(s.exists())S={...DEF,...s.data()};else setDoc(doc(db,"settings","main"),DEF).catch(()=>{});gotS=true;initDraft();draw();autoApprove()},er),
+    onSnapshot(doc(db,"secret","main"),s=>{SK=s.exists()&&Array.isArray(s.data().ks)?s.data().ks:[];VT=s.exists()?String(s.data().vpt||""):"";gotK=true;initDraft();draw()},er)];
+   getDocs(query(collection(db,"locHist"),where("at","<",new Date(Date.now()-30*864e5)),limit(300))).then(s=>s.docs.forEach(d=>deleteDoc(d.ref))).catch(()=>{});}
+  draw()});
+
+const uName=x=>{const u=U.find(y=>y.id==x.uid);return (u&&u.name)||x.name||"—"},uMail=x=>{const u=U.find(y=>y.id==x.uid);return (u&&u.email)||x.email||""};
+const chip=(c,txt)=>`<span class="chip ${c}">${txt}</span>`;
+function claimChips(x){const out=[];if(x.ts&&x.s0){const sec=Math.round((ms(x.ts)-ms(x.s0))/1000);out.push(chip(sec>=(S.minSec||45)?"ok":"bad",sec+"s"))}if(x.li!=null)out.push(chip("mu","Link #"+(x.li+1)));if(x.ref!=null)out.push(x.ref?chip("ok",esc(x.ref)):chip("warn","no referrer"));return out.join("")}
+const bdg=id=>{const b=BD[id]||{},pts=(U.find(y=>y.id==id)||{}).points||0;let p=0;const base=S.primeKeep===false?pts:(b.earned||0);(S.primeMin||PDEF).forEach((v,i)=>{if(v>0&&base>=v)p=i+1});p=Math.max(p,b.prime||0);return (b.verified?" "+tickSvg(16):"")+(p?" "+primeSvg(p,17):"")+(b.tag?" "+tagSvg(b.tag,17):"")};
+const onlineUsers=()=>PR.filter(r=>Date.now()-r.t<150000).sort((a,b)=>b.t-a.t);
+function dashHTML(){
+ const day=t=>Math.floor((Number(t)+20700000)/864e5),d=day(Date.now()),v=[6,5,4,3,2,1,0].map(n=>CL.filter(c=>day(c.at)==d-n).length),max=Math.max(1,...v);
+ const pts=v.map((n,i)=>`${i*50},${86-n/max*72}`).join(" ");
+ const onN=onlineUsers().length,pRq=RQ.filter(x=>x.status=="pending").length,pGf=GF.length,pCl=CL.filter(x=>x.status=="pending").length;
+ const rDone=RQ.filter(x=>x.status=="completed").length,rPend=pRq,rRej=RQ.filter(x=>x.status=="rejected").length,rTot=rDone+rPend+rRej;
+ const d1=rTot?rDone/rTot*360:0,d2=rTot?rPend/rTot*360:0,bg=rTot?`conic-gradient(#34d399 0 ${d1}deg,#fbbf24 ${d1}deg ${d1+d2}deg,#f87171 ${d1+d2}deg 360deg)`:"rgba(255,255,255,.1)";
+ const kpi=(jump,lbl,val,sub2,ico)=>`<button class="kpi" data-jump="${jump}"><span class="kh"><span>${lbl}</span>${ic(ico,15)}</span><b>${val}</b><small>${sub2}</small></button>`;
+ const att=[...GF.map(g=>({t:"Gift",n:`${g.fromName} → ${g.toName}`,s:`${g.amount} pts`,j:"reqs:gifts"})),...RQ.filter(x=>x.status=="pending").map(x=>({t:x.type=="wd"?"Withdraw":"Order",n:uName(x),s:`${x.cost} pts`,j:"reqs:wd"})),...TSB.map(x=>({t:"Task",n:uName(x),s:TK.find(k=>k.id==x.taskId)?.title||"Task",j:"reqs:tasks"}))].slice(0,5);
+ return `<div class="kpis">
+  ${kpi("users:list","Total Users",U.length,"Registered accounts","users")}
+  ${kpi("users:live","Online Now",onN,"Active in last 2.5m","map")}
+  ${kpi("reqs:wd","Pending Payouts",pRq+pGf,`${pRq} req • ${pGf} gift`,"wallet")}
+  ${kpi("reqs:claims","Pending Claims",pCl,S.autoApprove?"Auto-approve ON":"Manual review","link")}
+  ${kpi("reqs:claims","Claims Today",v[6],"Last 24h links","bolt")}
+  ${kpi("reqs:tasks","Task Reviews",TSB.length,"Waiting approval","queue")}
+ </div>
+ <div class="grid2">
+  <div class="card"><h2>${ic("bolt",17)} Claims — Last 7 Days</h2>
+   <svg viewBox="-12 0 324 108" style="width:100%"><polygon points="0,86 ${pts} 300,86" fill="rgba(34,197,94,.2)"/><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round"/>${v.map((n,i)=>`<circle cx="${i*50}" cy="${86-n/max*72}" r="3.5" fill="#86efac"/><text x="${i*50}" y="103" font-size="11" fill="#94a89e" text-anchor="middle">${n}</text>`).join("")}</svg>
+  </div>
+  <div class="card"><h2>${ic("wallet",17)} Requests Overview</h2>
+   <div class="row" style="justify-content:center;gap:18px">
+    <div class="donut" style="background:${bg};margin:4px 0"><b>${rTot}</b></div>
+    <div style="font-size:13px;line-height:1.9">
+     <div><span style="color:var(--ok)">●</span> Done: <b>${rDone}</b></div>
+     <div><span style="color:var(--wa)">●</span> Pending: <b>${rPend}</b></div>
+     <div><span style="color:var(--er)">●</span> Rejected: <b>${rRej}</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="card"><h2>${ic("set",17)} Quick Controls</h2>
+  <div class="it"><div class="row"><span><b>Auto-approve claims</b><div class="mu">Approve new link claims automatically while open</div></span><button class="btn s ${S.autoApprove?"g":"r"}" id="aatog">${S.autoApprove?"ON":"OFF"}</button></div></div>
+  <div class="it"><div class="row"><span><b>Redeem codes</b><div class="mu">Allow users to claim promo codes</div></span><button class="btn s ${S.rcOn?"g":"r"}" id="rctog">${S.rcOn?"ON":"OFF"}</button></div></div>
+  <div class="it"><div class="row"><span><b>Background animation</b><div class="mu">Ambient motion on app & admin</div></span><button class="btn s ${ANIM?"g":"r"}" id="anmtog">${ANIM?"ON":"OFF"}</button></div></div>
+  <div class="it"><div class="row"><span><b>Global notice</b><div class="mu">${S.notice?esc(S.notice.slice(0,55))+(S.notice.length>55?"…":""):"No active notice"}</div></span><button class="btn s o" data-jump="set:s:notice">Edit</button></div></div>
+ </div>
+ <div class="card"><div class="row"><h2 style="margin:0">${ic("bell",17)} Needs Attention (${pRq+pGf+TSB.length})</h2>${att.length?`<button class="btn s o" data-jump="reqs:wd">Open Queue</button>`:""}</div>
+  ${att.length?att.map(x=>`<div class="it"><div class="row"><div><b>${esc(x.n)}</b><div class="mu">${esc(x.t)} • ${esc(x.s)}</div></div><button class="btn s o" data-jump="${x.j}">Review</button></div></div>`).join(""):`<p class="mu" style="margin:8px 0 0">Everything is caught up.</p>`}
+ </div>`;
+}
+
+const taskDo=(id,ok)=>ok?runTransaction(db,async tx=>{const r=doc(db,"taskSubmissions",id),x=await tx.get(r);if(!x.exists()||x.data().status!=="pending")throw Error("Already processed");const d=x.data();if(id!==d.uid+"_"+d.taskId)throw Error("Invalid ID");const k=await tx.get(doc(db,"manualTasks",d.taskId)),ur=doc(db,"users",d.uid),u=await tx.get(ur),n=Number(k.exists()?k.data().reward:NaN);if(!u.exists()||!Number.isInteger(n)||n<0)throw Error("Missing task/user");tx.update(ur,{points:increment(n)});tx.update(r,{status:"approved",approvedAt:serverTimestamp(),approvedBy:user.uid,reward:n})}):deleteDoc(doc(db,"taskSubmissions",id));
+const giftDo=(id,ok)=>runTransaction(db,async tx=>{const r=doc(db,"transferRequests",id),s=await tx.get(r);if(!s.exists()||s.data().status!=="pending")throw Error("Already processed");const d=s.data();if(!ok){tx.update(r,{status:"rejected",reviewedAt:serverTimestamp(),reviewedBy:user.uid});return}const from=doc(db,"users",d.fromUid),to=doc(db,"users",d.toUid),fs=await tx.get(from),ts=await tx.get(to),n=Number(d.amount);if(!fs.exists()||!ts.exists())throw Error("Account missing");if(!Number.isInteger(n)||n<100||Number(fs.data().points||0)<n)throw Error("Not enough points");tx.update(from,{points:increment(-n)});tx.update(to,{points:increment(n)});tx.update(r,{status:"approved",approvedAt:serverTimestamp(),approvedBy:user.uid});tx.set(doc(collection(db,"transfers")),{fromUid:d.fromUid,toUid:d.toUid,amount:n,requestId:id,createdAt:serverTimestamp(),status:"completed"})});
+
+function queueHTML(){
+ const s=sub.reqs||"wd",pRq=RQ.filter(x=>x.status=="pending").length,pc=CL.filter(x=>x.status=="pending").length;
+ let h=`<div class="subtabs">
+  <button data-sub="reqs:wd" class="${s=="wd"?"on":""}">${ic("wallet",14)} Orders & Withdraw (${pRq})</button>
+  <button data-sub="reqs:gifts" class="${s=="gifts"?"on":""}">${ic("gift",14)} Gifts (${GF.length})</button>
+  <button data-sub="reqs:claims" class="${s=="claims"?"on":""}">${ic("link",14)} Claims (${pc})</button>
+  <button data-sub="reqs:tasks" class="${s=="tasks"?"on":""}">${ic("queue",14)} Tasks (${TSB.length})</button>
+ </div>`;
+ if(s=="wd"){
+  const cnt=t=>RQ.filter(x=>t=="all"||x.status==t).length,L=RQ.filter(x=>RF=="all"||x.status==RF);
+  h+=`<div class="card"><h2>${ic("wallet",17)} Withdraw & Diamond Orders</h2>
+   <div class="subtabs" style="margin-bottom:8px">${[["all","All"],["pending","Pending"],["completed","Done"],["rejected","Rejected"]].map(f=>`<button data-rf="${f[0]}" class="${RF==f[0]?"on":""}">${f[1]} (${cnt(f[0])})</button>`).join("")}</div>
+   ${L.length?L.map(x=>{const wd=x.type=="wd",up=x.method=="upi",rs=Math.floor(Math.floor((x.cost||0)/((up?S.upiPtRs:S.ptRs)||10))*(100-(x.tax||0))/100),u=U.find(y=>y.id==x.uid),k="r:"+x.id,o=isOpen(k),w=u?String(u.wa||"").replace(/\D/g,""):"",t=u?String(u.tg||"").replace(/\W/g,""):"";
+    return `<div class="item ${x.status=="pending"?"pend":""}"><button class="hd" data-tg="${esc(k)}"><span class="ic">${ic(wd?"wallet":"gem",16)}</span><span class="mn"><b>${wd?(up?"UPI ₹":"eSewa Rs ")+esc(rs):esc(pk(x.pk))}</b><span class="mu sb">${esc(uName(x))} • ${esc(x.cost)} pts</span></span><span class="st ${esc(x.status)}">${LB[x.status]||esc(x.status)}</span><span class="cv">${o?"▾":"▸"}</span></button>
+    ${o?`<div class="bd">${kv(wd?(up?"UPI ID":"eSewa number"):"Free Fire UID",`<b>${esc(wd?x.esewa:x.ffid)}</b> <button class="btn o s" data-cc="${esc(wd?x.esewa:x.ffid)}">${ic("copy",13)} Copy</button>`)}${kv(wd?"Pay amount":"Package",wd?"<b>"+(up?"₹":"Rs ")+esc(rs)+"</b>":esc(pk(x.pk)))}${kv("Points",esc(x.cost)+" pts")}${wd&&x.tax?kv("Tax",esc(x.tax)+"%"):""}${wd&&x.rs!=rs?`<div class="chips">${chip("bad","Client Rs "+esc(x.rs)+" ignored — pay "+rs)}</div>`:""}${kv("Reason",esc(x.reason))}${kv("Message",esc(x.adminMsg))}${kv("User",esc(uName(x)))}${kv("Email",esc(uMail(x)))}${(()=>{const c=CL.filter(y=>y.uid==x.uid&&y.status=="completed");return kv("Missions (last 300)",c.length)+kv("Earned",c.reduce((s,y)=>s+Number(y.amt||0),0)+" pts")+kv("Balance",(u?u.points||0:0)+" pts")})()}${w?kv("WhatsApp",`<a href="https://wa.me/${w}" target="_blank" rel="noopener">${esc(w)}</a>`):""}${t?kv("Telegram",`<a href="https://t.me/${t}" target="_blank" rel="noopener">@${esc(t)}</a>`):""}${kv("Time",esc(new Date(x.at).toLocaleString()))}${x.status=="pending"?`<div class="acts"><button class="btn g s" data-ra="${esc(x.id)}">${ic("check",14)} ${wd?"Paid":"Delivered"}</button><button class="btn r s" data-rr="${esc(x.id)}">${ic("x",14)} Reject + refund</button></div>`:""}</div>`:""}</div>`}).join(""):`<p class="mu">No requests</p>`}</div>`;
+ }
+ else if(s=="gifts"){
+  h+=`<div class="card"><h2>${ic("gift",17)} Gift Requests (${GF.length})</h2>${GF.map(g=>{const u=U.find(y=>y.id==g.fromUid);return `<div class="it"><b>${esc(g.fromName)} → ${esc(g.toName)}</b><div class="mu">UID ${esc(g.toPublicUid)} • ${esc(g.amount)} pts • sender balance: ${esc(u?u.points||0:"?")} pts</div><div class="mu">${esc(u?u.email||"":"")}</div><div class="acts"><button class="btn g s" data-ga="${esc(g.id)}">${ic("check",14)} Approve</button><button class="btn r s" data-gr="${esc(g.id)}">${ic("x",14)} Reject</button></div></div>`}).join("")||`<p class="mu">No pending gifts</p>`}</div>`;
+ }
+ else if(s=="claims"){
+  h+=`<div class="card"><div class="row"><h2 style="margin:0">${ic("bolt",17)} Auto-approve</h2><button class="btn ${S.autoApprove?"g":"r"} s" id="aatog">${S.autoApprove?"ON":"OFF"}</button></div><p class="mu" style="margin:8px 0 0">${S.autoApprove?"New pending claims are approved automatically while this console is open.":"Manual mode: approve each claim below."}</p></div>
+  <div class="card"><div class="row"><h2 style="margin:0">${ic("link",17)} VPlink Claims</h2>${pc?`<button class="btn g s" id="aa">Approve all (${pc})</button>`:""}</div>
+  ${CL.length?CL.map(x=>`<div class="it"><div class="row"><b>+${x.amt} pts • ${esc(uName(x))}</b><span class="st ${esc(x.status)}">${LB[x.status]||esc(x.status)}</span></div><div class="mu">${esc(uMail(x))}</div><div class="chips">${claimChips(x)}</div><div class="mu">${new Date(x.at).toLocaleString()}</div>${x.status=="pending"?`<div class="acts"><button class="btn g s" data-ca="${esc(x.id)}">${ic("check",14)} Approve</button><button class="btn r s" data-cr="${esc(x.id)}">${ic("x",14)} Reject</button></div>`:""}</div>`).join(""):`<p class="mu">No claims</p>`}</div>`;
+ }
+ else{
+  h+=`<div class="card"><h2>${ic("queue",17)} Task Submissions (${TSB.length})</h2><p class="mu">Verify the user's submission before approving.</p>${TSB.map(x=>{const u=U.find(y=>y.id==x.uid),k=TK.find(y=>y.id==x.taskId);return `<div class="it"><b>${esc(u?.name||"—")}</b> • ${esc(k?.title||"(deleted task)")} • ${esc(k?.reward||0)} pts<div class="mu">${esc(x.proof)} • ${esc(u?.email||"")}</div><div class="acts"><button class="btn g s" data-tsa="${esc(x.id)}">${ic("check",14)} Approve</button><button class="btn r s" data-tsr="${esc(x.id)}">${ic("x",14)} Reject</button></div></div>`}).join("")||`<p class="mu">No pending task reviews</p>`}</div>`;
+ }
+ return h;
+}
+
+function userRowsHTML(){
+ const q=cq.toLowerCase(),onIds=new Set(onlineUsers().map(r=>r.id));
+ const L=U.filter(u=>{
+  if(UF=="on"&&!onIds.has(u.id))return false;
+  if(UF=="ban"&&!banned(u))return false;
+  if(UF=="ver"&&!(BD[u.id]||{}).verified)return false;
+  return !q||[u.name,u.email,u.id,u.pid,u.wa,u.tg].join(" ").toLowerCase().includes(q);
+ });
+ return L.map(u=>{const k="u:"+u.id,o=isOpen(k),bn=banned(u),w=String(u.wa||"").replace(/\D/g,""),t=String(u.tg||"").replace(/\W/g,""),mc=CL.filter(x=>x.uid==u.id),mr=RQ.filter(x=>x.uid==u.id),cn=z=>mc.filter(x=>x.status==z).length,rn=z=>mr.filter(x=>x.status==z).length;
+  return `<div class="item"><button class="hd" data-tg="${esc(k)}"><span class="ic">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="" width="30" height="30" style="border-radius:9px;object-fit:cover">`:ic("users",16)}</span><span class="mn"><b>${esc(u.name||"—")}${bdg(u.id)}</b><span class="mu sb">${esc(u.email||"")}${onIds.has(u.id)?" • Online":""}</span></span>${bn?`<span class="chip bad">Banned</span>`:""}<b>${u.points||0}</b><span class="cv">${o?"▾":"▸"}</span></button>
+  ${o?`<div class="bd">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="Profile" style="display:block;width:110px;height:110px;border-radius:50%;object-fit:cover;margin:4px auto 10px;border:2px solid var(--bd)">`:""}${kv("Status",bn?`<span class="chip bad">BANNED ${u.banUntil?"until "+esc(new Date(u.banUntil).toLocaleString()):"permanently"}</span>`:`<span class="chip ok">Active</span>`)}${kv("Public UID",`<b>${esc(u.pid||"—")}</b> <button class="btn o s" data-uidc="${esc(u.id)}">${ic("edit",13)} Change</button>`)}${kv("Email",esc(u.email||""))}${w?kv("WhatsApp",`<a href="https://wa.me/${w}" target="_blank" rel="noopener">${esc(w)}</a>`):""}${t?kv("Telegram",`<a href="https://t.me/${t}" target="_blank" rel="noopener">@${esc(t)}</a>`):""}${kv("Points",(u.points||0)+" pts")}${typeof u.at=="number"&&u.at?kv("Joined",esc(new Date(u.at).toLocaleString())):""}${kv("Activity Logs",`<button class="btn o s" data-lh="${esc(u.id)}">${ic("clock",13)} Login</button> <button class="btn o s" data-loch="${esc(u.id)}">${ic("map",13)} Location</button>`)}${kv("Claims",`${cn("completed")} done • ${cn("pending")} pending • ${cn("rejected")} rej`)}${kv("Orders/WD",`${rn("completed")} done • ${rn("pending")} pending • ${rn("rejected")} rej`)}${u.note?kv("Note",`<span style="white-space:pre-wrap">${esc(u.note)}</span>`):""}${MG[u.id]&&String(MG[u.id].m||"").trim()?kv("Sent message",`<span style="white-space:pre-wrap">${esc(MG[u.id].m)}</span>`):""}${kv("Auth ID",`<span class="mu" style="font-size:11px">${esc(u.id)}</span>`)}${kv("Badges",bdg(u.id)||"—")}
+  <label>Prime override</label><select data-bp="${esc(u.id)}">${[0,1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${((BD[u.id]||{}).prime||0)==n?"selected":""}>${n?"Prime "+n:"Auto (by points)"}</option>`).join("")}</select>
+  <label>Special badge</label><select data-bt="${esc(u.id)}"><option value="">None</option>${Object.keys(TAGS).map(k=>`<option value="${k}" ${(BD[u.id]||{}).tag==k?"selected":""}>${TAGS[k][0]}</option>`).join("")}</select>
+  <div class="acts"><button class="btn ${(BD[u.id]||{}).verified?"r":"g"} s" data-bv="${esc(u.id)}">${(BD[u.id]||{}).verified?"Remove tick":"Blue tick"}</button><button class="btn o s" data-adj="${esc(u.id)}">± Points</button><button class="btn g s" data-dm="${esc(u.id)}">${ic("msg",13)} Message</button>${MG[u.id]&&String(MG[u.id].m||"").trim()?`<button class="btn r s" data-dmx="${esc(u.id)}">Clear msg</button>`:""}${bn?`<button class="btn g s" data-unban="${esc(u.id)}">Unban</button>`:`<button class="btn r s" data-ban="${esc(u.id)}">Ban</button>`}${u.id===user?.uid?"":`<button class="btn r s" data-wipe="${esc(u.id)}">${ic("trash",13)} Delete</button>`}</div></div>`:""}</div>`}).join("")||`<p class="mu">No matching users</p>`;
+}
+
+function usersHTML(){
+ const s=sub.users||"list",on=onlineUsers();
+ let h=`<div class="subtabs">
+  <button data-sub="users:list" class="${s=="list"?"on":""}">${ic("users",14)} All Users (${U.length})</button>
+  <button data-sub="users:live" class="${s=="live"?"on":""}">${ic("map",14)} Live Monitor (${on.length})</button>
+ </div>`;
+ if(s=="list"){
+  h+=`<div class="card"><h2>${ic("users",17)} Users</h2><input id="cq" placeholder="Search name, email, UID, phone…" value="${esc(cq)}">
+  <div class="subtabs" style="margin-bottom:8px">${[["all","All"],["on","Online ("+on.length+")"],["ban","Banned"],["ver","Verified"]].map(f=>`<button data-uf="${f[0]}" class="${UF==f[0]?"on":""}">${f[1]}</button>`).join("")}</div>
+  <div id="ulist">${userRowsHTML()}</div></div>`;
+ }else{
+  const ids=new Set(on.map(r=>r.id)),off=Object.values(LOCS).filter(l=>!ids.has(l.id)).sort((a,b)=>b.t-a.t);
+  const locRow=(label,l,isOn)=>`<div class="it"><div class="row"><div><span class="dot" style="background:${isOn?"var(--ok)":"var(--mu)"}"></span> <b>${esc(label)}</b>${l?`<div class="mu">${new Date(l.t).toLocaleString()} • ±${Math.round(l.acc||0)}m</div>`:`<div class="mu">No GPS location yet</div>`}</div>${l?`<a class="btn s o" href="https://www.google.com/maps?q=${Number(l.lat)},${Number(l.lng)}" target="_blank" rel="noopener">${ic("map",13)} Map</a>`:""}</div></div>`;
+  h+=`<div class="card"><h2><span class="dot"></span> Online Now (${on.length})</h2>${on.length?on.map(r=>locRow(r.email||r.id,LOCS[r.id],true)).join(""):`<p class="mu">No users online right now.</p>`}</div>
+  <div class="card"><h2>${ic("clock",17)} Offline — Last Location (${off.length})</h2>${off.length?off.map(l=>locRow(l.email||l.id,l,false)).join(""):`<p class="mu">No location records.</p>`}</div>`;
+ }
+ return h;
+}
+function promoHTML(){
+ const s=sub.promo||"codes";
+ let h=`<div class="subtabs">
+  <button data-sub="promo:codes" class="${s=="codes"?"on":""}">${ic("tag",14)} Redeem Codes (${CD.length})</button>
+  <button data-sub="promo:rh" class="${s=="rh"?"on":""}">${ic("clock",14)} History (${RD.length})</button>
+  <button data-sub="promo:tasks" class="${s=="tasks"?"on":""}">${ic("queue",14)} Tasks (${TK.length})</button>
+ </div>`;
+ if(s=="codes"){
+  const now=Date.now(),stt=c=>!c.on?["bad","OFF"]:(c.exp&&now>=c.exp)?["bad","Expired"]:((c.used||0)>=(c.max||0))?["warn","Full"]:["ok","Active"];
+  h+=`<div class="card"><div class="row"><h2 style="margin:0">${ic("tag",17)} Redeem Codes</h2><button class="btn ${S.rcOn?"g":"r"} s" id="rctog">${S.rcOn?"ON":"OFF"}</button></div><p class="mu" style="margin:6px 0 0">${S.rcOn?"Users can redeem codes in their Redeem tab.":"Hidden from users."}</p></div>
+  <div class="card"><h2>Generate Code</h2>
+   <label>Points per code</label><input data-rc="pts" inputmode="numeric" value="${esc(RC.pts)}">
+   <label>Max users per code</label><input data-rc="max" inputmode="numeric" value="${esc(RC.max)}">
+   <label>Valid for (0 = no expiry)</label><div class="row nw"><input data-rc="dur" inputmode="numeric" value="${esc(RC.dur)}" style="margin:4px 0 8px"><select data-rc="unit" style="width:115px;margin:4px 0 8px"><option value="h" ${RC.unit=="h"?"selected":""}>Hours</option><option value="d" ${RC.unit=="d"?"selected":""}>Days</option></select></div>
+   <label>Custom code (4–20 chars, blank = random)</label><input data-rc="custom" value="${esc(RC.custom)}" autocapitalize="characters" placeholder="e.g. BONUS50" style="text-transform:uppercase">
+   <label>Batch count (1–50, random only)</label><input data-rc="cnt" inputmode="numeric" value="${esc(RC.cnt)}">
+   <button class="btn w" id="rcgen">Generate</button>
+  </div>
+  <div class="card"><h2>All Codes (${CD.length})</h2>${CD.map(c=>{const s2=stt(c),who=RD.filter(x=>x.code==c.id);return `<div class="it"><div class="row"><b style="font-size:17px;letter-spacing:1.5px">${esc(c.id)}</b><span class="chip ${s2[0]}">${s2[1]}</span></div><div class="chips"><span class="chip mu">+${esc(c.pts)} pts</span><span class="chip mu">${esc(c.used||0)} / ${esc(c.max)} used</span><span class="chip mu">${c.exp?"until "+esc(new Date(c.exp).toLocaleString()):"no expiry"}</span></div>${who.length?`<div class="mu">Used by: ${who.slice(0,6).map(x=>esc(x.name||x.email||"—")).join(", ")}${who.length>6?" +"+(who.length-6):""}</div>`:""}<div class="acts"><button class="btn o s" data-cc="${esc(c.id)}">${ic("copy",13)} Copy</button><button class="btn ${c.on?"o":"g"} s" data-ct="${esc(c.id)}">${c.on?"Turn OFF":"Turn ON"}</button><button class="btn r s" data-cd="${esc(c.id)}">${ic("trash",13)} Delete</button></div></div>`}).join("")||`<p class="mu">No codes yet</p>`}</div>`;
+ }else if(s=="rh"){
+  const who=r=>{const u=U.find(y=>y.id==r.uid)||{};return{n:u.name||r.name||r.email||"—",id:u.pid||r.uid}},dt=v=>v?new Date(v).toLocaleString():"—",used=c=>(CD.find(y=>y.id==c)||{}).used??RD.filter(y=>y.code==c).length;
+  h+=`<div class="card"><h2>${ic("clock",17)} Redeem History (${RD.length})</h2><p class="mu">Tap a user to view all codes they redeemed.</p>${RD.length?RD.map(r=>{const w=who(r),k="rh:"+r.id,o=isOpen(k),all=o?RD.filter(y=>y.uid==r.uid):[];return `<div class="item"><button class="hd" data-tg="${esc(k)}"><span class="mn"><b>${esc(w.n)}</b><span class="mu sb">UID: ${esc(w.id)} • ${esc(r.code)} • +${esc(r.amt)} pts (${esc(used(r.code))} uses)</span><span class="mu sb">${esc(dt(r.at))}</span></span><span class="cv">${o?"▾":"▸"}</span></button>${o?`<div class="bd">${kv("Total codes",all.length)}${kv("Total points",all.reduce((a,y)=>a+Number(y.amt||0),0)+" pts")}${all.map(y=>kv(esc(y.code)+`<br><small>${esc(dt(y.at))}</small>`,"+"+esc(y.amt)+" pts")).join("")}</div>`:""}</div>`}).join(""):`<p class="mu">No redeem history yet.</p>`}</div>`;
+ }else{
+  const on=S.ft?.task!==false;
+  h+=`<div class="card"><div class="row"><h2 style="margin:0">${ic("queue",17)} Manage Tasks</h2><button class="btn s ${on?"g":"r"}" data-ft="task">${on?"ON":"OFF"}</button></div>
+   <label>Task title</label><input data-tf="title" maxlength="60" value="${esc(TF.title)}" placeholder="e.g. Subscribe YouTube">
+   <label>Link (https://)</label><input data-tf="url" value="${esc(TF.url)}" autocapitalize="none" placeholder="https://...">
+   <label>Button label</label><input data-tf="btn" maxlength="20" value="${esc(TF.btn)}" list="btns" placeholder="Follow"><datalist id="btns"><option value="Follow"><option value="Subscribe"><option value="Join"></datalist>
+   <label>Reward points</label><input data-tf="pts" inputmode="numeric" value="${esc(TF.pts)}">
+   <label>Verification mode</label><select data-tf="auto"><option value="1" ${TF.auto=="1"?"selected":""}>Instant on tap</option><option value="0" ${TF.auto=="1"?"":"selected"}>Manual admin review</option></select>
+   <div style="margin:8px 0">${pick("new-task",TF.icon)} ${icoImg(TF.icon,34)}</div>
+   <button class="btn w" id="tkadd">${TF.id?"Save changes":"Add Task"}</button>${TF.id?`<button class="btn w o" id="tkcancel" style="margin-top:8px">Cancel</button>`:""}
+  </div>
+  <div class="card"><h2>Active & Saved Tasks (${TK.length})</h2>${TK.map(k=>`<div class="it">${icoImg(k.icon)}<b>${esc(k.title)}</b> • ${esc(k.reward)} pts • [${esc(k.btn||"Follow")}]<div class="mu">${esc(k.url)}</div><div class="acts"><button class="btn s ${k.active?"g":"r"}" data-tkon="${esc(k.id)}">${k.active?"ON":"OFF"}</button><button class="btn s o" data-tkedit="${esc(k.id)}">${ic("edit",13)} Edit</button><button class="btn s r" data-tkdel="${esc(k.id)}">${ic("trash",13)} Delete</button>${pick("t:"+k.id)}<button class="btn s o" data-tkauto="${esc(k.id)}">${k.auto?"Instant":"Review"}</button></div></div>`).join("")||`<p class="mu">No tasks yet.</p>`}</div>`;
+ }
+ return h;
+}
+
+const PRESETS=[
+ ["grad:emerald","linear-gradient(155deg,#042419,#091926 55%,#04120c)"],
+ ["grad:midnight","linear-gradient(155deg,#081129,#140c2b 55%,#061a1e)"],
+ ["grad:aurora","linear-gradient(155deg,#062a27,#0c1c3a 50%,#1d102f)"],
+ ["grad:sunset","linear-gradient(155deg,#2a0f18,#190e29 55%,#08141c)"],
+ ["grad:gold","linear-gradient(155deg,#221a06,#101a16 55%,#05120d)"]
+];
+function designHTML(){
+ const hm=HBG.media||"",hdim=HBG.dim??45,hblur=HBG.blur??0,hsc=HBG.scope||"home";
+ const hbgB=`<div class="row" style="margin-bottom:10px"><span><b>Homepage Background</b><div class="mu">Changes background behind customer homepage</div></span><button class="btn s ${HBG.on?"g":"r"}" id="hbgon">${HBG.on?"ON":"OFF"}</button></div>
+  ${hm&&!hm.startsWith("grad:")?(/^data:video|\.(mp4|webm)/i.test(hm)?`<video src="${esc(hm)}" autoplay muted loop playsinline style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:8px"></video>`:`<img src="${esc(hm)}" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:8px">`):hm?`<div style="height:64px;border-radius:12px;margin-bottom:8px;border:1px solid var(--bd);background:${(PRESETS.find(x=>x[0]==hm)||[])[1]||""}"></div>`:""}
+  <label>Show on</label><select id="hbgsc"><option value="home" ${hsc=="home"?"selected":""}>Home page only</option><option value="all" ${hsc=="all"?"selected":""}>Entire customer app</option></select>
+  <label>Preset themes</label><div class="pres">${PRESETS.map(p=>`<button data-hbgg="${p[0]}" class="${hm==p[0]?"on":""}" style="background:${p[1]}" aria-label="${p[0]}"></button>`).join("")}</div>
+  <label>Upload photo, GIF or video (&lt; 500 KB)</label><input type="file" id="hbgf" accept="image/*,video/mp4,video/webm">
+  <label>Or external image / video URL</label><div class="row nw"><input id="hbgu" placeholder="https://... or /bg.mp4" value="${!hm.startsWith("data:")&&!hm.startsWith("grad:")?esc(hm):""}" style="margin:0"><button class="btn s g" id="hbgs">Set</button></div>
+  <label>Overlay darkness (${hdim}% — keeps text readable)</label><input type="range" id="hbgd" min="0" max="85" value="${hdim}">
+  <label>Background blur (${hblur}px)</label><input type="range" id="hbgb" min="0" max="14" value="${hblur}">
+  ${hm?`<button class="btn r s" id="hbgx">Remove background</button>`:""}`;
+
+ const bm=BNF??BNR.media??"";
+ const banB=`${bm.startsWith("data:video/")?`<video src="${esc(bm)}" autoplay muted loop playsinline style="width:100%;border-radius:12px"></video>`:bm?`<img src="${esc(bm)}" style="width:100%;border-radius:12px">`:""}
+  <label>Banner text (optional)</label><textarea id="bnt" maxlength="200">${esc(BNT??BNR.text??"")}</textarea>
+  <input type="file" id="bnf" accept="image/*,video/mp4,video/webm"><p class="mu">GIF/video under 500 KB</p>
+  <div class="acts"><button class="btn g s" id="bnp">Publish</button><button class="btn s ${BNR.on?"g":"r"}" id="bno">${BNR.on?"ON":"OFF"}</button><button class="btn r s" id="bnx">Remove media</button></div>`;
+
+ const lm=LBG.media||"";
+ const lbgB=`${/^data:video|\.(mp4|webm)/i.test(lm)?`<video src="${esc(lm)}" autoplay muted loop playsinline style="width:100%;border-radius:12px"></video>`:lm?`<img src="${esc(lm)}" style="width:100%;border-radius:12px">`:""}
+  <label>Login background (photo, or video &lt; 500 KB)</label><input type="file" id="lbf" accept="image/*,video/mp4,video/webm">
+  <label>Or hosted file path / URL</label><div class="row nw"><input id="lbu" placeholder="/login.mp4" style="margin:0"><button class="btn g s" id="lbs">Set</button></div>
+  ${lm?`<button class="btn r s" id="lbx" style="margin-top:8px">Remove</button>`:""}
+  <label style="margin-top:12px">Login page tagline</label><div class="row nw"><input id="tgl" maxlength="120" value="${esc(BTG??BNR.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}" style="margin:0"><button class="btn g s" id="tgs">Save</button></div>`;
+
+ const logoB=`<div class="row" style="margin-bottom:10px"><b>Badge design</b><button class="btn s g" id="bstog">${S.badgeStyle==="simple"?"Simple medal":"Custom badge"}</button></div>
+  ${LOGOS.map(k=>`<div class="it"><div class="row"><span>${k=="logo"||window.BIMG?.[k]?`<img src="${k=="logo"?LOGO:window.BIMG[k]}" width="44" height="44" style="border-radius:12px;vertical-align:middle;margin-right:8px;object-fit:cover">`:""}<b>${lgName(k)}</b></span><span><label class="btn s g" style="display:inline-flex;margin:0;cursor:pointer">${ic("photo",14)} Upload<input type="file" accept="image/*" data-bl="${k}" hidden></label>${LG[k]?` <button class="btn s o" data-blx="${k}">Reset</button>`:""}</span></div></div>`).join("")}`;
+
+ const animB=`<div class="row"><span><b>Background animation</b><div class="mu">Floating ambient glow behind customer & admin UI</div></span><button class="btn s ${ANIM?"g":"r"}" id="anmtog">${ANIM?"ON":"OFF"}</button></div>`;
+
+ return acc("d:hbg","design","Homepage Background",HBG.on?"Active ("+hsc+")":"OFF",hbgB)
+  +acc("d:ban","photo","Home Banner",BNR.on?"ON":"OFF",banB)
+  +acc("d:lbg","shield","Login Screen & Tagline",lm?"Custom BG ON":"Default",lbgB)
+  +acc("d:logo","tag","Logos & Badges","App logo & Prime icons",logoB)
+  +acc("d:anim","bolt","Ambient Animation",ANIM?"ON":"OFF",animB);
+}
+
+function setHTML(){
+ initDraft();
+ if(!D)return `<div class="card"><p class="mu">Loading settings…</p></div>`;
+ const ftB=[["link","Link earning"],["redeem","Redeem / Diamonds"],["wd","Withdraw"],["hist","History"],["gift","Gift points"],["task","Tasks"],["notice","Notices"]].map(([k,n])=>`<div class="it"><div class="row"><b>${n}</b><button class="btn s ${S.ft?.[k]===false?"r":"g"}" data-ft="${k}">${S.ft?.[k]===false?"OFF":"ON"}</button></div></div>`).join("");
+ const linksB=`<div class="row" style="margin-bottom:10px"><span><b>Auto-approve claims</b></span><button class="btn s ${S.autoApprove?"g":"r"}" id="aatog">${S.autoApprove?"ON":"OFF"}</button></div>
+  <label>User site URL</label><input data-s="siteUrl" value="${esc(D.siteUrl)}">
+  <label>Points per link</label><input data-s="claimPts" inputmode="numeric" value="${esc(D.claimPts)}">
+  <label>Max links per day</label><input data-s="dayMax" inputmode="numeric" value="${esc(D.dayMax)}">
+  <label>Minimum seconds per mission</label><input data-s="minSec" inputmode="numeric" value="${esc(D.minSec)}">
+  <label>Missions (${DL.length})</label>
+  ${DL.map((x,i)=>`<div class="lkb"><div class="row nw"><b>Mission ${i+1}</b>${(S.vpUrls||[])[i]===x.u?`<span class="chip ok">Saved</span>`:`<span class="chip warn">Unsaved</span>`}<button class="btn r s" data-rm="${i}">${ic("trash",13)}</button></div></div>`).join("")||`<p class="mu">No missions yet.</p>`}
+  <button class="btn o w" id="al">+ Add mission</button>`;
+
+ const onN=D.pkgOn.filter(Boolean).length;
+ const ecoB=`<label>eSewa: Points per Rs 1</label><input data-s="ptRs" inputmode="numeric" value="${esc(D.ptRs)}">
+  <label>eSewa: Minimum withdraw (points)</label><input data-s="minWd" inputmode="numeric" value="${esc(D.minWd)}">
+  <label>eSewa Tax</label><select data-s="esTaxOn"><option value="0" ${D.esTaxOn=="1"?"":"selected"}>OFF</option><option value="1" ${D.esTaxOn=="1"?"selected":""}>ON</option></select>
+  <label>eSewa Tax (%)</label><input data-s="esTax" inputmode="decimal" value="${esc(D.esTax)}">
+  <label>UPI: Points per ₹1</label><input data-s="upiPtRs" inputmode="numeric" value="${esc(D.upiPtRs)}">
+  <label>UPI: Minimum withdraw (points)</label><input data-s="upiMin" inputmode="numeric" value="${esc(D.upiMin)}">
+  <label>UPI Tax</label><select data-s="upiTaxOn"><option value="0" ${D.upiTaxOn=="1"?"":"selected"}>OFF</option><option value="1" ${D.upiTaxOn=="1"?"selected":""}>ON</option></select>
+  <label>UPI Tax (%)</label><input data-s="upiTax" inputmode="decimal" value="${esc(D.upiTax)}">
+  <label style="margin-top:12px">Diamond Packages (${onN}/${PKG.length} ON)</label>
+  ${PKG.map((p,i)=>`<div class="pkr"><div><b>${esc(pk(i))}</b><div class="mu" id="rs${i}">≈ Rs ${rsOf(i)}</div></div><input data-s="c${i}" inputmode="numeric" value="${esc(D.costs[i])}"><label class="tgl"><input type="checkbox" data-pkg="${i}" ${D.pkgOn[i]?"checked":""}>ON</label></div>`).join("")}`;
+
+ const primeB=`<div class="row" style="margin-bottom:10px"><span><b>Prime never drops</b><div class="mu">ON: based on total earned. OFF: current balance.</div></span><button class="btn s ${S.primeKeep===false?"r":"g"}" id="pktog">${S.primeKeep===false?"OFF":"ON"}</button></div>
+  ${PDEF.map((v,i)=>{const k="p:"+i,o=isOpen(k);return `<div class="item"><button class="hd" data-tg="${k}"><span class="ic">${primeSvg(i+1,22)}</span><span class="mn"><b>Prime ${i+1}</b><span class="mu sb">${+D["pm"+i]?esc(D["pm"+i])+" pts • bonus +"+(+D["pb"+i]||0):"Off"}</span></span><span class="cv">${o?"▾":"▸"}</span></button>${o?`<div class="bd"><label>Points needed (0 = off)</label><input data-s="pm${i}" inputmode="numeric" value="${esc(D["pm"+i])}"><label>Bonus per link</label><input data-s="pb${i}" inputmode="numeric" value="${esc(D["pb"+i])}"></div>`:""}</div>`}).join("")}`;
+
+ const noticeB=`<label>Global Notice (shown at top of Home)</label><textarea id="nt" maxlength="500" placeholder="Write notice…">${esc(S.notice||"")}</textarea><div class="acts" style="margin-bottom:12px"><button class="btn g s" id="np">Publish</button>${S.notice?`<button class="btn r s" id="nr">Remove notice</button>`:""}</div>
+  <label>WhatsApp (with country code)</label><input data-s="wa" inputmode="tel" value="${esc(D.wa)}">
+  <label>Telegram username</label><input data-s="tg" value="${esc(D.tg)}" placeholder="@username" autocapitalize="none">
+  <label>Telegram channel link</label><input data-s="chLink" inputmode="url" value="${esc(D.chLink)}" placeholder="https://t.me/..." autocapitalize="none">`;
+
+ return acc("s:ft","set","Features ON / OFF","Enable or disable app sections",ftB)
+  +acc("s:links","link","Missions & Link Rules",`${DL.length} missions • ${esc(D.claimPts)} pts/link`,linksB)
+  +acc("s:eco","wallet","Withdraw, Tax & Packages",`eSewa min ${esc(D.minWd)} • ${onN} packages ON`,ecoB)
+  +acc("s:prime","shield","Prime Levels","Thresholds & per-link bonuses",primeB)
+  +acc("s:notice","bell","Notice & Support Contact",S.notice?"Notice live":"No notice",noticeB)
+  +`<div class="savebar"><button class="btn w" id="ss">Save all settings</button></div>`;
+}
+
+IC.photo='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>';
+const NAV=[["dash","home","Home"],["reqs","queue","Queue"],["users","users","Users"],["promo","promo","Promo"],["design","design","Design"],["set","set","Settings"]];
+const PAGES={dash:dashHTML,reqs:queueHTML,users:usersHTML,promo:promoHTML,design:designHTML,set:setHTML};
+let NT=null;
+function draw(force){
+ const app_=$("#app"),nav=$("#adnav");
+ if(!user){nav.style.display="none";app_.innerHTML=`<div class="card" style="text-align:center;margin-top:18vh"><img class="lgb" src="${LOGO}" alt=""><h2 style="justify-content:center">EarnLink Admin</h2>${msg?`<p class="mu">${esc(msg)}</p>`:""}<button class="btn w" id="login">Sign in with Google</button></div>`;return}
+ const a=document.activeElement;
+ if(!force&&a&&app_.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+ app_.innerHTML=`<div class="top"><div class="brand"><img class="lg" src="${LOGO}" alt=""><h1>EarnLink Admin</h1></div><button class="pill" data-out>${ic("out",14)} Logout</button></div>${PAGES[at]()}`;
+ [["#nt",NT]].forEach(([q,v])=>{if(v!=null&&$(q))$(q).value=v});
+ const n=RQ.filter(x=>x.status=="pending").length+GF.length+TSB.length+CL.filter(x=>x.status=="pending").length;
+ nav.style.display="flex";
+ nav.innerHTML=NAV.map(([k,i,t])=>`<button data-nav="${k}" class="${at==k?"on":""}">${ic(i,19)}<span>${t}</span>${k=="reqs"&&n?`<span class="bdg">${n}</span>`:""}</button>`).join("")+`<button class="railout" data-out>${ic("out",19)}<span>Logout</span></button>`;
+}
+const run=async(f,ok)=>{try{await f();if(ok)toast("✓ "+ok)}catch(e){toast("Error: "+(e.code||e.message))}};
+const sure=(title,m,danger)=>ask({title,msg:m,danger,ok:"Yes"});
+const put=(id,data,ok="Saved")=>run(()=>setDoc(doc(db,"settings",id),data,{merge:true}),ok);
+const main=(data,ok)=>put("main",data,ok);
+const int=(v,d=0)=>{const n=parseInt(v);return Number.isFinite(n)?n:d};
+const readFile=f=>new Promise((res,rej)=>{if(f.size>500000)return rej(Error("File must be under 500 KB"));const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(Error("Read failed"));r.readAsDataURL(f)});
+
+async function reqDo(id,ok){
+ const m=await ask({title:ok?"Mark as paid / delivered?":"Reject and refund?",msg:ok?"Message to user (optional)":"Reason (shown to user)",input:true,danger:!ok,ok:ok?"Confirm":"Reject"});
+ if(m===false)return;
+ await run(()=>runTransaction(db,async tx=>{const r=doc(db,"reqs",id),s=await tx.get(r);if(!s.exists()||s.data().status!="pending")throw Error("Already processed");const d=s.data();
+  if(ok)tx.update(r,{status:"completed",doneAt:Date.now(),adminMsg:m.trim()});
+  else{tx.update(doc(db,"users",d.uid),{points:increment(Number(d.cost)||0)});tx.update(r,{status:"rejected",doneAt:Date.now(),reason:m.trim()})}}),ok?"Marked done":"Rejected, points refunded");
+}
+const claimDo=(id,ok)=>runTransaction(db,async tx=>{const r=doc(db,"claims",id),s=await tx.get(r);if(!s.exists()||s.data().status!="pending")return;tx.update(r,{status:ok?"completed":"rejected",doneAt:Date.now()});if(ok)tx.update(doc(db,"users",s.data().uid),{points:increment(Number(s.data().amt)||0)})});
+
+async function history(col,id){
+ await run(async()=>{const s=await getDocs(query(collection(db,col),where("uid","==",id)));
+  const L=s.docs.map(d=>d.data()).sort((a,b)=>ms(b.at)-ms(a.at)).slice(0,30);
+  const row=x=>{const t=esc(new Date(ms(x.at)).toLocaleString());return col=="loginLogs"?`<div class="it"><b>${t}</b><div class="mu">${x.bat!=null?"Battery "+esc(x.bat)+"% • ":""}${esc(x.ua)}</div></div>`:`<div class="it"><b>${t}</b><div class="mu">±${Math.round(x.acc||0)}m • <a href="https://www.google.com/maps?q=${Number(x.lat)},${Number(x.lng)}" target="_blank" rel="noopener">Map</a></div></div>`};
+  ask({title:col=="loginLogs"?"Login history":"Location history",html:`<div style="text-align:left">${L.map(row).join("")||'<p>No records</p>'}</div>`,onlyOk:true})});
+}
+async function changeUid(id){
+ const u=U.find(x=>x.id==id),v=await ask({title:"New public UID",msg:"6 digits",input:true,mode:"numeric",val:u?.pid||""});
+ if(v===false)return;if(!/^\d{6}$/.test(v))return toast("UID must be 6 digits");
+ await run(()=>runTransaction(db,async tx=>{const nr=doc(db,"uidDirectory",v),x=await tx.get(nr);if(x.exists()&&x.data().authUid!=id)throw Error("UID already used");tx.set(nr,{authUid:id,name:String(u?.name||"").slice(0,60),createdAt:serverTimestamp()});if(u?.pid&&u.pid!=v)tx.delete(doc(db,"uidDirectory",u.pid));tx.update(doc(db,"users",id),{pid:v})}),"UID changed");
+}
+async function wipe(id){
+ if(!await sure("Delete this user permanently?","Account and all data will be removed. This cannot be undone.",true))return;
+ await run(async()=>{const r=await fetch("/.netlify/functions/link",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+await user.getIdToken()},body:JSON.stringify({action:"wipe",task:id})}),j=await r.json();if(!j.ok)throw Error(j.err||"Failed")},"User deleted");
+}
+async function saveAll(){
+ if(!D)return;
+ const data={siteUrl:site(),wa:D.wa.trim(),tg:D.tg.trim(),chLink:D.chLink.trim(),vpUrls:DL.map(x=>x.u),costs:D.costs.map((c,i)=>int(c,RS[i]*10)),pkgOn:D.pkgOn,esTaxOn:D.esTaxOn=="1",upiTaxOn:D.upiTaxOn=="1",esTax:Number(D.esTax)||0,upiTax:Number(D.upiTax)||0,primeMin:PDEF.map((v,i)=>int(D["pm"+i])),primeBonus:PDEF.map((v,i)=>int(D["pb"+i]))};
+ for(const k of ["claimPts","dayMax","minSec","ptRs","minWd","upiPtRs","upiMin"])data[k]=int(D[k],DEF[k]);
+ await run(async()=>{await setDoc(doc(db,"secret","main"),{ks:DL.map(x=>x.k)},{merge:true});await setDoc(doc(db,"settings","main"),data,{merge:true})},"All settings saved");
+}
+async function genCodes(){
+ const pts=int(RC.pts),max=int(RC.max),dur=int(RC.dur),custom=RC.custom.trim().toUpperCase(),n=custom?1:Math.min(50,Math.max(1,int(RC.cnt,1)));
+ if(pts<1||max<1||dur<0)return toast("Check points, users and validity");
+ if(custom&&!/^[A-Z0-9]{4,20}$/.test(custom))return toast("Code: 4–20 letters/numbers");
+ if(custom&&CD.some(c=>c.id==custom))return toast("Code already exists");
+ await run(async()=>{const B=writeBatch(db);for(let i=0;i<n;i++)B.set(doc(db,"codes",custom||genKey().slice(0,8).toUpperCase()),{pts,max,used:0,on:true,exp:dur?Date.now()+dur*(RC.unit=="d"?864e5:36e5):0,at:Date.now()});await B.commit();RC.custom=""},n+" code(s) created");draw(1);
+}
+async function saveTask(){
+ const title=TF.title.trim(),url=TF.url.trim(),reward=int(TF.pts);
+ if(!title||!/^https:\/\//.test(url)||reward<1)return toast("Title, https:// link and points required");
+ const d={title,url,btn:TF.btn.trim()||"Follow",reward,auto:TF.auto=="1",icon:TF.icon||""};
+ await run(async()=>{if(TF.id)await updateDoc(doc(db,"manualTasks",TF.id),d);else await addDoc(collection(db,"manualTasks"),{...d,active:true,at:Date.now()});TF={...TF0}},"Task saved");draw(1);
+}
+
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b||b.closest("#md"))return;
+ const x=b.dataset,id=b.id,has=k=>x[k]!==undefined;
+ if(id=="login")return run(()=>signInWithPopup(auth,new GoogleAuthProvider()));
+ if(has("out"))return (await sure("Logout?",""))&&signOut(auth);
+ if(has("nav")){at=x.nav;draw(1);return scrollTo(0,0)}
+ if(has("jump")){const [p,...r]=x.jump.split(":");at=p;if(p=="set")OP.add(r.join(":"));else sub[p]=r[0];draw(1);return scrollTo(0,0)}
+ if(has("sub")){const [p,v]=x.sub.split(":");sub[p]=v;return draw(1)}
+ if(has("tg")){OP.has(x.tg)?OP.delete(x.tg):OP.add(x.tg);return draw(1)}
+ if(has("rf")){RF=x.rf;return draw(1)}
+ if(has("uf")){UF=x.uf;return draw(1)}
+ if(has("cc"))return run(()=>navigator.clipboard.writeText(x.cc),"Copied");
+ if(has("ra"))return reqDo(x.ra,true);
+ if(has("rr"))return reqDo(x.rr,false);
+ if(has("ga")||has("gr"))return (await sure(has("ga")?"Approve gift?":"Reject gift?",""))&&run(()=>giftDo(x.ga||x.gr,has("ga")),"Done");
+ if(has("ca"))return run(()=>claimDo(x.ca,true),"Approved");
+ if(has("cr"))return run(()=>claimDo(x.cr,false),"Rejected");
+ if(id=="aa")return (await sure("Approve all pending claims?",""))&&run(async()=>{for(const c of CL.filter(c=>c.status=="pending"))await claimDo(c.id,true)},"All approved");
+ if(has("tsa"))return run(()=>taskDo(x.tsa,true),"Approved");
+ if(has("tsr"))return (await sure("Reject this submission?","",true))&&run(()=>taskDo(x.tsr,false),"Rejected");
+ if(id=="aatog")return main({autoApprove:!S.autoApprove});
+ if(id=="rctog")return main({rcOn:!S.rcOn});
+ if(id=="pktog")return main({primeKeep:S.primeKeep===false});
+ if(id=="bstog")return main({badgeStyle:S.badgeStyle==="simple"?"custom":"simple"});
+ if(has("ft"))return main({ft:{[x.ft]:S.ft?.[x.ft]===false}});
+ if(id=="anmtog")return put("anim",{on:!ANIM});
+ // users
+ if(has("uidc"))return changeUid(x.uidc);
+ if(has("lh"))return history("loginLogs",x.lh);
+ if(has("loch"))return history("locHist",x.loch);
+ if(has("bv"))return run(()=>setDoc(doc(db,"badges",x.bv),{verified:!BD[x.bv]?.verified},{merge:true}),"Updated");
+ if(has("adj")){const v=await ask({title:"Add or remove points",msg:"Example: 100 or -50",input:true});if(v===false)return;const n=Number(v),cur=Number(U.find(u=>u.id==x.adj)?.points||0);if(!Number.isInteger(n)||!n||cur+n<0)return toast("Invalid amount");return run(()=>updateDoc(doc(db,"users",x.adj),{points:increment(n)}),"Points updated")}
+ if(has("dm")){const v=await ask({title:"Message to user",area:true,val:MG[x.dm]?.m||""});if(v===false||!v.trim())return;return run(()=>setDoc(doc(db,"msgs",x.dm),{m:v.trim(),at:Date.now()}),"Message sent")}
+ if(has("dmx"))return run(()=>deleteDoc(doc(db,"msgs",x.dmx)),"Cleared");
+ if(has("ban")){const v=await ask({title:"Ban user",msg:"Days (0 = permanent)",input:true,mode:"numeric",val:"0",danger:true,ok:"Ban"});if(v===false)return;const d=int(v,-1);if(d<0)return toast("Invalid days");return run(()=>updateDoc(doc(db,"users",x.ban),{banActive:true,banUntil:d?Date.now()+d*864e5:0}),"User banned")}
+ if(has("unban"))return run(()=>updateDoc(doc(db,"users",x.unban),{banActive:false,banUntil:0}),"Unbanned");
+ if(has("wipe"))return wipe(x.wipe);
+ // codes and tasks
+ if(id=="rcgen")return genCodes();
+ if(has("ct"))return run(()=>updateDoc(doc(db,"codes",x.ct),{on:!CD.find(c=>c.id==x.ct)?.on}),"Updated");
+ if(has("cd"))return (await sure("Delete code "+x.cd+"?","",true))&&run(()=>deleteDoc(doc(db,"codes",x.cd)),"Deleted");
+ if(id=="tkadd")return saveTask();
+ if(id=="tkcancel"){TF={...TF0};return draw(1)}
+ if(has("tkon"))return run(()=>updateDoc(doc(db,"manualTasks",x.tkon),{active:!TK.find(k=>k.id==x.tkon)?.active}),"Updated");
+ if(has("tkauto"))return run(()=>updateDoc(doc(db,"manualTasks",x.tkauto),{auto:!TK.find(k=>k.id==x.tkauto)?.auto}),"Updated");
+ if(has("tkdel"))return (await sure("Delete task?","",true))&&run(()=>deleteDoc(doc(db,"manualTasks",x.tkdel)),"Deleted");
+ if(has("tkedit")){const k=TK.find(k=>k.id==x.tkedit);TF={id:k.id,title:k.title||"",url:k.url||"",btn:k.btn||"Follow",pts:String(k.reward||0),icon:k.icon||"",auto:k.auto?"1":"0"};draw(1);return scrollTo(0,0)}
+ // design
+ if(id=="hbgon")return put("homebg",{on:!HBG.on});
+ if(has("hbgg"))return put("homebg",{media:x.hbgg,on:true});
+ if(id=="hbgs"){const v=$("#hbgu").value.trim();return v&&put("homebg",{media:v,on:true})}
+ if(id=="hbgx")return put("homebg",{media:"",on:false},"Removed");
+ if(id=="bnp"){await put("banner",{text:$("#bnt").value.trim(),media:BNF??BNR.media??"",on:true},"Published");BNF=BNT=null;return draw(1)}
+ if(id=="bno")return put("banner",{on:!BNR.on});
+ if(id=="bnx"){BNF=null;return put("banner",{media:""},"Removed")}
+ if(id=="lbs"){const v=$("#lbu").value.trim();return v&&put("loginbg",{media:v})}
+ if(id=="lbx")return put("loginbg",{media:""},"Removed");
+ if(id=="tgs")return put("banner",{tag:$("#tgl").value.trim()});
+ if(has("blx"))return put("badges",{[x.blx]:deleteField()},"Reset");
+ // settings
+ if(id=="al"){DL.push({u:"m"+genKey().slice(0,8),k:genKey()});draw(1);return toast("Press Save all settings")}
+ if(has("rm")){DL.splice(+x.rm,1);draw(1);return toast("Press Save all settings")}
+ if(id=="np"){const v=$("#nt").value.trim();if(!v)return toast("Write a notice first");await main({notice:v,noticeAt:Date.now()},"Notice published");NT=null;return}
+ if(id=="nr"){NT=null;return main({notice:"",noticeAt:0},"Notice removed")}
+ if(id=="ss")return saveAll();
+});
+document.addEventListener("input",e=>{
+ const t=e.target,x=t.dataset;
+ if(t.id=="cq"){cq=t.value;$("#ulist").innerHTML=userRowsHTML()}
+ else if(t.id=="nt")NT=t.value;
+ else if(t.id=="bnt")BNT=t.value;
+ else if(t.id=="tgl")BTG=t.value;
+ else if(x.rc)RC[x.rc]=t.value;
+ else if(x.tf)TF[x.tf]=t.value;
+ else if(x.s&&D){if(/^c\d+$/.test(x.s)){const i=+x.s.slice(1);D.costs[i]=t.value;$("#rs"+i).textContent="≈ Rs "+rsOf(i)}else D[x.s]=t.value}
+});
+document.addEventListener("change",async e=>{
+ const t=e.target,x=t.dataset,f=t.files?.[0];
+ if(x.pkg!==undefined&&D){D.pkgOn[+x.pkg]=t.checked;return}
+ if(x.bp)return run(()=>setDoc(doc(db,"badges",x.bp),{prime:+t.value},{merge:true}),"Updated");
+ if(x.bt)return run(()=>setDoc(doc(db,"badges",x.bt),{tag:t.value},{merge:true}),"Updated");
+ if(t.id=="hbgsc")return put("homebg",{scope:t.value});
+ if(t.id=="hbgd")return put("homebg",{dim:+t.value});
+ if(t.id=="hbgb")return put("homebg",{blur:+t.value});
+ if(!f)return;
+ if(x.ic)return setIcon(x.ic,f);
+ if(x.bl)return setLogo(x.bl,f);
+ if(t.id=="hbgf")return run(async()=>setDoc(doc(db,"settings","homebg"),{media:await readFile(f),on:true},{merge:true}),"Background saved");
+ if(t.id=="lbf")return run(async()=>setDoc(doc(db,"settings","loginbg"),{media:await readFile(f)},{merge:true}),"Background saved");
+ if(t.id=="bnf")return run(async()=>{BNF=await readFile(f);t.blur();draw(1)},"Press Publish");
+});
+setInterval(()=>{if(user&&(at=="dash"||at=="users"&&sub.users=="live"))draw()},60000);
+draw();
+</script>
+</body>
+</html>
