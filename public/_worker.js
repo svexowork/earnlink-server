@@ -20,8 +20,42 @@ const fields=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,enc(v)]));
 const dec=v=>"integerValue" in v?Number(v.integerValue):"mapValue" in v?obj(v.mapValue.fields):"timestampValue" in v?new Date(v.timestampValue):"nullValue" in v?null:Object.values(v)[0];
 const obj=f=>Object.fromEntries(Object.entries(f||{}).map(([k,v])=>[k,dec(v)]));
 
+// 6 अंकको कोड: इमेल verify र पासवर्ड reset
+async function otp(req,env){
+ if(req.method!=="POST")return out({err:"bad"},405);
+ if(!env.EMAILJS_SERVICE_ID||!env.EMAILJS_TEMPLATE_ID||!env.EMAILJS_PUBLIC_KEY||!env.EMAILJS_PRIVATE_KEY)return out({err:"setup"});
+ const {action,email,code,password}=await req.json(),em=String(email||"").trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||em==="ffcrs139@gmail.com")return out({err:"bad"});
+ const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT),auth="Bearer "+await token(sa);
+ const root=`projects/${sa.project_id}/databases/(default)/documents`,fs="https://firestore.googleapis.com/v1/";
+ const api=async(u,body,method="POST")=>{const r=await fetch(u,{method,headers:{authorization:auth,"content-type":"application/json"},body:body&&JSON.stringify(body)});if(r.status===404)return null;const j=await r.json();if(!r.ok)throw new Error(JSON.stringify(j));return j};
+ const sha=async s=>b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
+ const id=await sha(em),name=`${root}/otp/${id}`,idp=`https://identitytoolkit.googleapis.com/v1/projects/${sa.project_id}/accounts:`;
+ const bump=async(doc,field)=>Number((await api(fs+root+":commit",{writes:[{transform:{document:doc,fieldTransforms:[{fieldPath:field,increment:{integerValue:"1"}}]}}]})).writeResults[0].transformResults[0].integerValue);
+ const user=(await api(idp+"lookup",{email:[em]}))?.users?.[0];
+ if(action==="send"){
+  if(await bump(`${root}/otpn/${id}_${Math.floor(Date.now()/86400000)}`,"n")>5)return out({err:"limit"});
+  if(!user)return out({ok:1});
+  const c=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
+  await api(fs+name,{fields:fields({h:await sha(c+em+env.EMAILJS_PRIVATE_KEY),exp:Date.now()+900000,tries:0})},"PATCH");
+  const m=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({service_id:env.EMAILJS_SERVICE_ID,template_id:env.EMAILJS_TEMPLATE_ID,user_id:env.EMAILJS_PUBLIC_KEY,accessToken:env.EMAILJS_PRIVATE_KEY,template_params:{email:em,to_email:em,passcode:c,code:c,time:new Date(Date.now()+900000).toLocaleTimeString("en-US",{timeZone:"Asia/Kathmandu",hour:"numeric",minute:"2-digit"})}})});
+  if(!m.ok){console.error("emailjs",await m.text());return out({err:"mail"})}
+  return out({ok:1});
+ }
+ const d=await api(fs+name,null,"GET");
+ if(!user||!d)return out({err:"code"});
+ const o=obj(d.fields);
+ if(Date.now()>o.exp||await bump(name,"tries")>5)return out({err:"code"});
+ if(o.h!==await sha(String(code)+em+env.EMAILJS_PRIVATE_KEY))return out({err:"code"});
+ if(action==="reset"&&String(password||"").length<6)return out({err:"pw"});
+ await api(idp+"update",{localId:user.localId,emailVerified:true,...(action==="reset"?{password:String(password),validSince:String(Math.floor(Date.now()/1000))}:{})});
+ await api(fs+name,null,"DELETE");
+ return out({ok:1});
+}
+
 export default{async fetch(req,env){
  const url=new URL(req.url);
+ if(url.pathname==="/api/code")try{return await otp(req,env)}catch(e){console.error(e.message);return out({err:"server"},500)}
  if(url.pathname!=="/.netlify/functions/link")return env.ASSETS.fetch(req);
  try{
   if(req.method!=="POST")return out({err:"server"},405);

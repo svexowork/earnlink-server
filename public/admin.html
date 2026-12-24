@@ -163,7 +163,7 @@ const ADMIN="ffcrs139@gmail.com"; // firestore.rules मा पनि यही 
 const PKG=["115","240","355","480","610","725","850","965","1090","1240","2530","5060","Weekly","Monthly"];
 const RS=[110,220,330,440,550,670,820,910,1000,1050,2060,4100,210,1030];
 const DEFSITE="https://earnlinknepal.pages.dev/"; // user app (index.html) को ठेगाना
-let PR=[],BNR={},BNF=null,BNT=null,BTG=null;
+let LBG={},PR=[],BNR={},BNF=null,BNT=null,BTG=null;
 document.addEventListener("click",e=>{if(!e.target.closest("[data-tab],[data-at]"))return;const a=document.getElementById("app");a.classList.add("fly");clearTimeout(a._f);a._f=setTimeout(()=>a.classList.remove("fly"),800)},true);
 function dashHTML(){const day=t=>Math.floor((Number(t)+20700000)/864e5),d=day(Date.now()),v=[6,5,4,3,2,1,0].map(n=>CL.filter(c=>day(c.at)==d-n).length),max=Math.max(1,...v),pts=v.map((n,i)=>`${i*50},${90-n/max*75}`).join(" ");
  const k=(l,n)=>`<div class="kpi"><span>${l}</span><b>${n}</b></div>`;
@@ -289,6 +289,7 @@ onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];gotS=gotK=dlInit=fa
     onSnapshot(collection(db,"manualTasks"),s=>{TK=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
     onSnapshot(query(collection(db,"taskSubmissions"),where("status","==","pending")),s=>{TSB=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
     onSnapshot(collection(db,"presence"),s=>{PR=s.docs.map(d=>d.data());draw()},er),
+    onSnapshot(doc(db,"settings","loginbg"),s=>{LBG=s.data()||{};draw()},er),
     onSnapshot(doc(db,"settings","banner"),s=>{BNR=s.data()||{};draw()},er),
     onSnapshot(doc(db,"settings","badges"),s=>{LG=s.data()||{};setLogos(LG);draw()},er),
     onSnapshot(collection(db,"msgs"),s=>{MG={};s.docs.forEach(d=>MG[d.id]=d.data());draw()},er),
@@ -325,7 +326,7 @@ function draw(f){const A=$("#app");
    return `<div class="item"><button class="hd" data-tg="${esc(k)}"><span class="ic">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="" width="34" height="34" style="border-radius:50%;object-fit:cover;vertical-align:middle">`:"👤"}</span><span class="mn"><b>${esc(u.name||"—")}${bdg(u.id)}</b><span class="mu sb">${esc(u.email||"")}</span></span>${bn?`<span class="chip bad">Banned</span>`:""}<span class="pts">${u.points||0} ⭐</span><span class="cv">${o?"▾":"▸"}</span></button>
    ${o?`<div class="bd">${uPhoto(u)?`<img src="${uPhoto(u)}" alt="Profile photo" style="display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;margin:4px auto 10px">`:`<p class="mu" style="text-align:center">No profile photo</p>`}${kv("Status",bn?`<span class="chip bad">BANNED ${u.banUntil?"until "+esc(new Date(u.banUntil).toLocaleString()):"permanently"}</span>`:`<span class="chip ok">Active</span>`)}${kv("UID",esc(u.pid||"—"))}<button class="btn o s" data-uidc="${esc(u.id)}">✏️ Change UID</button>${kv("Email",esc(u.email||""))}${w?kv("WhatsApp",`<a href="https://wa.me/${w}" target="_blank" rel="noopener">${esc(w)}</a>`):""}${t?kv("Telegram",`<a href="https://t.me/${t}" target="_blank" rel="noopener">@${esc(t)}</a>`):""}${kv("Points",(u.points||0)+" ⭐")}${typeof u.at=="number"&&u.at?kv("Joined",esc(new Date(u.at).toLocaleString())):""}${kv("Login",`<button class="btn o s" data-lh="${esc(u.id)}">🕘 History</button>`)}${kv("Location",`<button class="btn o s" data-loch="${esc(u.id)}">📍 History</button>`)}${kv("Claims",`${cn("completed")} done • ${cn("pending")} pending • ${cn("rejected")} rejected`)}${kv("Requests",`${rn("completed")} done • ${rn("pending")} pending • ${rn("rejected")} rejected`)}${u.note?`<div class="kv"><span>📝 Note</span><span style="white-space:pre-wrap">${esc(u.note)}</span></div>`:""}${MG[u.id]&&String(MG[u.id].m||"").trim()?`<div class="kv"><span>✉ Sent message</span><span style="white-space:pre-wrap">${esc(MG[u.id].m)}</span></div>`:""}${kv("User ID",`<span class="mu" style="font-size:11px">${esc(u.id)}</span>`)}
    <div class="kv"><span>🏅 Badges</span><span>${bdg(u.id)||"—"}</span></div><div class="acts"><button class="btn ${(BD[u.id]||{}).verified?"r":"g"} s" data-bv="${esc(u.id)}">${(BD[u.id]||{}).verified?"Remove blue tick":"Give blue tick"}</button></div><label>Prime (set by hand)</label><select data-bp="${esc(u.id)}">${[0,1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${((BD[u.id]||{}).prime||0)==n?"selected":""}>${n?"Prime "+n:"Auto (by points)"}</option>`).join("")}</select><label>Special badge</label><select data-bt="${esc(u.id)}"><option value="">None</option>${Object.keys(TAGS).map(k=>`<option value="${k}" ${(BD[u.id]||{}).tag==k?"selected":""}>${TAGS[k][0]}</option>`).join("")}</select>
-   <div class="acts"><button class="btn o s" data-adj="${esc(u.id)}">± Points</button><button class="btn g s" data-dm="${esc(u.id)}">✉ Message</button>${MG[u.id]&&String(MG[u.id].m||"").trim()?`<button class="btn r s" data-dmx="${esc(u.id)}">Remove msg</button>`:""}${bn?`<button class="btn g s" data-unban="${esc(u.id)}">Unban</button>`:`<button class="btn r s" data-ban="${esc(u.id)}">Ban user</button>`}<button class="btn r s" data-wipe="${esc(u.id)}">Delete account</button></div></div>`:""}</div>`}).join("")||`<p class="mu">No users</p>`}</div>`}
+   <div class="acts"><button class="btn o s" data-adj="${esc(u.id)}">± Points</button><button class="btn g s" data-dm="${esc(u.id)}">✉ Message</button>${MG[u.id]&&String(MG[u.id].m||"").trim()?`<button class="btn r s" data-dmx="${esc(u.id)}">Remove msg</button>`:""}${bn?`<button class="btn g s" data-unban="${esc(u.id)}">Unban</button>`:`<button class="btn r s" data-ban="${esc(u.id)}">Ban user</button>`}${u.id===user?.uid?"":`<button class="btn r s" data-wipe="${esc(u.id)}">Delete account</button>`}</div></div>`:""}</div>`}).join("")||`<p class="mu">No users</p>`}</div>`}
   if(at=="rh"){const who=r=>{const u=U.find(y=>y.id==r.uid)||{};return{n:u.name||r.name||r.email||"—",id:u.pid||r.uid}},dt=v=>v?new Date(v).toLocaleString():"—",used=c=>(CD.find(y=>y.id==c)||{}).used??RD.filter(y=>y.code==c).length;
    h+=`<div class="card"><h2>🧾 Redeem History (${RD.length})</h2><p class="mu">Tap a name to see all of that customer's codes.</p>${RD.length?RD.map(r=>{const w=who(r),k="rh:"+r.id,o=isOpen(k),all=o?RD.filter(y=>y.uid==r.uid):[];
    return `<div class="item"><button class="hd" data-tg="${esc(k)}"><span class="mn"><b>${esc(w.n)}</b><span class="mu sb">UID: ${esc(w.id)}</span><span class="mu sb">${esc(r.code)} • +${esc(r.amt)} ⭐ • 👥 ${esc(used(r.code))} users</span><span class="mu sb">${esc(dt(r.at))}</span></span><span class="cv">${o?"▾":"▸"}</span></button>${o?`<div class="bd">${kv("Total codes",all.length)}${kv("Total points",all.reduce((a,y)=>a+Number(y.amt||0),0)+" ⭐")}${all.map(y=>kv(esc(y.code)+`<br><small>${esc(dt(y.at))}</small>`,"+"+esc(y.amt)+" ⭐")).join("")}</div>`:""}</div>`}).join(""):`<p class="mu">No one has used a code yet</p>`}</div>`}
@@ -362,6 +363,8 @@ const rulesB=`<label>🇮🇳 UPI: ₹1 = Points</label><input data-s="upiPtRs" 
    const bm=BNF??BNR.media??"";
    h+=acc("s:ban","🖼 Banner",BNR.on?"ON":"OFF",`${bm.startsWith("data:video/")?`<video src="${esc(bm)}" autoplay muted loop playsinline style="width:100%"></video>`:bm?`<img src="${esc(bm)}" style="width:100%">`:""}<label>Text (leave empty for photo only)</label><textarea id="bnt" maxlength="200">${esc(BNT??BNR.text??"")}</textarea><input type="file" id="bnf" accept="image/*,video/mp4,video/webm"><p class="mu">Live: GIF/video under 500 KB</p><div class="row"><button class="btn g s" id="bnp">Publish</button><button class="btn s ${BNR.on?"g":"r"}" id="bno">${BNR.on?"ON":"OFF"}</button><button class="btn r s" id="bnx">Remove photo</button></div>`);
    h+=acc("s:tag","✍️ Login page text","",`<input id="tgl" maxlength="120" value="${esc(BTG??BNR.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}"><p class="mu">Leave empty to hide the text.</p><button class="btn g s" id="tgs">Save</button>`);
+   const lm=LBG.media||"";
+   h+=acc("s:lbg","🌄 Login page background",lm?"ON":"OFF",`${/^data:video|\.(mp4|webm)/i.test(lm)?`<video src="${esc(lm)}" autoplay muted loop playsinline style="width:100%"></video>`:lm?`<img src="${esc(lm)}" style="width:100%">`:""}<label>Upload a photo, or a video under 500 KB</label><input type="file" id="lbf" accept="image/*,video/mp4,video/webm"><label>Or a bigger video: put the file in your site folder and type its name</label><input id="lbu" placeholder="/login.mp4"><div class="row"><button class="btn g s" id="lbs">Use this name</button><button class="btn r s" id="lbx">Remove</button></div>`);
    h+=acc("s:prime","🏅 Prime badges","Points and bonus",primeB)+acc("s:logo","🖼 Change logo","From your phone",logoB())+acc("s:ft","🎛 Features ON / OFF","",[["link","Link earning"],["redeem","Redeem / Diamonds"],["wd","Withdraw"],["hist","History"],["gift","Gift points"],["task","Tasks"],["notice","Notices"]].map(([k,n])=>`<div class="row"><b>${n}</b><button class="btn s ${S.ft?.[k]===false?"r":"g"}" data-ft="${k}">${S.ft?.[k]===false?"OFF":"ON"}</button></div>`).join(""))+acc("s:links","🎯 Missions",DL.length+" mission(s)",linksB)+acc("s:rules","⚙ Rules",esc(D.claimPts)+" pts/link • "+esc(D.dayMax)+" per day • min withdraw "+esc(D.minWd),rulesB)+acc("s:tax","🧾 Withdraw tax","eSewa "+(S.esTaxOn?S.esTax+"%":"OFF")+" • UPI "+(S.upiTaxOn?S.upiTax+"%":"OFF"),taxB)+acc("s:notice","📢 Notice for all users",S.notice?"Live now ✓":"No notice is live",noticeB)+acc("s:contact","💬 Contact shown to users",D.wa?"WhatsApp "+esc(D.wa):"Not set",contactB)+acc("s:dia","💎 Diamond packages & prices",onN+" of "+PKG.length+" packages ON",diaB)+`<div class="savebar"><button class="btn w" id="ss">Save all settings</button></div>`}}
   A.innerHTML=h}
 
@@ -463,6 +466,12 @@ document.addEventListener("click",async e=>{if(e.target.id!="tgs")return;try{awa
 document.addEventListener("click",async e=>{const id=e.target.dataset?.wipe;if(!id)return;
   if(!await ask({icon:"🗑️",title:"Delete this account?",msg:"Login, points, history and pending requests are removed permanently. The person must create a new account.",ok:"Delete",danger:true}))return;
   try{const r=await fetch("/.netlify/functions/link",{method:"POST",headers:{authorization:"Bearer "+await auth.currentUser.getIdToken(),"content-type":"application/json"},body:JSON.stringify({action:"wipe",task:id})});const j=await r.json();toast(j.ok?"✓ Account deleted":"Error: "+j.err)}catch(x){toast("Error: "+x.message)}});
+const setLbg=async media=>{try{await setDoc(doc(db,"settings","loginbg"),{media});toast("✓ Saved")}catch(x){toast("Error: "+x.code)}};
+document.addEventListener("change",async e=>{if(e.target.id!="lbf")return;const f=e.target.files[0];if(!f)return;e.target.blur();try{let u;
+ if(f.type.startsWith("video/")||f.type=="image/gif"){if(f.size>500000)return toast("File must be under 500 KB");u=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+ else{const im=await createImageBitmap(f),k=Math.min(1,1400/im.height),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",.72)}
+ if(u.length>900000)return toast("File is too large");await setLbg(u)}catch(x){toast("Error: "+x.message)}});
+document.addEventListener("click",e=>{if(e.target.id=="lbx")setLbg("");if(e.target.id=="lbs"){const v=document.getElementById("lbu").value.trim();if(!/^(\/|https:\/\/).+\.(mp4|webm|jpg|png|webp)$/i.test(v))return toast("Type a name like /login.mp4");setLbg(v)}});
 </script>
 
 
@@ -538,6 +547,36 @@ document.addEventListener("click",async e=>{
    x.href=`https://www.google.com/maps?q=${Number(r.lat)},${Number(r.lng)}`;x.target="_blank";x.rel="noopener";x.style.cssText="display:block;margin:12px 0;color:#4ade80"});
  }catch(x){info.textContent=x.message}
 });
+</script>
+
+<style>
+#bga{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden}
+#bga i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(#22c55e55,transparent 65%);animation:bgm 14s ease-in-out infinite alternate}
+#bga i+i{right:0;bottom:0;background:radial-gradient(#3b82f644,transparent 65%);animation-delay:-7s}
+@keyframes bgm{to{transform:translate(30vw,25vh) scale(1.3)}}
+.rv>*{animation:rvl .55s ease both}.rv>:nth-child(2){animation-delay:.08s}.rv>:nth-child(3){animation-delay:.16s}.rv>:nth-child(n+4){animation-delay:.24s}
+@keyframes rvl{from{opacity:0;filter:blur(8px);translate:0 18px}}
+</style>
+<div id="bga"><i></i><i></i></div>
+<script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const db=getFirestore(getApp()),A=document.getElementById("app");let on=false,until=0;
+const b=document.createElement("button");b.style.cssText="position:fixed;left:12px;bottom:14px;z-index:40;padding:9px 14px;border-radius:20px;border:1px solid #4ade80;background:#06170d;color:#fff;display:none";document.body.append(b);
+b.onclick=()=>setDoc(doc(db,"settings","anim"),{on:!on}).catch(()=>alert("Save failed"));
+onAuthStateChanged(getAuth(getApp()),u=>b.style.display=u&&u.email=="ffcrs139@gmail.com"?"block":"none");
+onSnapshot(doc(db,"settings","anim"),x=>{on=!!x.data()?.on;document.getElementById("bga").style.display=on?"block":"none";b.textContent="Background animation: "+(on?"ON":"OFF");},()=>{});
+// count up from 70% to the real value, never above it
+function count(){const w=document.createTreeWalker(A,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){
+ const m=n.nodeValue.match(/^(\s*\+?)(\d{2,9})(\s*)$/),el=n.parentElement;
+ if(!m||el.closest("button,select,textarea")||parseFloat(getComputedStyle(el).fontSize)<18)continue;
+ const node=n,v=+m[2],t0=performance.now();let last=node.nodeValue;
+ const step=t=>{if(node.nodeValue!==last)return;const k=Math.min(1,Math.max(0,(t-t0)/900));node.nodeValue=last=m[1]+Math.round(v*(.7+.3*(1-(1-k)**3)))+m[3];if(k<1)requestAnimationFrame(step)};
+ step(t0)}}
+function play(){A.classList.remove("rv");void A.offsetWidth;A.classList.add("rv");count();setTimeout(()=>A.classList.remove("rv"),900)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-tab],[data-at]"))setTimeout(play,60)});
+new MutationObserver(()=>{if(!until&&A.textContent.trim().length>80){until=1;play()}}).observe(A,{childList:true});
 </script>
 </body>
 </html>

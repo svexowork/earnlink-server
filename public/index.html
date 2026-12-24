@@ -150,6 +150,15 @@ nav button.drop{animation:drop .6s cubic-bezier(.3,1.5,.5,1)}
 .desk #app.fly .card,.desk #app.fly .kpi{animation:fly .55s cubic-bezier(.2,1.2,.4,1) backwards}
 .desk #app.fly .card:nth-of-type(even){animation-delay:.1s}
 @keyframes fly{from{opacity:0;transform:translate(140px,-30px) scale(.8)}}
+#lbg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#lbg img,#lbg video{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-webkit-backdrop-filter:blur(7px) saturate(160%);border-color:#ffffff66}
+body.haslbg #app{text-shadow:0 1px 4px #000}
+body.haslbg .lgc input{background:#0006}
+.lgb{filter:drop-shadow(0 0 14px #4ade80)}
+#otp{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:16px;overflow:auto}
+#otp .card{width:min(100%,360px);text-align:center}
+#otp #oc{font-size:24px;letter-spacing:.4em;text-align:center}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -165,7 +174,7 @@ OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db
 <div id="ov"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup,sendPasswordResetEmail,sendEmailVerification} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ===== १. यहाँ आफ्नो Firebase config हाल्नुहोस् / PASTE YOUR FIREBASE CONFIG HERE ===== */
@@ -295,6 +304,7 @@ if(left>0){left--;if(!o){o=document.createElement("div");o.id="cdov";o.style.css
 o?.remove();if(!user||!k||fin)return;fin=true;const r=await api({action:"finish",tk:k});
 if(r.wait)left=r.wait;else{ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}fin=false},1000);
 onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
+onSnapshot(doc(db,"settings","loginbg"),x=>{LB=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];TK=[];TS={};G={uid:"",amt:"100",to:null};
@@ -373,7 +383,24 @@ function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN
 function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
 return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
-var BN={},GOT=[];
+var BN={},GOT=[],LB={};
+function otpBox(reset){$("#otp")?.remove();const o=document.createElement("div");o.id="otp";
+ o.innerHTML=`<div class="card lgc"><h2>${reset?"Reset password":"Verify your email"}</h2><input id="oe" type="email" placeholder="Email"><button class="btn o" id="os">Send code</button><input id="oc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">${reset?'<input id="op" type="password" placeholder="New password (min 6)"><input id="oq" type="password" placeholder="New password again">':""}<button class="btn" id="ok2">${reset?"Save new password":"Verify"}</button><p class="mu" id="om"></p><button class="btn o" id="ox">Close</button></div>`;
+ document.body.append(o);const e=o.querySelector("#oe");e.value=reset?(st.em||""):user.email;e.readOnly=!reset;
+ o.onclick=async ev=>{const id=ev.target.id,q=s=>o.querySelector(s),say=t=>q("#om").textContent=t;if(id=="ox")return o.remove();if(id!="os"&&id!="ok2")return;
+  if(id=="ok2"&&reset&&q("#op").value!==q("#oq").value)return say("The two passwords do not match");
+  ev.target.disabled=true;try{const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:id=="os"?"send":reset?"reset":"verify",email:e.value,code:q("#oc").value,password:q("#op")?.value})})).json();
+   if(r.err=="setup"){if(reset){await sendPasswordResetEmail(auth,e.value.trim());say("We sent a reset link to your email")}else{await sendEmailVerification(user);say("Code service is not set up. We sent an email link instead.")}}
+   else if(r.err)say({code:"Wrong or expired code",limit:"Too many codes today. Try tomorrow.",pw:"Password needs 6 characters",mail:"Could not send the email"}[r.err]||"Something went wrong");
+   else if(id=="os")say("If this account exists, a code was sent. Check Spam too.");
+   else if(reset)say("Password changed. Close this and log in.");
+   else{await user.reload();await user.getIdToken(true);o.remove();render()}}catch(x){say("Something went wrong")}ev.target.disabled=false}}
+document.addEventListener("click",e=>{if(e.target.id=="fp"){e.preventDefault();e.stopImmediatePropagation();otpBox(true)}else if(e.target.id=="vcode")otpBox(false)},true);
+function autoCode(){let k="v"+user.uid;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}otpBox(false);$("#os").click()}
+const needV=u=>!!u&&!u.emailVerified&&u.providerData.some(p=>p.providerId=="password")&&Date.parse(u.metadata.creationTime)>=Date.parse("2026-12-24T00:00:00Z");
+function lbg(show){let el=$("#lbg");if(!el){el=document.createElement("div");el.id="lbg";document.body.prepend(el)}
+ const m=show?String(LB.media||""):"";document.body.classList.toggle("haslbg",!!m);if(el.dataset.m===m)return;el.dataset.m=m;el.textContent="";if(!m)return;
+ const v=/^data:video|\.(mp4|webm)(\?|$)/i.test(m),x=document.createElement(v?"video":"img");if(v){x.muted=x.autoplay=x.loop=true;x.playsInline=true}x.src=m;el.append(x)}
 const bnrHTML=()=>{const m=String(BN.media||""),tx_=String(BN.text||"");if(!BN.on||(!m&&!tx_))return"";return `<div class="card bnr">${m.startsWith("data:video/")?`<video src="${esc(m)}" autoplay muted loop playsinline></video>`:m?`<img src="${esc(m)}" alt="">`:""}<b>${esc(tx_)}</b></div>`};
 $("#spl").src=LOGO;
 const actKey=()=>"el_act_"+user.uid;
@@ -484,12 +511,16 @@ async function giftClick(b){const d=b.dataset,id=b.id;
  }catch(x){toast(t("e4")+" ("+(x.code||x.message)+")")}finally{busy=false;render()}}
 document.addEventListener("click",e=>{if(!e.target.closest("[data-tab],[data-at]"))return;const a=document.getElementById("app");a.classList.add("fly");clearTimeout(a._f);a._f=setTimeout(()=>a.classList.remove("fly"),800)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b||!b.closest("#nav"))return;const k=b.dataset.tab;setTimeout(()=>$(`#nav [data-tab="${k}"]`)?.classList.add("drop"),30)});
+document.addEventListener("click",async e=>{const id=e.target.id;if(!user||(id!="vok"&&id!="vre"))return;
+ try{if(id=="vre"){await sendEmailVerification(user);toast("Email sent")}else{await user.reload();if(user.emailVerified){await user.getIdToken(true);render()}else toast("Not verified yet")}}catch(x){toast("Please wait a minute and try again")}});
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.g;if(!k)return;el.value=el.value.replace(/\D/g,"").slice(0,k=="uid"?6:7);G[k]=el.value;
  if(k=="uid")G.to=null;const a=parseInt(G.amt)||0,s=$("#gsend");if(s)s.disabled=!(G.to&&a>=100&&a<=W.points)});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#ov"))giftClick(b)});
 
 function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){dirty=true;return}dirty=false;
   const A=$("#app"),N=$("#nav");
+  lbg(!user||needV(user));
+  if(needV(user)){N.style.display="none";A.innerHTML=`<div class="card lgc" style="margin-top:18vh;text-align:center"><h2>📩 Verify your email</h2><p>Enter the 6-digit code sent to <b>${esc(user.email)}</b>. Check Spam too.</p><button class="btn" id="vcode">Enter code</button><button class="btn o" id="vre">Send email link instead</button><button class="btn o" id="vok">I opened the link</button><button class="btn o" id="logout">Log out</button></div>`;autoCode();return}
   if(!user){N.style.display="none";A.innerHTML=authHTML().replaceAll("⭐",STAR);return}if(W.banActive&&(!W.banUntil||W.banUntil>Date.now())){N.style.display="none";A.innerHTML=`<div class="card" style="margin-top:15vh;text-align:center"><h2>🚫 Account suspended</h2><p>This account is currently banned from EarnLink Nepal.</p>${W.banUntil?`<p>Unban time: ${new Date(W.banUntil).toLocaleString()}</p>`:"<p>Ban: permanent</p>"}<button class="btn o" id="logout">Log out</button></div>`;return}
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home",'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',t("home")],["redeem",'<svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 6 12 7c7-1 3-5 0 0"/></svg>',t("redeem")],["wd",'<svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l13-4v4M16 13h2"/></svg>',t("wdt")],["hist",'<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/></svg>',t("hist")],["acct",'<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-7 15-7 16 0"/></svg>',t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("")+`<button id="logout" class="railout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Log out</button>`;
@@ -645,6 +676,34 @@ onAuthStateChanged(auth,u=>{
  if(pref()==="1")start();
  paint(true);
 });
+</script>
+
+<style>
+#bga{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden}
+#bga i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(#22c55e55,transparent 65%);animation:bgm 14s ease-in-out infinite alternate}
+#bga i+i{right:0;bottom:0;background:radial-gradient(#3b82f644,transparent 65%);animation-delay:-7s}
+@keyframes bgm{to{transform:translate(30vw,25vh) scale(1.3)}}
+.rv>*{animation:rvl .55s ease both}.rv>:nth-child(2){animation-delay:.08s}.rv>:nth-child(3){animation-delay:.16s}.rv>:nth-child(n+4){animation-delay:.24s}
+@keyframes rvl{from{opacity:0;filter:blur(8px);translate:0 18px}}
+</style>
+<div id="bga"><i></i><i></i></div>
+<script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,onSnapshot,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const db=getFirestore(getApp()),A=document.getElementById("app");let on=false,until=0;
+
+onSnapshot(doc(db,"settings","anim"),x=>{on=!!x.data()?.on;document.getElementById("bga").style.display=on?"block":"none";},()=>{});
+// count up from 70% to the real value, never above it
+function count(){const w=document.createTreeWalker(A,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){
+ const m=n.nodeValue.match(/^(\s*\+?)(\d{2,9})(\s*)$/),el=n.parentElement;
+ if(!m||el.closest("button,select,textarea")||parseFloat(getComputedStyle(el).fontSize)<18)continue;
+ const node=n,v=+m[2],t0=performance.now();let last=node.nodeValue;
+ const step=t=>{if(node.nodeValue!==last)return;const k=Math.min(1,Math.max(0,(t-t0)/900));node.nodeValue=last=m[1]+Math.round(v*(.7+.3*(1-(1-k)**3)))+m[3];if(k<1)requestAnimationFrame(step)};
+ step(t0)}}
+function play(){A.classList.remove("rv");void A.offsetWidth;A.classList.add("rv");count();setTimeout(()=>A.classList.remove("rv"),900)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-tab],[data-at]"))setTimeout(play,60)});
+new MutationObserver(()=>{if(!until&&A.textContent.trim().length>80){until=1;play()}}).observe(A,{childList:true});
 </script>
 </body>
 </html>
