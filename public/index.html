@@ -116,12 +116,12 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db8dbdf4-c85b-470e-8813-a1c8e9213a2c"})});</script>
 <style>
 .au{position:relative;margin-top:10px;padding:24px 18px 16px;background:rgba(14,12,8,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:polygon(44px 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%,0 44px);border-radius:18px}
-.au h2{margin:0;font-size:25px;padding-left:22px}.au em{font-style:normal;color:#facc15}.au .sub{margin:4px 0 12px;font-size:12px;color:#cbd5d1}
-.au input:focus,.au select:focus{border-color:#facc15}
-.au .btn.y{background:linear-gradient(180deg,#fde047,#eab308);color:#1c1500;border-color:#fde047;box-shadow:0 0 22px #facc1555;text-shadow:none;margin-top:12px}
-.au a{color:#facc15}.au .or,.au .sw{text-align:center;margin:12px 0 6px;font-size:13px}
-.au .rm{display:flex;justify-content:space-between;align-items:center;font-size:13px}.au .rm input{width:auto;margin:0 4px 0 0;accent-color:#facc15;vertical-align:middle}
-.wl{margin-top:6px;border:1px dashed #facc1577;border-radius:12px;padding:10px 12px}.wl summary{cursor:pointer;font-weight:600;font-size:14px}
+.au h2{margin:0;font-size:25px;padding-left:22px}.au em{font-style:normal;color:var(--acc,#facc15)}.au .sub{margin:4px 0 12px;font-size:12px;color:#cbd5d1}
+.au input:focus,.au select:focus{border-color:var(--acc,#facc15)}
+.au .btn.y{background:linear-gradient(180deg,color-mix(in srgb,var(--acc,#facc15) 75%,#fff),var(--acc,#facc15));color:#1c1500;border-color:var(--acc,#facc15);box-shadow:0 0 22px color-mix(in srgb,var(--acc,var(--acc,#facc15)) 35%,transparent);text-shadow:none;margin-top:12px}
+.au a{color:var(--acc,#facc15)}.au .or,.au .sw{text-align:center;margin:12px 0 6px;font-size:13px}
+.au .rm{display:flex;justify-content:space-between;align-items:center;font-size:13px}.au .rm input{width:auto;margin:0 4px 0 0;accent-color:var(--acc,#facc15);vertical-align:middle}
+.wl{margin-top:6px;border:1px dashed color-mix(in srgb,var(--acc,var(--acc,#facc15)) 50%,transparent);border-radius:12px;padding:10px 12px}.wl summary{cursor:pointer;font-weight:600;font-size:14px}
 .au.in{animation:auopen .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
 @keyframes auopen{from{opacity:0;transform:perspective(900px) rotateX(-28deg) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.au.in{animation:none}}
@@ -380,7 +380,7 @@ function lbg(show){let el=$("#lbg");if(!el){el=document.createElement("div");el.
  const m=show?String(LB.media||""):"";document.body.classList.toggle("haslbg",!!m);if(el.dataset.m===m)return;el.dataset.m=m;el.textContent="";if(!m)return;
  const v=/^data:video|\.(mp4|webm)(\?|$)/i.test(m),x=document.createElement(v?"video":"img");if(v){x.muted=x.autoplay=x.loop=true;x.playsInline=true}x.src=m;el.append(x)}
 
-const GRADS={"grad:emerald":"linear-gradient(155deg,#042419,#091926 55%,#04120c)","grad:midnight":"linear-gradient(155deg,#081129,#140c2b 55%,#061a1e)","grad:aurora":"linear-gradient(155deg,#062a27,#0c1c3a 50%,#1d102f)","grad:sunset":"linear-gradient(155deg,#2a0f18,#190e29 55%,#08141c)","grad:gold":"linear-gradient(155deg,#221a06,#101a16 55%,#05120d)"};
+const GRADS={"grad:rose":"linear-gradient(155deg,#2b0a17,#1c0f2b 55%,#0d0710)","grad:ocean":"linear-gradient(155deg,#032b3a,#062046 55%,#030f1c)","grad:violet":"linear-gradient(155deg,#1e0b3b,#12123a 55%,#08061a)","grad:ruby":"linear-gradient(155deg,#330a0a,#1f0c14 55%,#0c0506)","grad:forest":"linear-gradient(155deg,#0b3018,#0d2118 55%,#041008)","grad:emerald":"linear-gradient(155deg,#042419,#091926 55%,#04120c)","grad:midnight":"linear-gradient(155deg,#081129,#140c2b 55%,#061a1e)","grad:aurora":"linear-gradient(155deg,#062a27,#0c1c3a 50%,#1d102f)","grad:sunset":"linear-gradient(155deg,#2a0f18,#190e29 55%,#08141c)","grad:gold":"linear-gradient(155deg,#221a06,#101a16 55%,#05120d)"};
 function hbg(show){let el=$("#hbg");if(!el){el=document.createElement("div");el.id="hbg";document.body.prepend(el)}
  const active=show&&!!HBG.on&&!!HBG.media&&(HBG.scope==="all"||tab==="home");
  document.body.classList.toggle("hashbg",active);
@@ -396,7 +396,7 @@ $("#spl").src=LOGO;
 const actKey=()=>"el_act_"+user.uid,actGet=()=>{try{return JSON.parse(localStorage.getItem(actKey()))||{}}catch(e){return{}}};
 setInterval(()=>{if(!user||document.visibilityState!=="visible")return;const a=actGet(),d=dayN();a[d]=(a[d]||0)+15;delete a[d-7];try{localStorage.setItem(actKey(),JSON.stringify(a))}catch(e){}},15000);
 function actHTML(){const a=actGet(),d=dayN(),v=[6,5,4,3,2,1,0].map(n=>Math.round((a[d-n]||0)/60)),max=Math.max(1,...v),pts=v.map((m,i)=>`${10+i*23},${66-m/max*55}`).join(" "),sum=l=>l.reduce((s,r)=>s+Number(r.amt||r.amount||0),0),L1=sum(claims.filter(c=>c.status=="completed")),L2=sum(rdms),L3=sum(GOT.filter(g=>g.status=="approved")),T=L1+L2+L3,p=n=>T?n/T*360:0,bg=T?`conic-gradient(#4ade80 0 ${p(L1)}deg,#facc15 0 ${p(L1)+p(L2)}deg,#38bdf8 0)`:"#ffffff22";
- return `<div class="duo deskonly"><div class="card"><h2>My activity</h2><div class="mu">Today ${v[6]} min</div><svg class="chart" viewBox="0 0 160 76"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="1.2"/>${v.map((m,i)=>`<circle cx="${10+i*23}" cy="${66-m/max*55}" r="2" fill="#f4ffb8"/>`).join("")}</svg><div class="mu">Last 7 days</div></div><div class="card"><h2>Earned from</h2><div class="donut" style="background:${bg}"><b>${T}</b></div><div style="font-size:12px"><span style="color:#4ade80">● Links ${L1}</span><br><span style="color:#facc15">● Codes ${L2}</span><br><span style="color:#38bdf8">● Gifts ${L3}</span></div></div></div>`}
+ return `<div class="duo deskonly"><div class="card"><h2>My activity</h2><div class="mu">Today ${v[6]} min</div><svg class="chart" viewBox="0 0 160 76"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="1.2"/>${v.map((m,i)=>`<circle cx="${10+i*23}" cy="${66-m/max*55}" r="2" fill="#f4ffb8"/>`).join("")}</svg><div class="mu">Last 7 days</div></div><div class="card"><h2 data-earn="${L}">${tx("Where you earned","कमाइ कहाँबाट आयो","कमाई कहाँ से हुई")}</h2><div class="donut" style="background:${bg};width:128px;height:128px;box-shadow:0 0 18px #22c55e44"><b style="width:100px;height:100px;font-size:24px;line-height:1.1">${T}<small class="mu" style="font-size:11px">${tx("points","पोइन्ट","पॉइंट")}</small></b></div><div style="font-size:13px"><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#4ade80">● ${tx("Missions","लिङ्क मिसन","लिंक मिशन")}</span><b>${L1}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#facc15">● ${tx("Redeem codes","रिडिम कोड","रिडीम कोड")}</span><b>${L2}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#38bdf8">● ${tx("Gifts","उपहार","उपहार")}</span><b>${L3}</b></div></div></div></div>`}
 function homeHTML(){return bnrHTML()+(on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
 
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"${x.id?` data-wd="${esc(x.id)}" role="button" tabindex="0" style="cursor:pointer"`:""}><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
@@ -571,5 +571,6 @@ new MutationObserver(()=>{if(!until&&A.textContent.trim().length>80){until=1;pla
 for(const t of L){const f=document.createDocumentFragment();t.data.split("⭐").forEach((p,i)=>{if(i){const s=document.createElement("i");s.className="pt";f.append(s)}if(p)f.append(p)});t.replaceWith(f)}};
 new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>n.isConnected&&fix(n)))).observe(document.body,{childList:true,subtree:true})})();
 </script>
+<script type="module" src="/media.js"></script>
 </body>
 </html>

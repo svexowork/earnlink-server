@@ -67,7 +67,7 @@ label{display:block;font-size:12px;color:var(--mu);font-weight:600;margin-top:4p
 .desk .savebar{bottom:12px}
 a{color:#86efac}
 .donut{width:110px;height:110px;border-radius:50%;margin:8px auto;display:grid;place-content:center;text-align:center}.donut b{width:78px;height:78px;border-radius:50%;background:#0a1511;display:grid;place-content:center;font-size:18px}
-.pres{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}
+.pres{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 10px}
 .pres button{height:38px;border-radius:10px;border:2px solid var(--bd);cursor:pointer}
 .pres button.on{border-color:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.35)}
 /* Bottom dock (Mobile) & Left rail (Desktop) — matching index.html */
@@ -386,6 +386,11 @@ function promoHTML(){
 }
 
 const PRESETS=[
+ ["grad:rose","linear-gradient(155deg,#2b0a17,#1c0f2b 55%,#0d0710)"],
+ ["grad:ocean","linear-gradient(155deg,#032b3a,#062046 55%,#030f1c)"],
+ ["grad:violet","linear-gradient(155deg,#1e0b3b,#12123a 55%,#08061a)"],
+ ["grad:ruby","linear-gradient(155deg,#330a0a,#1f0c14 55%,#0c0506)"],
+ ["grad:forest","linear-gradient(155deg,#0b3018,#0d2118 55%,#041008)"],
  ["grad:emerald","linear-gradient(155deg,#042419,#091926 55%,#04120c)"],
  ["grad:midnight","linear-gradient(155deg,#081129,#140c2b 55%,#061a1e)"],
  ["grad:aurora","linear-gradient(155deg,#062a27,#0c1c3a 50%,#1d102f)"],
@@ -629,6 +634,25 @@ document.addEventListener("change",async e=>{
 });
 setInterval(()=>{if(user&&(at=="dash"||at=="users"&&sub.users=="live"))draw()},60000);
 draw();
+</script>
+<script type="module" src="/media.js"></script>
+<style>
+.card,.kpi,#adnav,.mb,.savebar{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 45%,rgba(34,197,94,.09));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.mb{background-color:rgba(10,24,18,.85)}
+.btn,.kpi,.subtabs button,#adnav button,.hd,.pill{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .25s,border-color .25s}
+.btn:active,.kpi:active,.subtabs button:active,#adnav button:active,.pill:active{transform:scale(.92)}
+.hd:active{transform:scale(.98)}
+#adnav .bdg{position:absolute}
+.lq{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,transparent 70%);animation:lq .6s ease-out forwards}
+@keyframes lq{from{transform:scale(0);opacity:1}to{transform:scale(2.4);opacity:0}}
+.mb{animation:pop .35s cubic-bezier(.34,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lq{display:none}.mb{animation:none}}
+</style>
+<script>
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.kpi,.subtabs button,#adnav button,.hd,.pill");if(!b)return;
+const r=b.getBoundingClientRect(),z=parseFloat(document.documentElement.style.zoom)||1,d=Math.max(r.width,r.height),s=document.createElement("span");
+s.className="lq";s.style.cssText=`width:${d/z}px;height:${d/z}px;left:${(e.clientX-r.left-d/2)/z}px;top:${(e.clientY-r.top-d/2)/z}px`;b.append(s);setTimeout(()=>s.remove(),650)},true);
 </script>
 </body>
 </html>
