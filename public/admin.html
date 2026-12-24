@@ -162,7 +162,7 @@ const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.2 1.6v3.2c0 2.8-1.9 4.6-4.2 5.6-2.3-1-4.2-2.8-4.2-5.6V8.4z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.2l6 3.8-6 3.8z" fill="#fff"/>':'<path d="M8.6 8.5h6.8l2 2.7-5.4 5.6-5.4-5.6z" fill="#fff"/>'),TAGS[k][0],z):"";
 const BDEF={...(window.BIMG||{})};
 const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const x=document.querySelector('link[rel="icon"]');if(x&&LOGO)x.href=LOGO};
-const LOGOS=["logo",1,2,3,4,5,6,7,8,"mod","creator","vip"],lgName=k=>k=="logo"?"Website logo":TAGS[k]?TAGS[k][0]:"Prime "+k;
+const LOGOS=["logo","star",1,2,3,4,5,6,7,8,"mod","creator","vip"],lgName=k=>k=="logo"?"Website logo":k=="star"?"Point icon":TAGS[k]?TAGS[k][0]:"Prime "+k;
 const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
 
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

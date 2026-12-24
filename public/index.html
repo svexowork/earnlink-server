@@ -114,6 +114,18 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db8dbdf4-c85b-470e-8813-a1c8e9213a2c"})});</script>
+<style>
+.au{position:relative;margin-top:10px;padding:24px 18px 16px;background:rgba(14,12,8,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);clip-path:polygon(44px 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%,0 44px);border-radius:18px}
+.au h2{margin:0;font-size:25px;padding-left:22px}.au em{font-style:normal;color:#facc15}.au .sub{margin:4px 0 12px;font-size:12px;color:#cbd5d1}
+.au input:focus,.au select:focus{border-color:#facc15}
+.au .btn.y{background:linear-gradient(180deg,#fde047,#eab308);color:#1c1500;border-color:#fde047;box-shadow:0 0 22px #facc1555;text-shadow:none;margin-top:12px}
+.au a{color:#facc15}.au .or,.au .sw{text-align:center;margin:12px 0 6px;font-size:13px}
+.au .rm{display:flex;justify-content:space-between;align-items:center;font-size:13px}.au .rm input{width:auto;margin:0 4px 0 0;accent-color:#facc15;vertical-align:middle}
+.wl{margin-top:6px;border:1px dashed #facc1577;border-radius:12px;padding:10px 12px}.wl summary{cursor:pointer;font-weight:600;font-size:14px}
+.au.in{animation:auopen .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes auopen{from{opacity:0;transform:perspective(900px) rotateX(-28deg) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.au.in{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -123,6 +135,7 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
 <div id="ov"></div>
 <div id="bga"><i></i><i></i></div>
   <script type="module">
+import {setPersistence,browserLocalPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -202,7 +215,7 @@ const bimg=(k,title,z)=>S.badgeStyle!=="simple"&&window.BIMG?.[k]?`<img src="${w
 const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:n<7?14:18),"Prime "+n,z);
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.2 1.6v3.2c0 2.8-1.9 4.6-4.2 5.6-2.3-1-4.2-2.8-4.2-5.6V8.4z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.2l6 3.8-6 3.8z" fill="#fff"/>':'<path d="M8.6 8.5h6.8l2 2.7-5.4 5.6-5.4-5.6z" fill="#fff"/>'),TAGS[k][0],z):"";
 const BDEF={...(window.BIMG||{})};
-const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const ic=document.querySelector('link[rel="icon"]');if(ic&&LOGO)ic.href=LOGO};
+const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;let ps=document.getElementById("ptst");if(!ps){ps=document.createElement("style");ps.id="ptst";document.head.append(ps)}ps.textContent=window.BIMG.star?`.pt{background-image:url("${window.BIMG.star}")!important}`:"";const ic=document.querySelector('link[rel="icon"]');if(ic&&LOGO)ic.href=LOGO};
 let BDT=false,TK=[],TS={},BG={},gifts=[],GOT=[],BN={},LB={},HBG={},G={uid:"",amt:"100",to:null},vMsg="";
 const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
 const isLink=u=>{try{return new URL(u).protocol=="https:"}catch(e){return false}};
@@ -210,6 +223,8 @@ const opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("tkOpen")|
 function taskCard(){if(!on("task"))return "";const L=TK.filter(k=>isLink(k.url)&&TS[k.id]!="approved");if(!L.length)return "";
  return `<div class="card"><h2>📋 ${tx("Tasks","कामहरू","टास्क")}</h2>${L.map(k=>{const lb=esc(k.btn||"Follow");return `<div class="it" style="display:block">${icoImg(k.icon,32)}<b>${esc(k.title)}</b> <span class="pos">+${Number(k.reward||0)} ⭐</span>${TS[k.id]=="pending"?`<div class="note">⏳ ${t("pend")}</div>`:`<a class="btn s lk tg" style="display:block;text-align:center;margin:8px 0" data-open="${esc(k.id)}" href="${esc(k.url)}" target="_blank" rel="noopener">① ${lb}</a>${opened.has(k.id)?`<button class="btn" ${k.auto?"data-auto":"data-tk"}="${esc(k.id)}">② ✅ Done</button>`:""}`}</div>`}).join("")}<p class="mu">${tx("① Open the link ② Come back and tap Done.","① लिङ्क खोल्नुहोस् ② फर्केर आएर Done थिच्नुहोस्।","① लिंक खोलें ② वापस आकर Done दबाएँ।")}${L.some(k=>!k.auto)?" "+tx("Some tasks are checked by admin first.","केही काममा Admin ले जाँचेपछि पोइन्ट आउँछ।","कुछ काम में Admin की जाँच के बाद पॉइंट मिलेंगे।"):""}</p></div>`}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a)return;opened.add(a.dataset.open);try{localStorage.setItem("tkOpen",JSON.stringify([...opened]))}catch(x){}setTimeout(render,400)});
+
+document.addEventListener("change",e=>{if(e.target.id=="rem")remember=e.target.checked});
 
 const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
 const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
@@ -258,9 +273,9 @@ onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
 
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];GOT=[];TK=[];TS={};G={uid:"",amt:"100",to:null};vMsg="";
-  if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now()})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
+  if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);const w=mode=="signup"?(st.sid||"").trim():"";if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now(),...(w&&okId(st.sm||"esewa",w)?{wallet:st.sm||"esewa",walletId:w}:{})})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
    const er=e=>toast((e&&e.code)||"error");
-   unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet||"",walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
+   unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet,walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
     onSnapshot(doc(db,"sess",u.uid),x=>{SS=x.exists()?x.data({serverTimestamps:"estimate"}):null;render()},er),
     onSnapshot(query(collection(db,"claims"),where("uid","==",u.uid)),x=>{claims=x.docs.map(d=>({id:d.id,...d.data()}));render()},er),
     onSnapshot(query(collection(db,"reqs"),where("uid","==",u.uid)),x=>{reqs=x.docs.map(d=>({id:d.id,...d.data()}));render();checkDone()},er),
@@ -305,13 +320,22 @@ const usedToday=()=>new Set(claims.filter(c=>c.day==dayN()&&c.status!="rejected"
 const nextLink=()=>{const u=usedToday(),f=links().map((x,i)=>i).filter(i=>!u.has(i));return f.length?f[Math.floor(Math.random()*f.length)]:-1};
 const earned=()=>claims.filter(c=>c.day==dayN()&&c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0)+rdms.filter(r=>Math.floor((r.at+20700000)/864e5)==dayN()).reduce((a,r)=>a+Number(r.amt||0),0);
 
-function authHTML(){const su=mode=="signup";return `<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><img class="lgb" src="${LOGO}" alt=""><h1 class="ac">${BRAND} Nepal</h1><p class="mu ac">${t("sub")}</p>
-<div class="card lgc"><h2>${su?t("signup"):t("login")}</h2><label>${t("em")}</label><input id="ae" data-k="em" type="email" inputmode="email" autocapitalize="none" value="${esc(st.em)}" autocomplete="email">
-<label>${t("pw")}</label><div class="pwf"><input id="ap" data-k="pw" type="${pwShow?"text":"password"}" value="${esc(st.pw)}" autocomplete="${su?"new-password":"current-password"}"><button type="button" class="eye" data-eye="1" aria-label="Show or hide password">${pwShow?"🙈":"👁️"}</button></div>
-<button class="btn" id="go">${t("go")}</button>
-<p class="mu" style="text-align:center;margin:12px 0 4px">${t("or")}</p><button class="btn o" id="gg">G &nbsp;${t("goog")}</button>
-${su?"":`<p style="text-align:center;margin:14px 0 0"><a href="#" id="fp">${t("fp")}</a></p>`}
-<p style="text-align:center;margin:10px 0 0"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div><p class="tagbig">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>`}
+let auMode="",auAt=0,remember=true;
+function authHTML(){const su=mode=="signup";if(auMode!==mode){auMode=mode;auAt=Date.now()}const dt=Date.now()-auAt;
+const eye=`<button type="button" class="eye" data-eye="1" aria-label="Show or hide password">${pwShow?"🙈":"👁️"}</button>`;
+const pf=(id,k,l,ac)=>`<label>${l}</label><div class="pwf"><input id="${id}" data-k="${k}" type="${pwShow?"text":"password"}" value="${esc(st[k]||"")}" autocomplete="${ac}">${eye}</div>`;
+return `<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><img class="lgb" src="${LOGO}" alt=""><h1 class="ac">${BRAND} Nepal</h1>
+<div class="au ${dt<900?"in":""}" style="--d:-${dt}ms">
+<h2>${su?tx("Create","नयाँ","नया"):tx("Welcome","फेरि","फिर से")} <em>${su?tx("Account","खाता","खाता"):tx("Back","स्वागत छ","स्वागत है")}</em></h2>
+<p class="sub">${su?tx("Join us today and start earning","आजै जोडिनुहोस् र कमाउन सुरु गर्नुहोस्","आज ही जुड़ें और कमाना शुरू करें"):tx("Enter your details to open your account","आफ्नो खातामा जान विवरण भर्नुहोस्","अपने खाते में जाने के लिए विवरण भरें")}</p>
+${su?`<label>${tx("Full name","पूरा नाम","पूरा नाम")}</label><input data-k="nm" maxlength="40" value="${esc(st.nm||"")}" autocomplete="name">`:""}
+<label>${t("em")}</label><input id="ae" data-k="em" type="email" inputmode="email" autocapitalize="none" value="${esc(st.em)}" autocomplete="email">
+${pf("ap","pw",t("pw"),su?"new-password":"current-password")}
+${su?pf("ap2","pw2",tx("Confirm password","पासवर्ड फेरि लेख्नुहोस्","पासवर्ड दोबारा लिखें"),"new-password")+`<details class="wl" ${st.sid?"open":""}><summary>💳 ${tx("Wallet details (optional)","वालेट विवरण (ऐच्छिक)","वॉलेट विवरण (वैकल्पिक)")}</summary><select data-k="sm"><option value="esewa">eSewa</option><option value="upi" ${st.sm=="upi"?"selected":""}>UPI</option></select><input data-k="sid" maxlength="60" value="${esc(st.sid||"")}" placeholder="${tx("eSewa number or UPI ID","eSewa नम्बर वा UPI ID","eSewa नंबर या UPI ID")}"><p class="sub">${tx("Leave empty to skip. You can add it later.","खाली छोड्न सक्नुहुन्छ। पछि थप्न मिल्छ।","खाली छोड़ सकते हैं। बाद में जोड़ें।")}</p></details>`
+:`<div class="rm"><label><input type="checkbox" id="rem" ${remember?"checked":""}> ${tx("Remember me","मलाई सम्झनुहोस्","मुझे याद रखें")}</label><a href="#" id="fp">${t("fp")}</a></div>`}
+<button class="btn y" id="go">${su?t("signup"):t("login")} →</button>
+<p class="or">${t("or")}</p><button class="btn o" id="gg">G &nbsp;${t("goog")}</button>
+<p class="sw"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div><p class="tagbig">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>`}
 
 function verifyHTML(){
  return `<div class="card lgc" style="margin-top:14vh;text-align:center"><h2>📩 Verify your email</h2><p class="mu" style="margin:0 0 12px">Enter the 6-digit OTP code sent to<br><b style="color:var(--tx)">${esc(user.email)}</b></p><input id="voc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><div class="otp-row"><button class="btn o" id="voc_send">Send code</button><button class="btn" id="voc_ok">Verify</button></div>${vMsg?`<p class="mu" style="margin:10px 0 0;color:${vMsg.startsWith("✓")?"var(--ok)":"var(--wa)"}">${esc(vMsg)}</p>`:""}<button class="btn o" id="logout" style="margin-top:14px">Log out</button></div>`;
@@ -399,17 +423,16 @@ const ESL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox=
 document.addEventListener("change",async e=>{if(e.target.id!="phf")return;const f=e.target.files[0];e.target.value="";if(!f||!user)return;
  try{const im=await createImageBitmap(f),s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=160;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);await updateDoc(doc(db,"users",user.uid),{photo:c.toDataURL("image/jpeg",.75)});toast(t("saved"))}
  catch(x){toast(t("e4")+" ("+(x.code||x.message)+")")}});
-const SINCE=Date.UTC(2026,11,23),tx=(en,ne,hi)=>({en,ne,hi})[L]||en,needSetup=d=>(d.at||0)>SINCE&&!d.wallet,taxOf=U=>(U?S.upiTaxOn:S.esTaxOn)?Math.min(90,Math.max(0,+(U?S.upiTax:S.esTax)||0)):0,net=(c,U,tax)=>Math.floor(Math.floor(c/(U?S.upiPtRs:S.ptRs))*(100-tax)/100),pay=r=>net(r.cost||0,r.method=="upi",r.tax||0);
+const SINCE=Date.UTC(2026,11,23),tx=(en,ne,hi)=>({en,ne,hi})[L]||en,needSetup=d=>(d.at||0)>SINCE&&d.wallet===undefined,taxOf=U=>(U?S.upiTaxOn:S.esTaxOn)?Math.min(90,Math.max(0,+(U?S.upiTax:S.esTax)||0)):0,net=(c,U,tax)=>Math.floor(Math.floor(c/(U?S.upiPtRs:S.ptRs))*(100-tax)/100),pay=r=>net(r.cost||0,r.method=="upi",r.tax||0);
 function wdSum(){const U=st.wm=="upi",a=parseInt(st.wa)||0,p=taxOf(U),c=U?"₹":"Rs ";if(!a)return p?tx("Tax","ट्याक्स","टैक्स")+": "+p+"%":"";const g=Math.floor(a/(U?S.upiPtRs:S.ptRs)),n=net(a,U,p);return `${tx("Amount","रकम","रकम")}: ${c}${g}${p?` • ${tx("Tax","ट्याक्स","टैक्स")} ${p}%: −${c}${g-n}`:""} • ${tx("You get","तपाईंले पाउने","आपको मिलेंगे")}: ${c}${n}`}
 const okId=(w,v)=>w=="upi"?/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(v):/^\d{10}$/.test(v);
 const walletHTML=()=>`<label>${tx("Wallet","वालेट","वॉलेट")}</label><div class="seg"><button data-wl="esewa" class="${st.sm=="esewa"?"on":""}"><img class="pl" src="${ESL}" alt="eSewa"></button><button data-wl="upi" class="${st.sm=="upi"?"on":""}"><img class="pl up" src="${UPL}" alt="UPI"></button></div><label>${st.sm=="upi"?"UPI ID":t("esewa")}</label><input data-k="sid" value="${esc(st.sid)}" maxlength="60" autocapitalize="none" inputmode="${st.sm=="upi"?"email":"numeric"}" placeholder="${st.sm=="upi"?"name@bank":"98XXXXXXXX"}">`;
 const fieldsHTML=()=>`<label>${t("nm_l")}</label><input data-k="pn" value="${esc(st.pn)}" maxlength="40" autocomplete="name"><label>WhatsApp</label><input data-k="pwa" inputmode="tel" value="${esc(st.pwa)}" maxlength="20" placeholder="97XXXXXXXX"><label>Telegram</label><input data-k="ptg" value="${esc(st.ptg)}" maxlength="33" placeholder="@username" autocapitalize="none">`;
 function fill(){st.pn=nm();st.pwa=W.wa||"";st.ptg=W.tg?"@"+W.tg:"";st.pnote=W.note||"";st.sm=W.wallet||"esewa";st.sid=W.walletId||""}
-const setupHTML=()=>`<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><div class="card"><h2>👋 ${tx("Complete your details","आफ्नो विवरण भर्नुहोस्","अपना विवरण भरें")}</h2><p class="mu">${tx("WhatsApp or Telegram: fill at least one.","WhatsApp वा Telegram: कम्तीमा एउटा भर्नुहोस्।","WhatsApp या Telegram: कम से कम एक भरें।")}</p>${fieldsHTML()}${walletHTML()}<button class="btn" id="stp">${t("go")}</button></div>`;
+const setupHTML=()=>`<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><div class="card"><h2>👋 ${tx("Complete your details","आफ्नो विवरण भर्नुहोस्","अपना विवरण भरें")}</h2><p class="mu">${tx("You can skip this and add it later.","अहिले छोडेर पछि पनि भर्न सक्नुहुन्छ।","इसे छोड़कर बाद में भी भर सकते हैं।")}</p>${fieldsHTML()}${walletHTML()}<button class="btn" id="stp">${t("go")}</button><button class="btn o" id="skip" style="margin-top:10px">${tx("Skip for now","अहिले छोड्नुहोस्","अभी छोड़ें")}</button></div>`;
 async function saveProfile(setup){const n=st.pn.trim(),wa=st.pwa.replace(/\D/g,""),tg=st.ptg.trim().replace(/^@/,""),id=st.sid.trim();
  if(n.length<2||n.length>40)return toast(t("nm_bad"));if(wa&&(wa.length<7||wa.length>15))return toast(t("wa_bad"));if(tg&&!/^\w{3,32}$/.test(tg))return toast(t("tg_bad"));
- if(setup&&!wa&&!tg)return toast(tx("Enter WhatsApp or Telegram","WhatsApp वा Telegram भर्नुहोस्","WhatsApp या Telegram भरें"));
- if((setup||id)&&!okId(st.sm,id))return toast(st.sm=="upi"?tx("Enter a valid UPI ID","सही UPI ID लेख्नुहोस्","सही UPI ID डालें"):t("phbad"));
+  if((setup||id)&&!okId(st.sm,id))return toast(st.sm=="upi"?tx("Enter a valid UPI ID","सही UPI ID लेख्नुहोस्","सही UPI ID डालें"):t("phbad"));
  const o={name:n,wa,tg,note:(st.pnote||"").trim().slice(0,300)};if(id){o.wallet=st.sm;o.walletId=id}
  await updateDoc(doc(db,"users",user.uid),o);try{await updateProfile(user,{displayName:n})}catch(x){}ed=false;document.activeElement?.blur();toast(t("saved"));render()}
     function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</span><b style="word-break:break-all;text-align:right">${esc(v)}</b></div>`:"";
@@ -477,10 +500,13 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
    if(r.err){vMsg="Wrong or expired code";render()}else{vMsg="";await user.reload();await user.getIdToken(true);render()}}
   else if(d.tk){await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:W.tg?"@"+W.tg:(W.name||user.email||""),rewardPending:true});toast(t("pend"))}
   else if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
+   if(mode=="signup"){if(pw!==st.pw2)return toast(tx("Passwords do not match","पासवर्ड मिलेन","पासवर्ड मेल नहीं खाता"));const w=(st.sid||"").trim();if(w&&!okId(st.sm||"esewa",w))return toast(tx("Check wallet number or leave it empty","वालेट नम्बर जाँच्नुहोस् वा खाली छोड्नुहोस्","वॉलेट नंबर जाँचें या खाली छोड़ें"))}
+   await setPersistence(auth,mode=="login"&&!remember?browserSessionPersistence:browserLocalPersistence);
    if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw);vMsg=await sendOtp(em);render()}
    else await signInWithEmailAndPassword(auth,em,pw)}
   else if(id=="gg"){try{await signInWithPopup(auth,(p=>(p.setCustomParameters({prompt:"select_account"}),p))(new GoogleAuthProvider()))}catch(x){if(x.code!="auth/popup-closed-by-user"&&x.code!="auth/cancelled-popup-request")toast(errT(x.code))}}
   else if(d.mi!==undefined){const r=await api({action:"start",li:+d.mi});if(r.url)location.href=r.url;else toast(emsg(r.err))}
+  else if(id=="skip"){await updateDoc(doc(db,"users",user.uid),{wallet:""});document.activeElement?.blur();render()}
   else if(id=="psv"||id=="stp"){await saveProfile(id=="stp")}
   else if(id=="rcb"){if(!S.rcOn)return toast(t("rc_fail"));const code=st.rc.toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length<4||code.length>20)return toast(t("rc_no"));
    const cs=await getDoc(doc(db,"codes",code));if(!cs.exists())return toast(t("rc_no"));const c=cs.data();
@@ -539,6 +565,11 @@ const db=getFirestore(getApp()),A=document.getElementById("app");let until=0;
 onSnapshot(doc(db,"settings","anim"),x=>{document.getElementById("bga").style.display=x.data()?.on?"block":"none"},()=>{});
 function play(){A.classList.remove("rv");void A.offsetWidth;A.classList.add("rv");clearTimeout(A._r);A._r=setTimeout(()=>A.classList.remove("rv"),340)}
 new MutationObserver(()=>{if(!until&&A.textContent.trim().length>80){until=1;play()}}).observe(A,{childList:true});
+</script>
+<script>
+(()=>{const fix=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];let n=r.nodeType==3?r:w.nextNode();while(n){if(n.data.includes("⭐")&&!n.parentElement?.closest("script,style,textarea,option"))L.push(n);n=w.nextNode()}
+for(const t of L){const f=document.createDocumentFragment();t.data.split("⭐").forEach((p,i)=>{if(i){const s=document.createElement("i");s.className="pt";f.append(s)}if(p)f.append(p)});t.replaceWith(f)}};
+new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>n.isConnected&&fix(n)))).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
