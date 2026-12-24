@@ -10,11 +10,8 @@ service cloud.firestore {
     }
     function signedIn() { return request.auth != null; }
     function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
-    function sessPath(uid) { return /databases/$(database)/documents/sess/$(uid); }
-    function claimP(id) { return /databases/$(database)/documents/claims/$(id); }
     function codeP(id) { return /databases/$(database)/documents/codes/$(id); }
     function rdmP(id) { return /databases/$(database)/documents/rdm/$(id); }
-    function secretPath() { return /databases/$(database)/documents/secret/main; }
     function settings() { return get(/databases/$(database)/documents/settings/main).data; }
     function isBanned(uid) {
       return exists(userPath(uid))
@@ -22,8 +19,6 @@ service cloud.firestore {
         && (get(userPath(uid)).data.get('banUntil', 0) == 0
           || request.time.toMillis() < get(userPath(uid)).data.get('banUntil', 0));
     }
-    // नेपाल समय (UTC+5:45) अनुसार आजको दिन नम्बर — सर्भरको समयबाट, फोनको घडीबाट होइन
-    function dayN() { return math.floor((request.time.toMillis() + 20700000) / 86400000); }
 
     // प्रोफाइल: अनुमति पाएका फिल्ड मात्र, लम्बाइ सीमित
     function profOk(d) {
@@ -43,14 +38,12 @@ service cloud.firestore {
     function ftOn(k) { return settings().get('ft', {}).get(k, true) != false; }
     // UID एक पटक मात्र बन्छ, बदल्न मिल्दैन
     function pidOk(uid) {
-      // यी पुराना फिल्ड ग्राहकले बदल्न पाउँदैन
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['earnLinkId','nameCompleted','lastTransferId'])
         && (request.resource.data.get('pid', '') == resource.data.get('pid', '')
         || (resource.data.get('pid', '') == ''
           && getAfter(/databases/$(database)/documents/uidDirectory/$(request.resource.data.pid)).data.authUid == uid));
     }
 
-    // ग्राहक: आफ्नो पोइन्ट बढाउन पाउँदैन (घटाउन मात्र, अर्डर/निकाल्दा)
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid
@@ -65,8 +58,6 @@ service cloud.firestore {
           && request.resource.data.points <= resource.data.points
           && request.resource.data.points >= 0
           && (request.resource.data.n == resource.data.n || request.resource.data.n == resource.data.n + 1))
-        // VPlink Points ग्राहकले आफैँ थप्न पाउँदैन; Admin approval बाट मात्र।
-        // रिडिम कोड: पोइन्ट आफैँ थपिने — नयाँ 'rdm' रेकर्डसँगै एउटै batch मा मात्र
         || (signedIn() && request.auth.uid == uid && !isBanned(uid)
           && profOk(request.resource.data) && pidOk(uid)
           && request.resource.data.n == resource.data.n
@@ -78,7 +69,6 @@ service cloud.firestore {
           && request.resource.data.points == resource.data.points + getAfter(rdmP(request.resource.data.rc)).data.amt);
     }
 
-    // लिङ्क सेसन: "Get link" थिच्दा बन्छ। समय सर्भरले राख्छ (नक्कली बनाउन मिल्दैन)
     match /sess/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == uid && !isBanned(uid)
@@ -86,35 +76,26 @@ service cloud.firestore {
         && request.resource.data.t == request.time
         && request.resource.data.li is int
         && request.resource.data.li >= 0
-        && request.resource.data.li < 10;
+        && request.resource.data.li < 100;
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
-    // गोप्य कुञ्जी (destination को ?vp=KEY): एडमिनले मात्र पढ्न/लेख्न सक्छ।
-    // ग्राहकले यो पढ्न सक्दैन, तर तलको claims नियमले यसैसँग दाँज्छ।
     match /secret/{id} {
       allow read, write: if isAdmin();
     }
 
-    // लिङ्क दाबी: ग्राहकले pending मात्र बनाउँछ, स्वीकार एडमिनले
-    // - दाबीको ID = uid_दिन_नम्बर (दिनको सीमा नाघ्न मिल्दैन, दोहोर्याउन मिल्दैन)
-    // - Get link थिचेको सेसन चाहिन्छ र दाबीसँगै सेसन मेटिन्छ (एक सेसन = एक दाबी)
-    // - सेसनपछि कम्तीमा minSec सेकेन्ड बितेको हुनुपर्छ (सर्भरको समय)
-    // - ?vp= को नम्बर सेसनको लिङ्क नम्बरसँग मिल्नुपर्छ (१ देखि १०)
     match /claims/{id} {
       allow read: if signedIn() && (isAdmin() || (resource.data.uid == request.auth.uid && !isBanned(request.auth.uid)));
       allow create: if false; // सर्भरले मात्र बनाउँछ
-      allow update: if isAdmin();
+      allow update, delete: if isAdmin();
     }
 
-    // डायमन्ड अर्डर र eSewa निकाल्ने अनुरोध: पोइन्ट घटेको र n+1 भएको batch मा मात्र बन्छ
     match /reqs/{id} {
       allow read: if signedIn() && (isAdmin() || (resource.data.uid == request.auth.uid && !isBanned(request.auth.uid)));
       allow create: if signedIn() && !isBanned(request.auth.uid)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == "pending"
         && ftOn(request.resource.data.type == 'wd' ? 'wd' : 'redeem')
-        // Moderator ले पैसा निकाल्न पाउँदैन
         && !(request.resource.data.type == 'wd'
           && exists(/databases/$(database)/documents/badges/$(request.auth.uid))
           && get(/databases/$(database)/documents/badges/$(request.auth.uid)).data.get('tag', '') == 'mod')
@@ -136,11 +117,6 @@ service cloud.firestore {
       allow update: if isAdmin();
     }
 
-    // ===== रिडिम कोड =====
-    // codes/{CODE}: pts (पोइन्ट), max (कति जनाले), used (प्रयोग भएको), exp (म्याद ms, 0 = कहिल्यै नसकिने), on (खुला/बन्द)
-    // - एडमिनले मात्र बनाउने/मेटाउने/बदल्ने
-    // - ग्राहकले कोड थाहा भए एउटा कोड पढ्न (get) मात्र सक्छ, सूची (list) देख्न सक्दैन
-    // - ग्राहकले 'used' लाई ठ्याक्कै +1 मात्र गर्न सक्छ, र त्यो पनि आफ्नो rdm रेकर्डसँगै एउटै batch मा
     match /codes/{code} {
       allow get: if signedIn() && !isBanned(request.auth.uid);
       allow list: if isAdmin();
@@ -154,9 +130,6 @@ service cloud.firestore {
           && existsAfter(rdmP(code + '_' + request.auth.uid)));
     }
 
-    // rdm/{CODE_uid}: एक ग्राहक = एक कोड एक पटक मात्र (ID मै uid छ, दोहोर्याउन मिल्दैन)
-    // बन्न शर्तहरू: सुविधा खुला (settings.rcOn), कोड खुला, म्याद नसकेको, सीमा नभरिएको,
-    // पोइन्ट = कोडको पोइन्ट, र used+1 / users.points + amt एउटै batch मा
     match /rdm/{id} {
       allow get: if isAdmin() || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
       allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
@@ -179,19 +152,16 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // एडमिनबाट ग्राहकलाई सिधा सन्देश: msgs/{uid} — ग्राहकले आफ्नो मात्र पढ्न सक्छ, लेख्न/मेट्न एडमिनले मात्र
     match /msgs/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow write: if isAdmin();
     }
 
-    // ब्याज: सबै लगइन भएकाले एउटा हेर्न सक्छन्, दिन/हटाउन एडमिनले मात्र
     match /badges/{uid} {
       allow get: if signedIn();
       allow list, write: if isAdmin();
     }
 
-    // लाइभ लोकेसन: ग्राहकले आफ्नो मात्र लेख्ने/मेट्ने, पढ्ने एडमिनले मात्र
     match /locations/{uid} {
       allow read: if isAdmin();
       allow create, update: if signedIn() && request.auth.uid == uid
@@ -202,7 +172,6 @@ service cloud.firestore {
       allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
     }
 
-    // Login history: ग्राहकले आफ्नो नयाँ रेकर्ड मात्र बनाउने, पढ्ने एडमिनले मात्र
     match /loginLogs/{id} {
       allow read, delete: if isAdmin();
       allow create: if signedIn()
@@ -214,7 +183,6 @@ service cloud.firestore {
         && (!('bat' in request.resource.data) || request.resource.data.bat == null || (request.resource.data.bat is int && request.resource.data.bat >= 0 && request.resource.data.bat <= 100));
     }
 
-    // अनलाइन को-को छन्
     match /presence/{uid} {
       allow read: if isAdmin();
       allow create, update: if signedIn() && request.auth.uid == uid
@@ -223,7 +191,6 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
-    // Location history: ग्राहकले आफ्नो मात्र थप्ने, पढ्ने/मेट्ने एडमिनले मात्र
     match /locHist/{id} {
       allow read, delete: if isAdmin();
       allow create: if signedIn()
@@ -239,7 +206,6 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // ===== EarnLink add-on collections: Manual Tasks, Notices, Transfers =====
     match /manualTasks/{taskId} {
       allow read: if signedIn() && (resource.data.active == true || isAdmin());
       allow create, update, delete: if isAdmin();
@@ -253,7 +219,10 @@ service cloud.firestore {
       allow create: if signedIn() && !isBanned(request.auth.uid)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
+        && request.resource.data.rewardPending == true
+        && submissionId == request.auth.uid + '_' + request.resource.data.taskId
         && request.resource.data.keys().hasOnly(['uid','taskId','status','submittedAt','proof','rewardPending'])
+        && request.resource.data.proof is string && request.resource.data.proof.size() <= 100
         && exists(/databases/$(database)/documents/manualTasks/$(request.resource.data.taskId))
         && get(/databases/$(database)/documents/manualTasks/$(request.resource.data.taskId)).data.active == true;
       allow update, delete: if isAdmin();
@@ -279,11 +248,14 @@ service cloud.firestore {
       allow create: if signedIn() && !isBanned(request.auth.uid) && ftOn('gift')
         && request.resource.data.keys().hasOnly(['fromUid','fromName','toUid','toPublicUid','toName','amount','status','createdAt'])
         && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 60
+        && request.resource.data.toName is string && request.resource.data.toName.size() <= 60
         && request.resource.data.toUid is string
         && request.resource.data.toUid != request.auth.uid
         && request.resource.data.toPublicUid.matches('[0-9]{6}')
         && request.resource.data.amount is int
         && request.resource.data.amount >= 100
+        && request.resource.data.amount <= get(userPath(request.auth.uid)).data.points
         && request.resource.data.status == 'pending'
         && get(/databases/$(database)/documents/uidDirectory/$(request.resource.data.toPublicUid)).data.authUid == request.resource.data.toUid;
       allow update, delete: if isAdmin();
