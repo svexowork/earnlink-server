@@ -8,7 +8,11 @@ let C={},user=null,cur="",quiet=false,seq=0,loaded=false;
 try{quiet=localStorage.getItem("elm_q")=="1"}catch(e){}
 
 const css=document.createElement("style");
-css.textContent=`body.elm-on{background:transparent!important}body.elm-on #lbg,body.elm-on #hbg{display:none}
+css.textContent=`html{background:#06100c}video#elm-bg,#lbg video,#hbg video{object-fit:var(--fit,contain)!important;object-position:center}
+#elm-bg:not(.elm-blur),#lbg img,#lbg video:not(.elm-blur),#hbg img,#hbg video:not(.elm-blur){filter:blur(var(--bgblur,0px)) brightness(.7)!important}
+video.elm-blur,#lbg video.elm-blur,#hbg video.elm-blur{position:fixed;inset:0;width:100%;height:100%;object-fit:cover!important;z-index:-1;pointer-events:none;filter:blur(24px) brightness(.75)!important;transform:scale(1.15)}
+#lbg video.elm-blur,#hbg video.elm-blur{position:absolute;z-index:0}#lbg video:not(.elm-blur),#hbg video:not(.elm-blur){position:relative}
+body.elm-on{background:transparent!important}body.elm-on #lbg,body.elm-on #hbg{display:none}
 #elm-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;filter:brightness(.65)}
 .elm-b{position:fixed;z-index:45;border:1px solid #fff5;border-radius:99px;background:#000a;color:#fff;font:600 13px system-ui;padding:8px 12px}
 #elm-p{position:fixed;inset:0;z-index:80;background:#07120e;color:#fff;overflow:auto;padding:16px;font:14px system-ui}
@@ -32,6 +36,8 @@ const slot=()=>isAdminPage?(document.getElementById("adnav").style.display=="non
 const play=el=>el.play().catch(()=>{if(el.tagName=="VIDEO"){el.muted=true;el.play().catch(()=>{})}});
 function sync(){
  const s=C[cur]||{},v=document.querySelector("video#elm-bg");
+ document.documentElement.style.setProperty("--fit",s.fit||"contain");
+ document.documentElement.style.setProperty("--bgblur",(s.blur||0)+"px");
  if(v){v.muted=quiet||!s.sound;v.volume=(s.vvol??60)/100;play(v)}
  audio.volume=(s.avol??60)/100;
  if(audio.src&&!quiet&&!document.hidden)play(audio);else audio.pause();
@@ -48,6 +54,15 @@ async function apply(){
   sync();
  }catch(e){console.warn("media",e)}
 }
+// पूरा video को पछाडि धमिलो copy: कालो भाग देखिँदैन
+function blurFill(){
+ const full=getComputedStyle(document.documentElement).getPropertyValue("--fit").trim()!="cover";
+ document.querySelectorAll("video.elm-blur").forEach(b=>{if(!full||!b.of.isConnected||b.getAttribute("src")!=b.of.getAttribute("src"))b.remove()});
+ if(full)document.querySelectorAll("video#elm-bg,#lbg video:not(.elm-blur),#hbg video:not(.elm-blur)").forEach(v=>{
+  if(v.previousElementSibling?.of===v||!v.getAttribute("src"))return;
+  const b=document.createElement("video");b.className="elm-blur";b.of=v;b.muted=b.loop=b.autoplay=b.playsInline=true;b.src=v.getAttribute("src");v.before(b);b.play().catch(()=>{})});
+}
+setInterval(blurFill,500);
 mute.onclick=()=>{quiet=!quiet;try{localStorage.setItem("elm_q",quiet?"1":"0")}catch(e){}sync()};
 // browser ले पहिलो touch अघि आवाज बजाउन दिँदैन
 document.addEventListener("click",e=>{if(e.target!==mute)sync()},{once:false,capture:false});
@@ -81,7 +96,8 @@ function body(k){
  const file=(f,n,a)=>`<p><b>${n}</b>: ${has(s[f])}</p><input type="file" data-mf="${f}" accept="${a}"><input type="text" data-mu="${f}" placeholder="वा URL" style="width:100%"><button class="btn s g" data-ms="${f}">URL राख्ने</button> <button class="btn s r" data-mr="${f}">हटाउने</button>`;
  return (k=="login"?`<p><b>Login page को रंग</b></p>${swatches("accent",C.accent||"#facc15")}<p><b>तलको लेखाइको चमक रंग</b></p>${swatches("tagColor",C.tagColor)}`:"")
   +file("bg","Video (३०s) वा photo","image/*,video/mp4,video/webm")
-  +`<p><label><input type="checkbox" data-mb="sound" ${s.sound?"checked":""} style="width:auto"> Video को आवाज खोल्ने</label></p>`+range("vvol",s.vvol??60,"Video को volume")
+  +`<p><label><input type="checkbox" data-mb="sound" ${s.sound?"checked":""} style="width:auto"> Video को आवाज खोल्ने</label></p>`+`<p><label><input type="checkbox" data-mfit ${s.fit=="cover"?"checked":""} style="width:auto"> Screen भर्ने (किनारा काटिन्छ)</label></p>`+range("vvol",s.vvol??60,"Video को volume")
+  +range("blur",s.blur??0,"Background blur (0 = सफा)").replace('max="100"','max="30"')
   +file("audio","Music / Audio","audio/*")+range("avol",s.avol??60,"Music को volume")+`<p class="mu" data-say></p>`;
 }
 function wire(el,k){
@@ -98,6 +114,7 @@ function wire(el,k){
   if(d.mk){await save({[d.mk]:t.value});return redo()}
   if(d.mv)return save(d.mv=="glass"?{glass:+t.value}:{[k]:{[d.mv]:+t.value}});
   if(d.mb)return save({[k]:{sound:t.checked}});
+  if("mfit" in d)return save({[k]:{fit:t.checked?"cover":"contain"}});
   const f=t.files?.[0];if(!f||!d.mf)return;
   await set(d.mf,await upload(f,f.type.split("/")[0],say))});
 }
