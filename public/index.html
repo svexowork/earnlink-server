@@ -56,3 +56,489 @@ textarea{resize:vertical;min-height:70px;font-family:inherit}
 .btn.lk{color:#fff;margin-top:0}.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}.btn.tg{background:linear-gradient(135deg,#2aabee,#229ed9)}
 a.btn{text-decoration:none}
 .btn small{font-weight:400;opacity:.9;font-size:12px}
+  .pt{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fbbf24' stroke='%23b45309' stroke-width='1.5'/%3E%3Cpath d='M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z' fill='%23fff7ed'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes pop{from{transform:scale(.92) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.05);color:var(--tx);text-align:left;cursor:pointer;font-family:inherit}
+.lrow:active{transform:scale(.99)}.lrow .gi{font-size:26px}.lrow .lt{flex:1;display:flex;flex-direction:column;min-width:0}.lrow .lt b{font-size:16px}.lrow .lt small{color:var(--mu);font-size:12px}.lrow .lc{display:flex;align-items:center;gap:6px;color:#86efac;font-weight:700;font-size:14px;white-space:nowrap}
+.lcb{background:rgba(255,255,255,.07);border:1px solid var(--b);color:var(--tx);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;margin-bottom:6px}
+#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,8,.64);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:50}#ov.on{display:flex;animation:fi .18s ease-out}
+.lmb{position:relative;width:100%;max-width:360px;padding:24px 18px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(20,44,34,.92),rgba(13,11,26,.95));border:1px solid #22c55e;box-shadow:0 0 28px #22c55e55,0 24px 60px rgba(0,0,0,.6);backdrop-filter:blur(22px);animation:pop .2s cubic-bezier(.2,.9,.3,1.15);text-align:center;max-height:92vh;overflow:auto}
+.lx{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--b);background:rgba(255,255,255,.08);color:var(--tx);font-size:22px;line-height:1;cursor:pointer;padding:0}
+.lmi{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:#22c55e26;border:1px solid #22c55e66}
+.lmb h3{margin:8px 0 4px;font-size:20px}.lmb p{margin:0 0 14px;color:var(--mu);font-size:14px;line-height:1.5;word-break:break-word}
+.lopts{display:flex;flex-direction:column;gap:9px;margin-bottom:6px}.lo{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.05);color:var(--tx);font-size:17px;cursor:pointer;text-align:left;font-family:inherit;transition:.15s}.lo .fl{font-size:24px}.lo .ln{flex:1;font-weight:600}
+.lo .rd{width:24px;height:24px;border-radius:50%;border:2px solid var(--mu);display:flex;align-items:center;justify-content:center;font-size:14px;color:#052e16;font-weight:900}.lo.on{border-color:#4ade80;background:#22c55e30}.lo.on .rd{background:#22c55e;border-color:#22c55e}.lo.on .rd::after{content:"✓"}
+.notice{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 16px;border:2px solid #4ade80;background:linear-gradient(160deg,#22c55e38,#22c55e12);box-shadow:0 0 22px #22c55e44}.notice .ni{font-size:40px;line-height:1}.notice .nh{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#86efac;font-weight:700}.notice .nt{white-space:pre-wrap;word-break:break-word;font-size:21px;line-height:1.4;font-weight:700}
+.dmc{border:1.5px solid #60a5fa;background:linear-gradient(160deg,#3b82f633,#3b82f60f);box-shadow:0 0 16px #3b82f633}.dmc .dh{display:flex;align-items:center;gap:8px;font-weight:700;color:#93c5fd;font-size:14px;margin-bottom:8px}.dmc .dh small{margin-left:auto;font-weight:400;color:var(--mu);font-size:11px}.dmc .dt{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.45}
+body::before,body::after{content:"";position:fixed;z-index:-3;border-radius:50%;filter:blur(70px);pointer-events:none}body::before{width:300px;height:300px;left:-90px;top:90px;background:#22c55e66}body::after{width:340px;height:340px;right:-120px;bottom:120px;background:#0ea5e955}
+.card{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.22);border-radius:26px;backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 32%);opacity:.5}
+input,select,textarea{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:inset 0 2px 6px rgba(0,0,0,.22)}
+.btn{border-radius:18px;background:linear-gradient(160deg,rgba(74,222,128,.95),rgba(22,163,74,.88));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 6px 18px rgba(34,197,94,.35)}
+.btn.o{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.25)}
+.btn.wa,.btn.tg{border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45)}
+.pwf{position:relative}.pwf input{padding-right:50px}.pwf .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;padding:0;color:var(--tx)}
+.bal{background:linear-gradient(145deg,#22c55e55,#16a34a2e 55%,#ffffff14);border:1px solid #4ade8066;border-radius:28px;padding:22px 20px;margin-bottom:12px;color:#fff;box-shadow:inset 0 1.5px 0 #ffffff55,0 12px 28px #22c55e33}.bl{opacity:.85;font-size:14px}.bn{font-size:44px;font-weight:800;margin:6px 0}.bnx{background:#ffffff26;border-radius:14px;padding:11px 14px;margin:14px 0;font-weight:600;font-size:14px}.bb{display:flex;gap:12px}.bb button{flex:1;padding:13px 4px;border-radius:16px;border:1px solid #ffffff59;background:linear-gradient(160deg,#4ade80,#16a34a);color:#fff;font-weight:700;font-size:15px}.bb button.o{background:#ffffff14}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.sts div{background:linear-gradient(145deg,#ffffff24,#22c55e1a);border:1px solid #ffffff38;color:var(--tx);border-radius:22px;padding:16px}.sts i{font-style:normal;font-size:22px}.sts b{display:block;font-size:26px;margin:8px 0 2px}.sts span{color:var(--mu);font-size:14px}
+.pl{height:24px;vertical-align:middle;margin-right:4px}
+.avp{position:relative;margin:0;cursor:pointer;color:#fff}.avp img{width:100%;height:100%;border-radius:50%;object-fit:cover}.avp em{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:14px;background:#0d0b1a;border-radius:50%;padding:3px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.pgrid div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:1px solid var(--b);opacity:.7;font-size:13px}.pgrid div.got{opacity:1;background:#22c55e26;border-color:#4ade80}.pgrid small{color:var(--mu);font-size:11px}
+.gh{text-align:center;padding:22px 16px;margin-bottom:12px;border-radius:28px;border:1px solid #f9a8d466;background:linear-gradient(145deg,#ec489955,#8b5cf644 55%,#22c55e33)}.gh h2{margin:8px 0 4px;font-size:22px}.gh p{margin:0}.gbox{font-size:56px;line-height:1}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:#22c55e;color:#04210f;font-size:14px;margin-right:8px}
+.find{display:flex;gap:8px}.find input{letter-spacing:4px;font-size:20px}.find .btn{width:58px;margin:0;flex:0 0 58px}
+.rcp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;background:#22c55e22;border:1px solid #4ade80}
+.chipsg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.chipsg button{padding:11px 0;border-radius:14px;border:1px solid var(--b);background:#ffffff10;color:var(--tx);font-weight:700}.chipsg button.on{background:#22c55e44;border-color:#4ade80}
+.bnr{position:relative;min-height:150px;padding:0;overflow:hidden;display:grid;place-items:center;text-align:center}.bnr img,.bnr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bnr b{position:relative;padding:18px;font-size:20px;white-space:pre-wrap;text-shadow:0 2px 8px #000}
+nav button.drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{0%{transform:scale(.75)}45%{transform:scale(1.16,.88)}75%{transform:scale(.95,1.05)}}
+.lgc{background:linear-gradient(145deg,#ffffff24,#22c55e14);border:1px solid #4ade8077;border-radius:28px;backdrop-filter:blur(20px);box-shadow:inset 0 1px #fff5,0 0 30px #22c55e33;animation:rise .3s}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.tagbig{margin:10vh 8px 24px;text-align:center;font-size:34px;line-height:1.3;font-weight:900;color:#d9ffe6;text-shadow:0 0 22px #22c55e}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(circle at 50% 42%,#0b4a1d,#04130a 70%);color:#eafff0;font-size:28px;pointer-events:none;animation:bye .2s .55s forwards}
+.orb{position:relative;width:150px;height:150px;display:grid;place-items:center}.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 20%,#22c55e,#4ade80,#86efac,transparent 85%);-webkit-mask:radial-gradient(farthest-side,transparent 91%,#000 93%);mask:radial-gradient(farthest-side,transparent 91%,#000 93%);animation:spin .6s linear infinite}
+.orb img{width:124px;height:124px;border-radius:50%;object-fit:cover;animation:spop .32s cubic-bezier(.3,1.5,.5,1)}#splash b{animation:spop .28s .08s backwards}
+@keyframes spop{from{opacity:0;transform:scale(.4) rotate(-60deg)}}@keyframes spin{to{transform:rotate(1turn)}}@keyframes bye{to{opacity:0;visibility:hidden}}
+.chart{width:100%;height:auto;margin-top:10px}.chart text{font-size:11px;fill:#d7e8d0;text-anchor:middle}
+.desk body:has(#nav[style*="flex"]) #app{padding-left:80px}.desk #nav{left:6px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:68px;flex-direction:column;justify-content:center;padding:8px 5px;gap:8px;border-radius:24px}.desk #nav button{flex:0 0 auto;width:100%;max-width:none;padding:9px 0;font-size:11px}
+.railout,.deskonly{display:none!important}.desk .railout{display:block!important}.desk .deskonly{display:grid!important}
+#nav svg{width:22px;height:22px;display:block;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.duo{grid-template-columns:1fr 1fr;gap:8px}.duo .card{min-width:0;padding:10px}.duo h2{font-size:14px}.donut{width:104px;height:104px;border-radius:50%;margin:8px auto;display:grid;place-content:center;text-align:center;-webkit-mask:radial-gradient(transparent 0 0,#000 0)}.donut b{width:76px;height:76px;border-radius:50%;background:#06170d;display:grid;place-content:center}
+#lbg,#hbg{position:fixed;inset:0;z-index:-2;pointer-events:none;background-size:cover;background-position:center;transition:opacity .25s ease}
+#lbg img,#lbg video,#hbg img,#hbg video{width:100%;height:100%;object-fit:cover;display:block}#lbg img,#lbg video{filter:brightness(.72)}#hbg .hbg-ov{position:absolute;inset:0;pointer-events:none}
+body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-webkit-backdrop-filter:blur(7px) saturate(160%);border-color:#ffffff66}body.haslbg #app{text-shadow:0 1px 4px #000}body.haslbg .lgc input{background:#0006}body.hashbg .card{background:rgba(10,22,17,.58);border-color:rgba(255,255,255,.24)}
+#otp{position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:16px;overflow:auto}#otp .card{width:min(100%,360px);text-align:center}
+#otp #oc,#voc{font-size:24px;letter-spacing:.35em;text-align:center}
+.otp-row{display:flex;gap:8px;margin-top:8px}.otp-row .btn{margin-top:0}
+#bga{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden}#bga i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(#22c55e55,transparent 65%);animation:bgm 14s ease-in-out infinite alternate}#bga i+i{right:0;bottom:0;background:radial-gradient(#3b82f644,transparent 65%);animation-delay:-7s}@keyframes bgm{to{transform:translate(30vw,25vh) scale(1.3)}}
+.rv>*{animation:rvl .26s cubic-bezier(.22,1,.36,1) both}.rv>:nth-child(2){animation-delay:.02s}.rv>:nth-child(3){animation-delay:.04s}.rv>:nth-child(n+4){animation-delay:.06s}
+@keyframes rvl{0%{opacity:0;filter:blur(4px);transform:translateY(10px) scale(.985)}50%{opacity:1;filter:blur(0px)}100%{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.lgc,nav button.drop,.rv>*{animation:none}}
+</style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db8dbdf4-c85b-470e-8813-a1c8e9213a2c"})});</script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="splash"><div class="orb"><img id="spl" alt=""></div><b>EarnLink Nepal</b></div>
+<nav id="nav" style="display:none"></nav>
+<div id="toast"></div>
+<div id="ov"></div>
+<div id="bga"><i></i><i></i></div>
+  <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
+const BRAND="EarnLink",LOGO0=document.querySelector('link[rel="icon"]')?.href||"";let LOGO=LOGO0;
+const PKG=["115","240","355","480","610","725","850","965","1090","1240","2530","5060","wk","mo"];
+const RS=[110,220,330,440,550,670,820,910,1000,1050,2060,4100,210,1030];
+const DEF={claimPts:10,dayMax:5,rcOn:false,minWd:500,ptRs:10,upiPtRs:16,upiMin:800,minSec:45,vpUrls:[],wa:"",tg:"",chLink:"",notice:"",noticeAt:0,costs:RS.map(r=>r*10),pkgOn:Array(14).fill(true)};
+
+const T={en:{
+ sub:"Complete links, earn points",login:"Log in",signup:"Create account",nm:"Name",em:"Email",pw:"Password (min 6)",go:"Continue",goog:"Continue with Google",or:"or",fp:"Forgot password?",
+ no_acc:"Create account",has_acc:"Have an account? Log in",need:"Fill in everything",home:"Home",redeem:"Redeem",hist:"History",acct:"Account",
+ pts:"points",bal:"Your points",earn:"Earn points by completing a link",today:"Today",get:"Get link",again:"Open link again",wait:"Finish the link steps and come back here.",claim:"✅ I finished — claim",lim:"Daily limit reached, come back tomorrow",soon:"Link coming soon",pend:"Waiting for admin approval",sent:"Claim sent",
+ how:"How: ① Tap a mission ② Finish the ad steps ③ You come back here ④ Points are added automatically.",
+ back:"You're back! Almost there.",wait_s:"Claim opens in",badkey:"Link check failed. Get a new link.",exp:"Session expired. Get a new link.",
+ dia:"💎 Redeem Free Fire Diamonds",ff:"Free Fire UID",buy:"Buy with points",low:"Not enough points",ffbad:"UID must be 6–14 digits",bought:"Order sent ✓",
+ wd:"💸 Withdraw to eSewa",esewa:"eSewa number",amt:"Points to withdraw",min:"Minimum",phbad:"Number must be 10 digits",amtbad:"Invalid points",wdok:"Request sent ✓",wdbtn:"Send withdraw request",
+ pending:"Pending",completed:"Done",rejected:"Rejected",none:"Nothing yet",out:"Log out",e4:"Something went wrong",
+ c_claim:"Link claim",c_dia:"Free Fire Diamonds",c_wd:"eSewa withdraw",rate:"Rs 1 =",
+ prof:"Profile",nm_l:"Name",wa_l:"Your WhatsApp (optional)",tg_l:"Your Telegram (optional)",note_l:"About you (optional)",save:"Save",saved:"Saved ✓",nm_bad:"Enter a name (2–40 characters)",wa_bad:"WhatsApp number looks wrong",tg_bad:"Telegram username looks wrong",
+ contact:"Contact us",contact_s:"Problem with points or an order? Message us.",langt:"Language",about:"About",cby:"Created by",wdt:"Withdraw",wdh:"Withdraw history",dh:"Order history",added:"🎉 {n} points added!",
+ lang_c:"Choose your language",lang_t:"Select Language",lang_p:"Choose your preferred language",apply:"Apply",close:"Close",lang_ok:"Language changed ✓",wk:"Weekly",mo:"Monthly",ok:"OK",notice:"Notice",tch:"Telegram channel",
+ minna:"Minimum points not available. Need {n} points (you have {p}).",moreb:"Points not available. You only have {p} points.",minamt:"Minimum withdraw is {n} points",
+ ps_t:"Payment successful 🎉",ps_m:"Your payment of Rs {rs} has been sent to eSewa {num}. Thank you for using EarnLink Nepal!",
+ dl_t:"Order delivered 💎",dl_m:"{pk} has been sent to Free Fire UID {uid}.",rj_t:"Request rejected",rj_m:"{n} points have been refunded to your account.",
+ e_cred:"Wrong email or password",e_used:"Email already registered",e_weak:"Password too short",e_mail:"Invalid email",e_many:"Too many tries, wait a bit",e_net:"No internet",e_dom:"Domain not authorized in Firebase",e_op:"Sign-in method not enabled in Firebase",
+ rc_t:"🎟️ Redeem code",rc_s:"Have a redeem code? Enter it to get points instantly.",rc_ph:"Enter code",rc_btn:"Redeem",rc_no:"Invalid code",rc_off:"This code is turned off",rc_exp:"This code has expired",rc_full:"This code has been fully used",rc_used:"You have already used this code",rc_fail:"Code could not be used",rc_ok:"🎉 Code accepted! {n} points added",c_rc:"Redeem code"},
+ne:{
+ sub:"लिङ्क पूरा गर्नुहोस्, पोइन्ट कमाउनुहोस्",login:"लगइन",signup:"खाता बनाउनुहोस्",nm:"नाम",em:"इमेल",pw:"पासवर्ड (कम्तिमा ६)",go:"जारी राख्नुहोस्",goog:"Google बाट जारी राख्नुहोस्",or:"वा",fp:"पासवर्ड बिर्सनुभयो?",
+ no_acc:"खाता बनाउनुहोस्",has_acc:"खाता छ? लगइन",need:"सबै कुरा भर्नुहोस्",home:"होम",redeem:"पोइन्ट प्रयोग",hist:"इतिहास",acct:"खाता",
+ pts:"पोइन्ट",bal:"तपाईंको पोइन्ट",earn:"लिङ्क पूरा गरी पोइन्ट कमाउनुहोस्",today:"आज",get:"लिङ्क लिनुहोस्",again:"लिङ्क फेरि खोल्नुहोस्",wait:"लिङ्कका चरण पूरा गरेर यहीँ फर्कनुहोस्।",claim:"✅ पूरा गरें — दाबी गर्नुहोस्",lim:"आजको सीमा सकियो, भोलि फेरि आउनुहोस्",soon:"लिङ्क छिट्टै आउँदैछ",pend:"एडमिन स्वीकार पर्खिँदै",sent:"दाबी पठाइयो",
+ how:"कसरी: ① लिङ्क लिनुहोस् ② विज्ञापनका चरण पूरा गर्नुहोस् ③ यहीँ फर्कनुहोस् ④ पोइन्ट आफैँ जोडिन्छ।",
+ back:"तपाईं फर्कनुभयो! अलि बाँकी छ।",wait_s:"दाबी खुल्न बाँकी",badkey:"लिङ्क जाँच असफल भयो।",exp:"समय सकियो।",
+ dia:"💎 Free Fire डायमन्ड रिडिम गर्नुहोस्",ff:"Free Fire UID",buy:"पोइन्टले किन्नुहोस्",low:"पोइन्ट पुग्दैन",ffbad:"UID ६–१४ अंकको हुनुपर्छ",bought:"अर्डर पठाइयो ✓",
+ wd:"💸 eSewa मा निकाल्नुहोस्",esewa:"eSewa नम्बर",amt:"निकाल्ने पोइन्ट",min:"न्यूनतम",phbad:"नम्बर १० अंकको हुनुपर्छ",amtbad:"पोइन्ट मिलेन",wdok:"अनुरोध पठाइयो ✓",wdbtn:"निकाल्ने अनुरोध पठाउनुहोस्",
+ pending:"पर्खिरहेको",completed:"सम्पन्न",rejected:"अस्वीकृत",none:"केही छैन",out:"लगइन बाहिर",e4:"केही गडबड भयो",
+ c_claim:"लिङ्क दाबी",c_dia:"Free Fire डायमन्ड",c_wd:"eSewa निकाल्ने",rate:"१ रुपैयाँ =",
+ prof:"प्रोफाइल",nm_l:"नाम",wa_l:"तपाईंको WhatsApp (ऐच्छिक)",tg_l:"तपाईंको Telegram (ऐच्छिक)",note_l:"आफ्नो बारेमा (ऐच्छिक)",save:"सेभ गर्नुहोस्",saved:"सेभ भयो ✓",nm_bad:"नाम लेख्नुहोस् (२–४० अक्षर)",wa_bad:"WhatsApp नम्बर मिलेन",tg_bad:"Telegram युजरनेम मिलेन",
+ contact:"हामीसँग सम्पर्क",contact_s:"पोइन्ट वा अर्डरमा समस्या छ? मेसेज गर्नुहोस्।",langt:"भाषा",about:"हाम्रो बारेमा",cby:"बनाउने",wdt:"निकासी",wdh:"निकासीको इतिहास",dh:"अर्डरको इतिहास",added:"🎉 {n} पोइन्ट जोडियो!",
+ lang_c:"आफ्नो भाषा रोज्नुहोस्",lang_t:"भाषा छान्नुहोस्",lang_p:"आफ्नो मनपर्ने भाषा रोज्नुहोस्",apply:"लागू गर्नुहोस्",close:"बन्द गर्नुहोस्",lang_ok:"भाषा परिवर्तन भयो ✓",wk:"साप्ताहिक",mo:"मासिक",ok:"ठीक छ",notice:"सूचना",tch:"Telegram च्यानल",
+ minna:"न्यूनतम पोइन्ट उपलब्ध छैन। कम्तिमा {n} पोइन्ट चाहिन्छ (तपाईंसँग {p} छ)।",moreb:"पोइन्ट उपलब्ध छैन। तपाईंसँग {p} पोइन्ट मात्र छ।",minamt:"न्यूनतम निकासी {n} पोइन्ट हो",
+ ps_t:"भुक्तानी सफल भयो 🎉",ps_m:"तपाईंको रु {rs} eSewa {num} मा पठाइयो। धन्यवाद!",
+ dl_t:"अर्डर पुग्यो 💎",dl_m:"{pk} Free Fire UID {uid} मा पठाइयो।",rj_t:"अनुरोध अस्वीकृत भयो",rj_m:"{n} पोइन्ट खातामा फिर्ता गरियो।",
+ e_cred:"इमेल वा पासवर्ड मिलेन",e_used:"यो इमेल पहिल्यै दर्ता भइसकेको छ",e_weak:"पासवर्ड धेरै छोटो छ",e_mail:"इमेल मिलेन",e_many:"धेरै प्रयास भयो, अलि पर्खनुहोस्",e_net:"इन्टरनेट छैन",e_dom:"Firebase मा डोमेन अनुमति छैन",e_op:"Firebase मा साइन-इन खुलेको छैन",
+ rc_t:"🎟️ रिडिम कोड",rc_s:"रिडिम कोड छ? यहाँ हाल्नुहोस्, पोइन्ट तुरुन्तै थपिन्छ।",rc_ph:"कोड हाल्नुहोस्",rc_btn:"रिडिम गर्नुहोस्",rc_no:"कोड मिलेन",rc_off:"यो कोड बन्द गरिएको छ",rc_exp:"यो कोडको म्याद सकियो",rc_full:"यो कोड प्रयोग गर्ने सीमा सकियो",rc_used:"तपाईंले यो कोड पहिल्यै प्रयोग गरिसक्नुभयो",rc_fail:"कोड प्रयोग गर्न मिलेन",rc_ok:"🎉 कोड सफल! {n} पोइन्ट थपियो",c_rc:"रिडिम कोड"},
+hi:{
+ sub:"लिंक पूरा करें, पॉइंट कमाएँ",login:"लॉगिन",signup:"खाता बनाएँ",nm:"नाम",em:"ईमेल",pw:"पासवर्ड (कम से कम 6)",go:"जारी रखें",goog:"Google से जारी रखें",or:"या",fp:"पासवर्ड भूल गए?",
+ no_acc:"खाता बनाएँ",has_acc:"खाता है? लॉगिन करें",need:"सब कुछ भरें",home:"होम",redeem:"पॉइंट उपयोग",hist:"इतिहास",acct:"खाता",
+ pts:"पॉइंट",bal:"आपके पॉइंट",earn:"लिंक पूरा करके पॉइंट कमाएँ",today:"आज",get:"लिंक लें",again:"लिंक फिर खोलें",wait:"लिंक के स्टेप पूरे करके यहीं लौटें।",claim:"✅ पूरा किया — क्लेम करें",lim:"आज की सीमा खत्म, कल फिर आएँ",soon:"लिंक जल्द आ रहा है",pend:"एडमिन की मंज़ूरी का इंतज़ार",sent:"क्लेम भेज दिया गया",
+ how:"कैसे: ① लिंक लें ② विज्ञापन के स्टेप पूरे करें ③ यहीं लौटें ④ पॉइंट अपने-आप जुड़ेंगे।",
+ back:"आप लौट आए! बस थोड़ा और।",wait_s:"क्लेम खुलने में",badkey:"लिंक जाँच विफल रही।",exp:"समय खत्म हो गया।",
+ dia:"💎 Free Fire डायमंड रिडीम करें",ff:"Free Fire UID",buy:"पॉइंट से खरीदें",low:"पॉइंट कम हैं",ffbad:"UID 6–14 अंकों का होना चाहिए",bought:"ऑर्डर भेज दिया ✓",
+ wd:"💸 eSewa में निकालें",esewa:"eSewa नंबर",amt:"निकालने के पॉइंट",min:"न्यूनतम",phbad:"नंबर 10 अंकों का होना चाहिए",amtbad:"पॉइंट सही नहीं हैं",wdok:"अनुरोध भेज दिया ✓",wdbtn:"निकालने का अनुरोध भेजें",
+ pending:"इंतज़ार में",completed:"पूरा",rejected:"अस्वीकृत",none:"अभी कुछ नहीं",out:"लॉग आउट",e4:"कुछ गड़बड़ हो गई",
+ c_claim:"लिंक क्लेम",c_dia:"Free Fire डायमंड",c_wd:"eSewa निकासी",rate:"1 रुपया =",
+ prof:"प्रोफ़ाइल",nm_l:"नाम",wa_l:"आपका WhatsApp (वैकल्पिक)",tg_l:"आपका Telegram (वैकल्पिक)",note_l:"अपने बारे में (वैकल्पिक)",save:"सेव करें",saved:"सेव हो गया ✓",nm_bad:"नाम लिखें (2–40 अक्षर)",wa_bad:"WhatsApp नंबर सही नहीं है",tg_bad:"Telegram यूज़रनेम सही नहीं है",
+ contact:"हमसे संपर्क करें",contact_s:"पॉइंट या ऑर्डर में समस्या है? हमें मैसेज करें।",langt:"भाषा",about:"हमारे बारे में",cby:"बनाने वाले",wdt:"निकासी",wdh:"निकासी का इतिहास",dh:"ऑर्डर का इतिहास",added:"🎉 {n} पॉइंट जुड़ गए!",
+ lang_c:"अपनी भाषा चुनें",lang_t:"भाषा चुनें",lang_p:"अपनी पसंदीदा भाषा चुनें",apply:"लागू करें",close:"बंद करें",lang_ok:"भाषा बदल गई ✓",wk:"साप्ताहिक",mo:"मासिक",ok:"ठीक है",notice:"सूचना",tch:"Telegram चैनल",
+ minna:"न्यूनतम पॉइंट उपलब्ध नहीं हैं। {n} पॉइंट चाहिए (आपके पास {p} हैं)।",moreb:"पॉइंट उपलब्ध नहीं हैं। आपके पास {p} पॉइंट हैं।",minamt:"न्यूनतम निकासी {n} पॉइंट है",
+ ps_t:"भुगतान सफल रहा 🎉",ps_m:"आपके रु {rs} eSewa {num} पर भेज दिए गए हैं। धन्यवाद!",
+ dl_t:"ऑर्डर पहुँच गया 💎",dl_m:"{pk} Free Fire UID {uid} पर भेज दिया गया है।",rj_t:"अनुरोध अस्वीकृत",rj_m:"{n} पॉइंट वापस कर दिए गए हैं।",
+ e_cred:"ईमेल या पासवर्ड गलत है",e_used:"यह ईमेल पहले से पंजीकृत है",e_weak:"पासवर्ड बहुत छोटा है",e_mail:"ईमेल सही नहीं है",e_many:"बहुत ज़्यादा प्रयास",e_net:"इंटरनेट नहीं है",e_dom:"Firebase में डोमेन अनुमति नहीं है",e_op:"साइन-इन चालू नहीं है",
+ rc_t:"🎟️ रिडीम कोड",rc_s:"रिडीम कोड है? यहाँ डालें, पॉइंट तुरंत जुड़ जाएंगे।",rc_ph:"कोड डालें",rc_btn:"रिडीम करें",rc_no:"कोड गलत है",rc_off:"यह कोड बंद है",rc_exp:"इस कोड की अवधि समाप्त",rc_full:"इस कोड की सीमा पूरी",rc_used:"आप यह कोड इस्तेमाल कर चुके हैं",rc_fail:"कोड इस्तेमाल नहीं हो सका",rc_ok:"🎉 कोड सफल! {n} पॉइंट जुड़ गए",c_rc:"रिडीम कोड"}};
+const LN={en:"English",ne:"नेपाली",hi:"हिन्दी"};
+const ERR={"auth/invalid-credential":"e_cred","auth/wrong-password":"e_cred","auth/user-not-found":"e_cred","auth/email-already-in-use":"e_used","auth/weak-password":"e_weak","auth/invalid-email":"e_mail","auth/too-many-requests":"e_many","auth/network-request-failed":"e_net","auth/unauthorized-domain":"e_dom","auth/operation-not-allowed":"e_op"};
+
+const PCOL=["#94a3b8","#cd7f32","#c0c8d8","#fbbf24","#34d399","#38bdf8","#a78bfa","#f472b6","#ef4444"];
+const PDEF=[500,1000,2000,3500,5000,7500,10000,20000];
+const TAGS={mod:["Moderator","#10b981","M"],creator:["Creator","#a855f7","C"],vip:["VIP","#f59e0b","★"]};
+const svgB=(body,title,z)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="vertical-align:-.22em;flex:0 0 auto" role="img" aria-label="${title}"><title>${title}</title>${body}</svg>`;
+const tickSvg=(z=18)=>svgB('<circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',"Verified",z);
+const rays=(n,R,r)=>Array.from({length:n*2},(_,i)=>{const a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;return (12+q*Math.cos(a)).toFixed(2)+","+(12+q*Math.sin(a)).toFixed(2)}).join(" ");
+const medal=(c,inner,n=12)=>`<polygon points="${rays(n,11.8,10)}" fill="#b7791f"/><circle cx="12" cy="12" r="9.6" fill="#fcd34d"/><circle cx="12" cy="12" r="8" fill="#fff3bf"/><circle cx="12" cy="12" r="7" fill="${c}"/>${inner}`;
+const num=t=>`<text x="12" y="15.8" text-anchor="middle" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif" fill="#fff">${t}</text>`;
+const bimg=(k,title,z)=>S.badgeStyle!=="simple"&&window.BIMG?.[k]?`<img src="${window.BIMG[k]}" width="${Math.round(z*1.25)}" height="${Math.round(z*1.25)}" alt="${title}" title="${title}" style="border-radius:22%;vertical-align:-.3em;flex:0 0 auto">`:"";
+const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:n<7?14:18),"Prime "+n,z);
+const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.2 1.6v3.2c0 2.8-1.9 4.6-4.2 5.6-2.3-1-4.2-2.8-4.2-5.6V8.4z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.2l6 3.8-6 3.8z" fill="#fff"/>':'<path d="M8.6 8.5h6.8l2 2.7-5.4 5.6-5.4-5.6z" fill="#fff"/>'),TAGS[k][0],z):"";
+const BDEF={...(window.BIMG||{})};
+const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;const ic=document.querySelector('link[rel="icon"]');if(ic&&LOGO)ic.href=LOGO};
+let BDT=false,TK=[],TS={},BG={},gifts=[],GOT=[],BN={},LB={},HBG={},G={uid:"",amt:"100",to:null},vMsg="";
+const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
+const isLink=u=>{try{return new URL(u).protocol=="https:"}catch(e){return false}};
+const opened=new Set((()=>{try{return JSON.parse(localStorage.getItem("tkOpen")||"[]")}catch(e){return []}})());
+function taskCard(){if(!on("task"))return "";const L=TK.filter(k=>isLink(k.url)&&TS[k.id]!="approved");if(!L.length)return "";
+ return `<div class="card"><h2>📋 ${tx("Tasks","कामहरू","टास्क")}</h2>${L.map(k=>{const lb=esc(k.btn||"Follow");return `<div class="it" style="display:block">${icoImg(k.icon,32)}<b>${esc(k.title)}</b> <span class="pos">+${Number(k.reward||0)} ⭐</span>${TS[k.id]=="pending"?`<div class="note">⏳ ${t("pend")}</div>`:`<a class="btn s lk tg" style="display:block;text-align:center;margin:8px 0" data-open="${esc(k.id)}" href="${esc(k.url)}" target="_blank" rel="noopener">① ${lb}</a>${opened.has(k.id)?`<button class="btn" ${k.auto?"data-auto":"data-tk"}="${esc(k.id)}">② ✅ Done</button>`:""}`}</div>`}).join("")}<p class="mu">${tx("① Open the link ② Come back and tap Done.","① लिङ्क खोल्नुहोस् ② फर्केर आएर Done थिच्नुहोस्।","① लिंक खोलें ② वापस आकर Done दबाएँ।")}${L.some(k=>!k.auto)?" "+tx("Some tasks are checked by admin first.","केही काममा Admin ले जाँचेपछि पोइन्ट आउँछ।","कुछ काम में Admin की जाँच के बाद पॉइंट मिलेंगे।"):""}</p></div>`}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");if(!a)return;opened.add(a.dataset.open);try{localStorage.setItem("tkOpen",JSON.stringify([...opened]))}catch(x){}setTimeout(render,400)});
+
+const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
+const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
+const primeBase=()=>S.primeKeep===false?W.points:earnedAll();
+const primeNow=()=>Math.max(autoPrime(primeBase()),Math.min(8,Math.max(0,+BG.prime||0)));
+const bonusNow=()=>{const n=primeNow();return n?Math.max(0,parseInt(S.primeBonus?.[n-1])||0):0};
+const myBadges=z=>(BG.verified?" "+tickSvg(z):"")+(primeNow()?" "+primeSvg(primeNow(),z):"")+(BG.tag?" "+tagSvg(BG.tag,z):"");
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},r:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let L=ls.g("el_lang");if(!T[L])L="en";document.documentElement.lang=L;
+const t=k=>(T[L][k]!=null?T[L][k]:(T.en[k]!=null?T.en[k]:k));
+const toast=m=>{const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3200)};
+const dayN=()=>Math.floor((Date.now()+20700000)/864e5);
+const errT=c=>ERR[c]?t(ERR[c]):c;
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
+const LOC=()=>L=="ne"?"ne-NP":L=="hi"?"hi-IN":"en-US";
+const FLAG={en:"🇬🇧",ne:"🇳🇵",hi:"🇮🇳"};
+const STAR='<i class="pt"></i>';
+const DEPLOY=Date.UTC(2026,11,21,12,40);
+
+const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+let user=null,W={points:0,n:0,name:"",wa:"",tg:"",note:"",banActive:false,banUntil:0},S={...DEF},claims=[],reqs=[],rdms=[],SS=null,DM=null,tab="home",mode="login",busy=false,sel=0,st={ff:"",we:"",wa:"",rc:"",nm:"",em:"",pw:"",pn:"",pwa:"",ptg:"",pnote:""},unsubs=[],dirty=false,pwShow=false,ed=false;
+
+try{const k=new URLSearchParams(location.search).get("tk");if(k){ls.s("el_tk",k);history.replaceState(null,"",location.pathname)}}catch(e){}
+const emsg=e=>{const R=(en,ne,hi)=>({en,ne,hi})[L]||en;return{
+ ban:R("Your account is banned.","तपाईंको खाता बन्द गरिएको छ।","आपका खाता बैन है।"),
+ lim:R("Today's limit is reached or this mission is done.","आजको सीमा पूरा भयो वा यो मिसन सकिसक्यो।","आज की सीमा पूरी या यह मिशन हो चुका है।"),
+ bad:R("This link is old or not yours. Open the mission again.","यो लिङ्क पुरानो वा अर्कै खाताको हो। मिसन फेरि खोल्नुहोस्।","यह लिंक पुराना या किसी और खाते का है। मिशन दोबारा खोलें।"),
+ vp:R("Could not make the link. Try again later.","लिङ्क बन्न सकेन। पछि प्रयास गर्नुहोस्।","लिंक नहीं बना। बाद में कोशिश करें।"),
+ off:R("Links are turned off now.","अहिले लिङ्क बन्द छ।","अभी लिंक बंद है।")}[e]||R("Server error. Check your internet and try again.","सर्भरमा समस्या भयो। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।","सर्वर में समस्या। इंटरनेट जाँचकर दोबारा कोशिश करें।")};
+async function api(body){try{const r=await fetch("/.netlify/functions/link",{method:"POST",headers:{authorization:"Bearer "+await user.getIdToken(),"content-type":"application/json"},body:JSON.stringify(body)});return await r.json()}catch(e){return{err:"server"}}}
+
+let fin=false,left=0,srvFail=0;
+setInterval(async()=>{let o=document.getElementById("cdov");const k=ls.g("el_tk");
+if(left>0){left--;if(!o){o=document.createElement("div");o.id="cdov";o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(5,30,20,.94);backdrop-filter:blur(12px);color:#fff;display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:800";document.body.appendChild(o)}o.textContent="⏳ "+(left+1);return}
+o?.remove();if(!user||!k||fin)return;fin=true;const r=await api({action:"finish",tk:k});
+if(r.wait){left=r.wait;srvFail=0}
+else if(r.err==="server"&&srvFail<3){srvFail++;left=3;toast(emsg("server"))}
+else{srvFail=0;ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}
+fin=false},1000);
+
+onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
+onSnapshot(doc(db,"settings","loginbg"),x=>{LB=x.data()||{};render()},()=>{});
+onSnapshot(doc(db,"settings","homebg"),x=>{HBG=x.data()||{};render()},()=>{});
+onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};render()},()=>{});
+onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
+
+onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];GOT=[];TK=[];TS={};G={uid:"",amt:"100",to:null};vMsg="";
+  if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now()})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
+   const er=e=>toast((e&&e.code)||"error");
+   unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet||"",walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
+    onSnapshot(doc(db,"sess",u.uid),x=>{SS=x.exists()?x.data({serverTimestamps:"estimate"}):null;render()},er),
+    onSnapshot(query(collection(db,"claims"),where("uid","==",u.uid)),x=>{claims=x.docs.map(d=>({id:d.id,...d.data()}));render()},er),
+    onSnapshot(query(collection(db,"reqs"),where("uid","==",u.uid)),x=>{reqs=x.docs.map(d=>({id:d.id,...d.data()}));render();checkDone()},er),
+    onSnapshot(query(collection(db,"rdm"),where("uid","==",u.uid)),x=>{rdms=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
+    onSnapshot(doc(db,"badges",u.uid),x=>{BG=x.exists()?x.data():{};render()},()=>{}),
+    onSnapshot(query(collection(db,"transferRequests"),where("toUid","==",u.uid)),x=>{GOT=x.docs.map(d=>d.data());render()},()=>{}),
+    onSnapshot(query(collection(db,"transferRequests"),where("fromUid","==",u.uid)),x=>{gifts=x.docs.map(d=>d.data());render()},()=>{}),
+    onSnapshot(query(collection(db,"manualTasks"),where("active","==",true)),x=>{TK=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
+    onSnapshot(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)),x=>{TS={};x.docs.forEach(d=>TS[d.data().taskId]=d.data().status);render()},()=>{}),
+    onSnapshot(doc(db,"msgs",u.uid),x=>{DM=x.exists()?x.data():null;render()},()=>{})]}
+  render()});
+
+function closeOv(){const o=$("#ov");o.classList.remove("on");o.innerHTML="";o.onclick=null;document.body.style.overflow="";setTimeout(checkDone,350)}
+function openLang(){let pick=L;const o=$("#ov");
+  const paint=()=>{o.innerHTML=`<div class="lmb" role="dialog" aria-modal="true"><button class="lx" data-x="1" aria-label="${esc(t("close"))}">×</button><div class="lmi">🌐</div><h3>${t("lang_t")}</h3><p>${t("lang_p")}</p><div class="lopts" role="radiogroup">${Object.keys(LN).map(k=>`<button class="lo ${pick==k?"on":""}" data-lc="${k}" role="radio" aria-checked="${pick==k}"><span class="fl">${FLAG[k]}</span><span class="ln">${LN[k]}</span><span class="rd"></span></button>`).join("")}</div><button class="btn" data-ap="1">${t("apply")}</button></div>`};
+  paint();o.classList.add("on");document.body.style.overflow="hidden";
+  o.onclick=e=>{const b=e.target.closest("button");
+    if(e.target===o||(b&&b.dataset.x))return closeOv();
+    if(b&&b.dataset.lc){pick=b.dataset.lc;return paint()}
+    if(b&&b.dataset.ap){if(T[pick]){L=pick;ls.s("el_lang",L);document.documentElement.lang=L}closeOv();render();toast(t("lang_ok"))}}}
+function showMsg(icon,title,msg){const o=$("#ov");
+  o.innerHTML=`<div class="lmb" role="dialog" aria-modal="true"><div class="lmi">${icon}</div><h3>${esc(title)}</h3><p>${esc(msg)}</p><button class="btn" data-x="1">${t("ok")}</button></div>`;
+  o.classList.add("on");document.body.style.overflow="hidden";
+  o.onclick=e=>{const b=e.target.closest("button");if(e.target===o||(b&&b.dataset.x))closeOv()}}
+function checkDone(){if(!user||$("#ov").classList.contains("on"))return;
+  let seen;try{seen=JSON.parse(ls.g("el_seen")||"[]")}catch(e){seen=[]}
+  const r=reqs.find(x=>x.status!="pending"&&(x.doneAt||0)>DEPLOY&&!seen.includes(x.id+":"+x.status));if(!r)return;
+  seen.push(r.id+":"+r.status);ls.s("el_seen",JSON.stringify(seen.slice(-60)));
+  if(r.status=="completed"){
+    if(r.type=="wd"&&r.method=="upi")showMsg("✅",t("ps_t"),"₹"+pay(r)+" → "+(r.esewa||""));
+    else if(r.type=="wd")showMsg("✅",t("ps_t"),fmt(t("ps_m"),{rs:pay(r),num:r.esewa||""}));
+    else showMsg("💎",t("dl_t"),fmt(t("dl_m"),{pk:lbl(r.pk).replace(" 💎","")+(PKG[r.pk]=="wk"||PKG[r.pk]=="mo"?"":" 💎"),uid:r.ffid||""}))}
+  else if(r.status=="rejected"&&r.type=="wd")wdDetail(r,"Withdrawal Rejected");
+  else if(r.status=="rejected")showMsg("↩️",t("rj_t"),fmt(t("rj_m"),{n:r.cost||0}))}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#ov").classList.contains("on"))closeOv()});
+
+const nm=()=>W.name||(user&&user.displayName)||(user&&user.email?user.email.split("@")[0]:"");
+const lbl=p=>PKG[p]=="wk"?t("wk"):PKG[p]=="mo"?t("mo"):PKG[p]+" 💎";
+const links=()=>Array.isArray(S.vpUrls)?S.vpUrls.filter(Boolean).slice(0,100):[];
+const on=k=>S.ft?.[k]!==false&&!(k=="wd"&&BG.tag=="mod");
+const usedToday=()=>new Set(claims.filter(c=>c.day==dayN()&&c.status!="rejected").map(c=>c.li));
+const nextLink=()=>{const u=usedToday(),f=links().map((x,i)=>i).filter(i=>!u.has(i));return f.length?f[Math.floor(Math.random()*f.length)]:-1};
+const earned=()=>claims.filter(c=>c.day==dayN()&&c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0)+rdms.filter(r=>Math.floor((r.at+20700000)/864e5)==dayN()).reduce((a,r)=>a+Number(r.amt||0),0);
+
+function authHTML(){const su=mode=="signup";return `<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><img class="lgb" src="${LOGO}" alt=""><h1 class="ac">${BRAND} Nepal</h1><p class="mu ac">${t("sub")}</p>
+<div class="card lgc"><h2>${su?t("signup"):t("login")}</h2><label>${t("em")}</label><input id="ae" data-k="em" type="email" inputmode="email" autocapitalize="none" value="${esc(st.em)}" autocomplete="email">
+<label>${t("pw")}</label><div class="pwf"><input id="ap" data-k="pw" type="${pwShow?"text":"password"}" value="${esc(st.pw)}" autocomplete="${su?"new-password":"current-password"}"><button type="button" class="eye" data-eye="1" aria-label="Show or hide password">${pwShow?"🙈":"👁️"}</button></div>
+<button class="btn" id="go">${t("go")}</button>
+<p class="mu" style="text-align:center;margin:12px 0 4px">${t("or")}</p><button class="btn o" id="gg">G &nbsp;${t("goog")}</button>
+${su?"":`<p style="text-align:center;margin:14px 0 0"><a href="#" id="fp">${t("fp")}</a></p>`}
+<p style="text-align:center;margin:10px 0 0"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div><p class="tagbig">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>`}
+
+function verifyHTML(){
+ return `<div class="card lgc" style="margin-top:14vh;text-align:center"><h2>📩 Verify your email</h2><p class="mu" style="margin:0 0 12px">Enter the 6-digit OTP code sent to<br><b style="color:var(--tx)">${esc(user.email)}</b></p><input id="voc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><div class="otp-row"><button class="btn o" id="voc_send">Send code</button><button class="btn" id="voc_ok">Verify</button></div>${vMsg?`<p class="mu" style="margin:10px 0 0;color:${vMsg.startsWith("✓")?"var(--ok)":"var(--wa)"}">${esc(vMsg)}</p>`:""}<button class="btn o" id="logout" style="margin-top:14px">Log out</button></div>`;
+}
+
+let making=false;
+async function makePid(){if(making)return;making=true;try{const id=String(Math.floor(100000+Math.random()*900000));await runTransaction(db,async tx=>{const dr=doc(db,"uidDirectory",id),ur=doc(db,"users",user.uid),x=await tx.get(dr),me=await tx.get(ur);if(me.data().pid)return;if(x.exists())throw new Error("taken");tx.set(dr,{authUid:user.uid,name:String(me.data().name||"").slice(0,60),createdAt:serverTimestamp()});tx.update(ur,{pid:id})});making=false}catch(e){console.warn(e);setTimeout(()=>{making=false},5000)}}
+function missions(){const u=usedToday();return links().map((x,i)=>u.has(i)?"":`<button class="btn" data-mi="${i}" style="margin-top:8px">🎯 Mission ${i+1} (+${S.claimPts+bonusNow()} ⭐)</button>`).join("")}
+function vpCard(){if(!on("link"))return "";const td=claims.filter(c=>c.day==dayN()).length,pn=claims.filter(c=>c.status=="pending").length;let b;
+  if(!links().length)b=`<p class="mu">${t("soon")}</p>`;
+  else if(td>=S.dayMax)b=`<p class="mu">${t("lim")}</p>`;
+  else if(nextLink()<0)b=`<p class="mu">✅ आजका सबै लिङ्क पूरा भए। भोलि फेरि आउनुहोस्।</p>`;
+  else b=missions();
+  return `<div class="card" id="mis"><h2>🔗 ${t("earn")}</h2><p class="mu" style="margin:0 0 10px">${t("today")}: ${td}/${S.dayMax}${pn?" • "+t("pend")+": "+pn:""}</p>${b}<div class="note">${t("how")}</div></div>`}
+
+function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filter(r=>r.type=="wd"&&r.status=="completed").reduce((a,r)=>a+Number(r.cost||0),0);
+return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
+<div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
+
+async function sendOtp(email){
+  const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"send",email})})).json();
+  if(r.err=="limit")return "Too many codes today. Try tomorrow.";
+  if(r.err=="setup")return "Email service not set up in Cloudflare.";
+  if(r.err=="mail")return "Could not send email (check EmailJS non-browser API setting).";
+  if(r.err)return "Could not send code.";
+  return "✓ 6-digit code sent! Check Inbox & Spam.";
+}
+function otpResetBox(){$("#otp")?.remove();const o=document.createElement("div");o.id="otp";
+ o.innerHTML=`<div class="card lgc"><h2>Reset password</h2><input id="oe" type="email" placeholder="Email"><button class="btn o" id="os">Send 6-digit code</button><input id="oc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><input id="op" type="password" placeholder="New password (min 6)"><input id="oq" type="password" placeholder="New password again"><button class="btn" id="ok2">Save new password</button><p class="mu" id="om"></p><button class="btn o" id="ox">Close</button></div>`;
+ document.body.append(o);const e=o.querySelector("#oe");e.value=st.em||"";
+ o.onclick=async ev=>{const id=ev.target.id,q=s=>o.querySelector(s),say=t=>q("#om").textContent=t;if(id=="ox")return o.remove();if(id!="os"&&id!="ok2")return;
+  if(id=="ok2"&&q("#op").value!==q("#oq").value)return say("The two passwords do not match");
+  ev.target.disabled=true;try{
+   if(id=="os"){say(await sendOtp(e.value.trim()))}
+   else{const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"reset",email:e.value.trim(),code:q("#oc").value.trim(),password:q("#op").value})})).json();
+    if(r.err)say({code:"Wrong or expired code",pw:"Password needs 6+ characters"}[r.err]||"Could not reset password");
+    else{o.remove();toast("✓ Password changed! Log in now.")}}
+  }catch(x){say("Network error, try again.")}ev.target.disabled=false}}
+
+const needV=u=>!!u&&!u.emailVerified&&u.providerData.some(p=>p.providerId=="password")&&Date.parse(u.metadata.creationTime)>=Date.parse("2026-12-24T20:00:00Z");
+function lbg(show){let el=$("#lbg");if(!el){el=document.createElement("div");el.id="lbg";document.body.prepend(el)}
+ const m=show?String(LB.media||""):"";document.body.classList.toggle("haslbg",!!m);if(el.dataset.m===m)return;el.dataset.m=m;el.textContent="";if(!m)return;
+ const v=/^data:video|\.(mp4|webm)(\?|$)/i.test(m),x=document.createElement(v?"video":"img");if(v){x.muted=x.autoplay=x.loop=true;x.playsInline=true}x.src=m;el.append(x)}
+
+const GRADS={"grad:emerald":"linear-gradient(155deg,#042419,#091926 55%,#04120c)","grad:midnight":"linear-gradient(155deg,#081129,#140c2b 55%,#061a1e)","grad:aurora":"linear-gradient(155deg,#062a27,#0c1c3a 50%,#1d102f)","grad:sunset":"linear-gradient(155deg,#2a0f18,#190e29 55%,#08141c)","grad:gold":"linear-gradient(155deg,#221a06,#101a16 55%,#05120d)"};
+function hbg(show){let el=$("#hbg");if(!el){el=document.createElement("div");el.id="hbg";document.body.prepend(el)}
+ const active=show&&!!HBG.on&&!!HBG.media&&(HBG.scope==="all"||tab==="home");
+ document.body.classList.toggle("hashbg",active);
+ const sig=active?JSON.stringify([HBG.media,HBG.dim??45,HBG.blur??0]):"";
+ if(el.dataset.s===sig)return;el.dataset.s=sig;el.textContent="";if(!active)return;
+ const m=String(HBG.media||""),dim=Math.min(90,Math.max(0,Number(HBG.dim??45))),blur=Math.min(20,Math.max(0,Number(HBG.blur??0)));
+ if(GRADS[m])el.style.background=GRADS[m];
+ else{el.style.background="#04130a";const v=/^data:video|\.(mp4|webm)(\?|$)/i.test(m),x=document.createElement(v?"video":"img");if(v){x.muted=x.autoplay=x.loop=true;x.playsInline=true}x.src=m;if(blur)x.style.filter=`blur(${blur}px) scale(1.06)`;el.append(x)}
+ const ov=document.createElement("div");ov.className="hbg-ov";ov.style.background=`rgba(4,12,9,${(dim/100).toFixed(2)})`;el.append(ov)}
+
+const bnrHTML=()=>{const m=String(BN.media||""),tx_=String(BN.text||"");if(!BN.on||(!m&&!tx_))return"";return `<div class="card bnr">${m.startsWith("data:video/")?`<video src="${esc(m)}" autoplay muted loop playsinline></video>`:m?`<img src="${esc(m)}" alt="">`:""}<b>${esc(tx_)}</b></div>`};
+$("#spl").src=LOGO;
+const actKey=()=>"el_act_"+user.uid,actGet=()=>{try{return JSON.parse(localStorage.getItem(actKey()))||{}}catch(e){return{}}};
+setInterval(()=>{if(!user||document.visibilityState!=="visible")return;const a=actGet(),d=dayN();a[d]=(a[d]||0)+15;delete a[d-7];try{localStorage.setItem(actKey(),JSON.stringify(a))}catch(e){}},15000);
+function actHTML(){const a=actGet(),d=dayN(),v=[6,5,4,3,2,1,0].map(n=>Math.round((a[d-n]||0)/60)),max=Math.max(1,...v),pts=v.map((m,i)=>`${10+i*23},${66-m/max*55}`).join(" "),sum=l=>l.reduce((s,r)=>s+Number(r.amt||r.amount||0),0),L1=sum(claims.filter(c=>c.status=="completed")),L2=sum(rdms),L3=sum(GOT.filter(g=>g.status=="approved")),T=L1+L2+L3,p=n=>T?n/T*360:0,bg=T?`conic-gradient(#4ade80 0 ${p(L1)}deg,#facc15 0 ${p(L1)+p(L2)}deg,#38bdf8 0)`:"#ffffff22";
+ return `<div class="duo deskonly"><div class="card"><h2>My activity</h2><div class="mu">Today ${v[6]} min</div><svg class="chart" viewBox="0 0 160 76"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="1.2"/>${v.map((m,i)=>`<circle cx="${10+i*23}" cy="${66-m/max*55}" r="2" fill="#f4ffb8"/>`).join("")}</svg><div class="mu">Last 7 days</div></div><div class="card"><h2>Earned from</h2><div class="donut" style="background:${bg}"><b>${T}</b></div><div style="font-size:12px"><span style="color:#4ade80">● Links ${L1}</span><br><span style="color:#facc15">● Codes ${L2}</span><br><span style="color:#38bdf8">● Gifts ${L3}</span></div></div></div>`}
+function homeHTML(){return bnrHTML()+(on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
+
+const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"${x.id?` data-wd="${esc(x.id)}" role="button" tabindex="0" style="cursor:pointer"`:""}><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
+const ordRows=()=>reqs.filter(r=>r.type!="wd").map(r=>({at:r.at,n:t("c_dia")+" • "+esc(lbl(r.pk))+" • "+esc(r.ffid||""),a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
+const ordinal=n=>n+(n%100>10&&n%100<14?"th":["th","st","nd","rd"][n%10]||"th");
+const wdNo=id=>ordinal(reqs.filter(r=>r.type=="wd").sort((a,b)=>a.at-b.at).findIndex(r=>r.id==id)+1)+" Withdrawal";
+const meth=r=>r.method=="upi"?"UPI":"eSewa",when=v=>v?new Date(v).toLocaleString(LOC()):"—";
+function wdDetail(r,head){const o=$("#ov"),row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #8884;text-align:left"><span>${k}</span><b style="text-align:right;overflow-wrap:anywhere">${esc(v)}</b></div>`,rj=r.status=="rejected";
+  o.innerHTML=`<div class="lmb" role="dialog" aria-modal="true" style="max-height:90vh;overflow:auto"><h3>${esc(head||wdNo(r.id))}</h3>${head?`<p>${esc(fmt(tx("Your {n} points have been refunded to your account.","तपाईंको {n} पोइन्ट खातामा फिर्ता भयो।","आपके {n} पॉइंट खाते में वापस आ गए।"),{n:r.cost||0}))}</p>`:""}${head?row("Withdrawal",wdNo(r.id)):""}${row("Payment Method",meth(r))}${row(meth(r)+(r.method=="upi"?" ID":" Number"),r.esewa||"—")}${row("Withdrawal Amount",(r.method=="upi"?"₹":"Rs ")+pay(r))}${row("Points Deducted",(r.cost||0)+" ⭐")}${row("Tax",(r.tax||0)+"%")}${row("Request Date & Time",when(r.at))}${row("Status",t(r.status))}${rj?row("Refunded Points",(r.cost||0)+" ⭐")+row("Refund Date & Time",when(r.doneAt))+row("Reason",r.reason||"—")+row("Message",r.adminMsg||"—"):""}<button class="btn" data-x="1" style="margin-top:14px">${t("ok")}</button></div>`;
+  o.classList.add("on");document.body.style.overflow="hidden";o.onclick=e=>{if(e.target==o||e.target.closest("[data-x]"))closeOv()}}
+const openWd=e=>{const el=e.target.closest("[data-wd]"),r=el&&reqs.find(x=>x.id==el.dataset.wd);if(r)wdDetail(r)};
+document.addEventListener("click",openWd);document.addEventListener("keydown",e=>{if(e.key=="Enter")openWd(e)});
+const wdRows=()=>reqs.filter(r=>r.type=="wd").map(r=>({id:r.id,at:r.at,n:wdNo(r.id)+" • "+meth(r)+" • "+esc(r.esewa||"")+" ›",a:r.cost,s:r.status,sign:r.status=="rejected"?0:-1})).sort((a,b)=>b.at-a.at);
+const giftCard=()=>`${on("gift")?`<div class="card"><button class="lrow" data-tab="gift"><span class="gi">🎁</span><span class="lt"><b>${tx("Gift points","पोइन्ट गिफ्ट","पॉइंट गिफ्ट")}</b><small>${tx("Send points by UID","UID बाट पोइन्ट पठाउनुहोस्","UID से पॉइंट भेजें")}</small></span><span class="lc">▸</span></button></div>`:""}`;
+const rcCard=()=>S.rcOn?`<div class="card"><h2>${t("rc_t")}</h2><p class="mu" style="margin:0 0 8px">${t("rc_s")}</p><input id="rci" data-k="rc" value="${esc(st.rc)}" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="${esc(t("rc_ph"))}" style="text-transform:uppercase;letter-spacing:2px"><button class="btn" id="rcb">${t("rc_btn")}</button></div>`:"";
+function redeemHTML(){const active=PKG.map((p,i)=>i).filter(i=>S.pkgOn?.[i]!==false);if(!active.includes(sel))sel=active[0]??0;const c=S.costs[sel];return giftCard()+rcCard()+`<div class="card"><div class="row"><b>${W.points} ⭐</b><span class="mu">≈ Rs ${Math.floor(W.points/S.ptRs)}</span></div></div><div class="card"><h2>${t("dia")}</h2><div class="grid">${PKG.map((p,i)=>S.pkgOn?.[i]===false?"":`<button class="pk ${sel==i?"on":""}" data-pk="${i}"><b>${esc(lbl(i))}</b>${S.costs[i]} ⭐</button>`).join("")}</div><label>${t("ff")}</label><input id="ff" data-k="ff" inputmode="numeric" maxlength="14" value="${esc(st.ff)}"><button class="btn" id="buy" ${W.points<c?"disabled":""}>${t("buy")} • ${c} ⭐</button>${W.points<c?`<p class="mu">${t("low")}</p>`:""}</div><div class="card"><h2>${t("dh")}</h2>${rowsHTML(ordRows())}</div>`}
+function wdHTML(){const U=st.wm=="upi",min=U?S.upiMin:S.minWd,rate=U?S.upiPtRs:S.ptRs,cur=U?"₹":"Rs ";return `<div class="card"><div class="row"><b>${W.points} ⭐</b><span class="mu">≈ ${cur}${Math.floor(W.points/rate)}</span></div></div><div class="card"><h2>${t("wd")}</h2><div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn ${U?"o":""}" id="wm_es"><img class="pl" src="${ESL}" alt="eSewa"></button><button class="btn ${U?"":"o"}" id="wm_upi"><img class="pl up" src="${UPL}" alt="UPI"></button></div><p class="mu" style="margin:0">${t("min")}: ${min} ⭐ (${cur}${Math.floor(min/rate)}) • ${cur}1 = ${rate} ⭐</p><label>${U?"UPI ID":t("esewa")}</label><input id="we" data-k="we" inputmode="${U?"email":"numeric"}" maxlength="${U?60:10}" autocapitalize="none" value="${esc(st.we)}" placeholder="${U?"name@bank":"98XXXXXXXX"}"><label>${t("amt")}</label><input id="wa" data-k="wa" inputmode="numeric" maxlength="9" value="${esc(st.wa)}" placeholder="${min}"><p class="note" id="wds">${wdSum()}</p><button class="btn" id="wdb">${t("wdbtn")}</button></div><div class="card"><h2>${t("wdh")}</h2>${rowsHTML(wdRows())}</div>`}
+function histHTML(){const rows=[...claims.map(c=>({at:c.at,n:t("c_claim"),a:c.amt,s:c.status,sign:c.status=="completed"?1:0})),...ordRows(),...wdRows(),...rdms.map(r=>({at:r.at||0,n:t("c_rc")+" • "+esc(r.code||""),a:r.amt,s:"completed",sign:1}))].sort((a,b)=>b.at-a.at);return `<div class="card"><h2>${t("hist")}</h2>${rowsHTML(rows)}</div>`}
+const aboutHTML=()=>{const w=String(S.wa||"").replace(/\D/g,"")||"9779768230944",wd=(w.startsWith("977")&&w.length>10)?w.slice(3):w,ch=/^https?:\/\/\S+$/.test(S.chLink||"")?S.chLink:"https://t.me/svexofreestyle",m=ch.match(/t\.me\/(?!\+|joinchat)(\w+)/i),tl=m?"@"+m[1]:t("tch"),stg=String(S.tg||"").replace(/^@/,"").replace(/\W/g,"");return `<div class="card abt"><h2>ℹ️ ${t("about")}</h2><p class="mu" style="margin:0 0 4px">${BRAND} Nepal — ${t("sub")}</p><p class="mu" style="margin:12px 0 0">${t("contact_s")}</p><div class="row2"><a class="btn s lk tg" target="_blank" rel="noopener" href="${esc(ch)}">Telegram<br><small>${esc(tl)}</small></a><a class="btn s lk wa" target="_blank" rel="noopener" href="https://wa.me/${w}">WhatsApp<br><small>${esc(wd)}</small></a></div>${stg?`<div class="row2"><a class="btn s lk tg" target="_blank" rel="noopener" href="https://t.me/${stg}">💬 Telegram — @${esc(stg)}</a></div>`:""}<p class="mu" style="margin:12px 0 0;text-align:center">${t("cby")} <b>Sujan</b></p></div>`};
+const langBtn=()=>`<button class="lrow" data-lo="1"><span class="gi">🌐</span><span class="lt"><b>${t("langt")}</b><small>${t("lang_c")}</small></span><span class="lc">${LN[L]} ▾</span></button>`;
+const noticeHTML=()=>{const n=String(S.notice||"").trim();if(!n)return"";return `<div class="card notice"><div class="ni">📢</div><div class="nh">${esc(t("notice"))}</div><div class="nt">${esc(n)}</div></div>`};
+const dmHTML=()=>{const m=DM&&String(DM.m||"").trim();if(!m)return"";return `<div class="card dmc"><div class="dh"><span>💬</span><span>Message from Admin</span>${DM.at?`<small>${esc(new Date(DM.at).toLocaleString())}</small>`:""}</div><div class="dt">${esc(m)}</div></div>`};
+const ESL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 28'%3E%3Crect width='80' height='28' rx='7' fill='%2360bb46'/%3E%3Ctext x='40' y='19' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='800' fill='%23fff'%3EeSewa%3C/text%3E%3C/svg%3E",UPL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 28'%3E%3Crect width='72' height='28' rx='7' fill='%23fff'/%3E%3Cpath d='M48 6l7 8-7 8z' fill='%23f97316'/%3E%3Cpath d='M53 6l7 8-7 8z' fill='%2316a34a'/%3E%3Ctext x='27' y='19' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='900' fill='%231e293b'%3EUPI%3C/text%3E%3C/svg%3E";
+document.addEventListener("change",async e=>{if(e.target.id!="phf")return;const f=e.target.files[0];e.target.value="";if(!f||!user)return;
+ try{const im=await createImageBitmap(f),s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=160;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);await updateDoc(doc(db,"users",user.uid),{photo:c.toDataURL("image/jpeg",.75)});toast(t("saved"))}
+ catch(x){toast(t("e4")+" ("+(x.code||x.message)+")")}});
+const SINCE=Date.UTC(2026,11,23),tx=(en,ne,hi)=>({en,ne,hi})[L]||en,needSetup=d=>(d.at||0)>SINCE&&!d.wallet,taxOf=U=>(U?S.upiTaxOn:S.esTaxOn)?Math.min(90,Math.max(0,+(U?S.upiTax:S.esTax)||0)):0,net=(c,U,tax)=>Math.floor(Math.floor(c/(U?S.upiPtRs:S.ptRs))*(100-tax)/100),pay=r=>net(r.cost||0,r.method=="upi",r.tax||0);
+function wdSum(){const U=st.wm=="upi",a=parseInt(st.wa)||0,p=taxOf(U),c=U?"₹":"Rs ";if(!a)return p?tx("Tax","ट्याक्स","टैक्स")+": "+p+"%":"";const g=Math.floor(a/(U?S.upiPtRs:S.ptRs)),n=net(a,U,p);return `${tx("Amount","रकम","रकम")}: ${c}${g}${p?` • ${tx("Tax","ट्याक्स","टैक्स")} ${p}%: −${c}${g-n}`:""} • ${tx("You get","तपाईंले पाउने","आपको मिलेंगे")}: ${c}${n}`}
+const okId=(w,v)=>w=="upi"?/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(v):/^\d{10}$/.test(v);
+const walletHTML=()=>`<label>${tx("Wallet","वालेट","वॉलेट")}</label><div class="seg"><button data-wl="esewa" class="${st.sm=="esewa"?"on":""}"><img class="pl" src="${ESL}" alt="eSewa"></button><button data-wl="upi" class="${st.sm=="upi"?"on":""}"><img class="pl up" src="${UPL}" alt="UPI"></button></div><label>${st.sm=="upi"?"UPI ID":t("esewa")}</label><input data-k="sid" value="${esc(st.sid)}" maxlength="60" autocapitalize="none" inputmode="${st.sm=="upi"?"email":"numeric"}" placeholder="${st.sm=="upi"?"name@bank":"98XXXXXXXX"}">`;
+const fieldsHTML=()=>`<label>${t("nm_l")}</label><input data-k="pn" value="${esc(st.pn)}" maxlength="40" autocomplete="name"><label>WhatsApp</label><input data-k="pwa" inputmode="tel" value="${esc(st.pwa)}" maxlength="20" placeholder="97XXXXXXXX"><label>Telegram</label><input data-k="ptg" value="${esc(st.ptg)}" maxlength="33" placeholder="@username" autocapitalize="none">`;
+function fill(){st.pn=nm();st.pwa=W.wa||"";st.ptg=W.tg?"@"+W.tg:"";st.pnote=W.note||"";st.sm=W.wallet||"esewa";st.sid=W.walletId||""}
+const setupHTML=()=>`<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><div class="card"><h2>👋 ${tx("Complete your details","आफ्नो विवरण भर्नुहोस्","अपना विवरण भरें")}</h2><p class="mu">${tx("WhatsApp or Telegram: fill at least one.","WhatsApp वा Telegram: कम्तीमा एउटा भर्नुहोस्।","WhatsApp या Telegram: कम से कम एक भरें।")}</p>${fieldsHTML()}${walletHTML()}<button class="btn" id="stp">${t("go")}</button></div>`;
+async function saveProfile(setup){const n=st.pn.trim(),wa=st.pwa.replace(/\D/g,""),tg=st.ptg.trim().replace(/^@/,""),id=st.sid.trim();
+ if(n.length<2||n.length>40)return toast(t("nm_bad"));if(wa&&(wa.length<7||wa.length>15))return toast(t("wa_bad"));if(tg&&!/^\w{3,32}$/.test(tg))return toast(t("tg_bad"));
+ if(setup&&!wa&&!tg)return toast(tx("Enter WhatsApp or Telegram","WhatsApp वा Telegram भर्नुहोस्","WhatsApp या Telegram भरें"));
+ if((setup||id)&&!okId(st.sm,id))return toast(st.sm=="upi"?tx("Enter a valid UPI ID","सही UPI ID लेख्नुहोस्","सही UPI ID डालें"):t("phbad"));
+ const o={name:n,wa,tg,note:(st.pnote||"").trim().slice(0,300)};if(id){o.wallet=st.sm;o.walletId=id}
+ await updateDoc(doc(db,"users",user.uid),o);try{await updateProfile(user,{displayName:n})}catch(x){}ed=false;document.activeElement?.blur();toast(t("saved"));render()}
+    function acctHTML(){const row=(k,v)=>v?`<div class="it"><span class="mu">${k}</span><b style="word-break:break-all;text-align:right">${esc(v)}</b></div>`:"";
+ const head=`<div class="prof"><label class="av avp" aria-label="Photo">${W.photo?`<img src="${esc(W.photo)}" alt="">`:esc((nm()||"?").trim().charAt(0).toUpperCase())}<em>📷</em><input type="file" id="phf" accept="image/*" hidden></label><div style="flex:1;min-width:0;overflow:hidden"><h2 style="margin:0">${esc(nm())}${myBadges(19)}</h2><div class="mu">${esc(user.email||"")}</div></div><button class="lcb" id="edt" aria-label="Edit profile">${ed?"✕":"✏️"}</button></div><div class="row" style="margin-top:12px"><span>🆔 UID: <b style="letter-spacing:2px">${W.pid||"…"}</b></span><button class="lcb" id="cpuid">📋 Copy</button></div>`;
+ const body=ed?`${W.photo?`<button class="btn o" id="phx">${tx("Remove photo","फोटो हटाउनुहोस्","फोटो हटाएँ")}</button>`:""}${fieldsHTML()}${walletHTML()}<label>${t("note_l")}</label><textarea data-k="pnote" maxlength="300">${esc(st.pnote)}</textarea><button class="btn" id="psv">${t("save")}</button>`:row("WhatsApp",W.wa)+row("Telegram",W.tg?"@"+W.tg:"")+row(W.wallet=="upi"?"UPI":"eSewa",W.walletId)+row(t("note_l"),W.note);
+ return `<div class="card">${head}${body}</div>${badgeCard()}<div class="card">${langBtn()}</div>${aboutHTML()}<div class="card"><button class="btn o" id="out" style="margin:0">${t("out")}</button></div>`}
+function badgeCard(){const n=primeNow(),m=Array.isArray(S.primeMin)?S.primeMin:PDEF,base=primeBase(),nx=m.findIndex((v,i)=>i>=n&&v>base),b=bonusNow(),c='padding:8px 4px;border-bottom:1px solid var(--b)';
+ return `<div class="card" style="text-align:center"><h2>🏅 Prime Level</h2><div style="margin:6px 0;">${primeSvg(n||1,150)}</div><p style="margin:10px 0 0;font-weight:700">${n?"Prime Level "+n:tx("No Prime yet","अहिलेसम्म Prime छैन","अभी Prime नहीं")}</p>${b?`<p class="mu" style="margin:2px 0 0">+${b} ⭐ ${tx("extra on every link","हरेक लिङ्कमा थप","हर लिंक पर अतिरिक्त")}</p>`:""}<button class="btn o" id="bdt">${BDT?tx("Hide details","विवरण लुकाउनुहोस्","विवरण छिपाएँ"):tx("View details","विवरण हेर्नुहोस्","विवरण देखें")}</button>${BDT?`${nx>=0?`<div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.max(3,base/m[nx]*100))}%"></i></div><p class="mu" style="margin:6px 0 0">Prime ${nx+1}: ${m[nx]-base} ⭐ ${tx("more needed","अझै चाहिन्छ","और चाहिए")}</p>`:""}<p class="mu" style="margin:8px 0">${S.primeKeep===false?tx("Prime follows your current balance.","Prime अहिलेको ब्यालेन्स अनुसार मिल्छ।","Prime मौजूदा बैलेंस के अनुसार है।"):tx("Total earned from links","लिङ्कबाट जम्मा कमाएको","लिंक से कुल कमाई")+": "+base+" ⭐"}</p><table style="width:100%;border-collapse:collapse;font-size:14px"><tr class="mu"><th style="${c}">${tx("Level","लेभल","लेवल")}</th><th style="${c}">${tx("Points","पोइन्ट","पॉइंट")}</th><th style="${c}">${tx("Bonus/link","बोनस/लिङ्क","बोनस/लिंक")}</th><th style="${c}"></th></tr>${PDEF.map((d,i)=>{const v=m[i]??d;return `<tr style="${i+1==n?"background:#22c55e33":""}"><td style="${c};text-align:left;white-space:nowrap">${primeSvg(i+1,28)} ${i+1}</td><td style="${c}">${v>0?v:"—"}</td><td style="${c}">+${parseInt(S.primeBonus?.[i])||0}</td><td style="${c}">${i<n?"✅":"🔒"}</td></tr>`}).join("")}</table>`:""}</div>`}
+function giftHTML(){const a=parseInt(G.amt)||0,to=G.to,ok=to&&a>=100&&a<=W.points,ST={pending:t("pending"),approved:t("completed"),rejected:t("rejected")};
+ return `<div class="gh"><div class="gbox">🎁</div><h2>${tx("Gift points","पोइन्ट गिफ्ट गर्नुहोस्","पॉइंट गिफ्ट करें")}</h2><p>${tx("Your balance","तपाईंको ब्यालेन्स","आपका बैलेंस")}: <b>${W.points} ⭐</b></p></div><div class="card"><h2><span class="num">1</span>${tx("Who gets it?","कसलाई पठाउने?","किसे भेजना है?")}</h2><div class="find"><input id="gu" data-g="uid" inputmode="numeric" maxlength="6" value="${esc(G.uid)}" placeholder="${tx("6-digit UID","६ अंकको UID","6 अंकों की UID")}"><button class="btn" id="gfind">🔍</button></div>${to?`<div class="rcp"><span class="av">${esc(to.name.charAt(0).toUpperCase())}</span><div><b>${esc(to.name)}${to.b.verified?" "+tickSvg(17):""}${to.b.prime?" "+primeSvg(to.b.prime,18):""}</b><div class="mu">UID ${esc(to.id)}</div></div><span style="margin-left:auto">✅</span></div>`:""}</div><div class="card"><h2><span class="num">2</span>${tx("How many points?","कति पोइन्ट?","कितने पॉइंट?")}</h2><div class="chipsg">${[100,250,500,1000].map(v=>`<button data-ga="${v}" class="${a==v?"on":""}">${v}</button>`).join("")}</div><input data-g="amt" inputmode="numeric" maxlength="7" value="${esc(G.amt)}" style="text-align:center;font-size:30px;font-weight:800"><p class="mu" style="text-align:center">${tx("Minimum 100. Admin approves the request.","कम्तीमा १००। एडमिनले स्वीकार गरेपछि पठाइन्छ।","कम से कम 100। एडमिन की मंज़ूरी के बाद भेजा जाएगा।")}</p><button class="btn" id="gsend" ${ok?"":"disabled"}>🎁 ${tx("Send gift","गिफ्ट पठाउनुहोस्","गिफ्ट भेजें")}</button></div><div class="card"><h2>${tx("Gift history","गिफ्टको इतिहास","गिफ्ट इतिहास")}</h2>${gifts.length?gifts.slice().sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)).map(x=>`<div class="it"><div><b>${esc(x.toName)}</b><div class="mu">UID ${esc(x.toPublicUid)}</div></div><div style="text-align:right"><b>${x.amount} ⭐</b><br><span class="st ${x.status=="approved"?"completed":esc(x.status)}">${ST[x.status]||esc(x.status)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`}</div>`}
+async function giftClick(b){const d=b.dataset,id=b.id;
+ if(d.ga){G.amt=d.ga;document.activeElement?.blur();return render()}
+ if(id!="gfind"&&id!="gsend")return;if(busy)return;busy=true;document.activeElement?.blur();
+ try{if(id=="gfind"){G.to=null;const u=G.uid;if(!/^\d{6}$/.test(u))return toast(tx("Enter a 6-digit UID","६ अंकको UID लेख्नुहोस्","6 अंकों की UID डालें"));
+   const x=await getDoc(doc(db,"uidDirectory",u));if(!x.exists())return toast(tx("User not found","ग्राहक भेटिएन","यूज़र नहीं मिला"));const v=x.data();if(v.authUid==user.uid)return toast(tx("That is your own UID","यो तपाईंकै UID हो","यह आपकी ही UID है"));
+   let bb={};try{bb=(await getDoc(doc(db,"badges",v.authUid))).data()||{}}catch(e){}G.to={id:u,authUid:v.authUid,name:v.name||"EarnLink user",b:bb}}
+  else{const a=parseInt(G.amt)||0,to=G.to;if(!to||a<100||a>W.points)return;
+   await setDoc(doc(collection(db,"transferRequests")),{fromUid:user.uid,fromName:nm()||"Customer",toUid:to.authUid,toPublicUid:to.id,toName:to.name,amount:a,status:"pending",createdAt:serverTimestamp()});G={uid:"",amt:"100",to:null};showMsg("🎁",tx("Gift sent","गिफ्ट अनुरोध पठाइयो","गिफ्ट भेजा गया"),tx("Points move after admin approval.","एडमिनले स्वीकार गरेपछि पोइन्ट जान्छ।","एडमिन की मंज़ूरी के बाद पॉइंट जाएंगे।"))}
+ }catch(x){toast(t("e4")+" ("+(x.code||x.message)+")")}finally{busy=false;render()}}
+
+const AEl=$("#app");
+function playAnim(){AEl.classList.remove("rv");void AEl.offsetWidth;AEl.classList.add("rv");clearTimeout(AEl._r);AEl._r=setTimeout(()=>AEl.classList.remove("rv"),340)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;requestAnimationFrame(playAnim);if(b.closest("#nav"))setTimeout(()=>$(`#nav [data-tab="${b.dataset.tab}"]`)?.classList.add("drop"),20)},true);
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.g;if(!k)return;el.value=el.value.replace(/\D/g,"").slice(0,k=="uid"?6:7);G[k]=el.value;if(k=="uid")G.to=null;const a=parseInt(G.amt)||0,s=$("#gsend");if(s)s.disabled=!(G.to&&a>=100&&a<=W.points)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#ov"))giftClick(b)});
+
+function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){dirty=true;return}dirty=false;
+  const A=$("#app"),N=$("#nav"),needVerify=needV(user);
+  lbg(!user||needVerify);hbg(!!user&&!needVerify);
+  if(needVerify){N.style.display="none";A.innerHTML=verifyHTML();return}
+  if(!user){N.style.display="none";A.innerHTML=authHTML().replaceAll("⭐",STAR);return}
+  if(W.banActive&&(!W.banUntil||W.banUntil>Date.now())){N.style.display="none";A.innerHTML=`<div class="card" style="margin-top:15vh;text-align:center"><h2>🚫 Account suspended</h2><p>This account is currently banned from EarnLink Nepal.</p>${W.banUntil?`<p>Unban time: ${new Date(W.banUntil).toLocaleString()}</p>`:"<p>Ban: permanent</p>"}<button class="btn o" id="logout">Log out</button></div>`;return}
+  if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
+  N.style.display="flex";N.innerHTML=[["home",'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',t("home")],["redeem",'<svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 6 12 7c7-1 3-5 0 0"/></svg>',t("redeem")],["wd",'<svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l13-4v4M16 13h2"/></svg>',t("wdt")],["hist",'<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/></svg>',t("hist")],["acct",'<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-7 15-7 16 0"/></svg>',t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("")+`<button id="logout" class="railout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Log out</button>`;
+  if(tab=="gift"?!on("gift"):!on(tab))tab="home";
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px">${W.photo?`<img src="${esc(W.photo)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">`:"👤"} ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():actHTML()+acctHTML())).replaceAll("⭐",STAR)}
+
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
+  if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);
+  else if(k=="rc")el.value=el.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,20);
+  else if(k=="wa"||k=="ff")el.value=el.value.replace(/\D/g,"").slice(0,k=="ff"?14:9);
+  st[k]=el.value;if(k=="wa"){const s=$("#wds");if(s)s.textContent=wdSum()}}});
+document.addEventListener("click",e=>{const id=e.target.closest("button")?.id;if(id=="cpuid"&&W.pid)navigator.clipboard.writeText(W.pid).then(()=>toast("✓ "+W.pid),()=>toast(W.pid));});
+document.addEventListener("focusout",()=>{setTimeout(()=>{if(dirty&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))render()},150)});
+
+document.addEventListener("click",async e=>{const b=e.target.closest("button,a[id]");if(!b||b.closest("#ov")||b.closest("#otp"))return;const d=b.dataset,id=b.id;
+  if(d.eye){pwShow=!pwShow;const p=$("#ap");if(p){p.type=pwShow?"text":"password";b.textContent=pwShow?"🙈":"👁️"}return}
+  if(d.lo){return openLang()}
+  if(id=="bdt"){BDT=!BDT;return render()}
+  if(d.tab){tab=d.tab;ed=false;if(tab=="wd"){st.wm=W.wallet=="upi"?"upi":"es";st.we=W.walletId||"";st.wa=""}return render()}
+  if(d.wl){st.sm=d.wl;st.sid=W.walletId&&W.wallet==d.wl?W.walletId:"";return render()}
+  if(id=="phx"){updateDoc(doc(db,"users",user.uid),{photo:""}).catch(()=>toast(t("e4")));return}
+  if(id=="earnm"){$("#mis")?.scrollIntoView({behavior:"smooth"});return}
+  if(id=="edt"){ed=!ed;if(ed)fill();return render()}
+  if(d.pk!==undefined){sel=+d.pk;return render()}
+  if(d.lang){L=d.lang;ls.s("el_lang",L);document.documentElement.lang=L;return render()}
+  if(id=="sw"){e.preventDefault();mode=mode=="login"?"signup":"login";return render()}
+  if(id=="out"||id=="logout"){return signOut(auth)}
+  if(id=="fp"){e.preventDefault();return otpResetBox()}
+  if(busy)return;
+  try{busy=true;
+  if(id=="voc_send"&&user){vMsg="Sending...";render();vMsg=await sendOtp(user.email);render()}
+  else if(id=="voc_ok"&&user){const code=($("#voc")?.value||"").trim();if(!/^\d{6}$/.test(code)){vMsg="Enter 6-digit code";render();return}
+   const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"verify",email:user.email,code})})).json();
+   if(r.err){vMsg="Wrong or expired code";render()}else{vMsg="";await user.reload();await user.getIdToken(true);render()}}
+  else if(d.tk){await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:W.tg?"@"+W.tg:(W.name||user.email||""),rewardPending:true});toast(t("pend"))}
+  else if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
+   if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw);vMsg=await sendOtp(em);render()}
+   else await signInWithEmailAndPassword(auth,em,pw)}
+  else if(id=="gg"){try{await signInWithPopup(auth,(p=>(p.setCustomParameters({prompt:"select_account"}),p))(new GoogleAuthProvider()))}catch(x){if(x.code!="auth/popup-closed-by-user"&&x.code!="auth/cancelled-popup-request")toast(errT(x.code))}}
+  else if(d.mi!==undefined){const r=await api({action:"start",li:+d.mi});if(r.url)location.href=r.url;else toast(emsg(r.err))}
+  else if(id=="psv"||id=="stp"){await saveProfile(id=="stp")}
+  else if(id=="rcb"){if(!S.rcOn)return toast(t("rc_fail"));const code=st.rc.toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length<4||code.length>20)return toast(t("rc_no"));
+   const cs=await getDoc(doc(db,"codes",code));if(!cs.exists())return toast(t("rc_no"));const c=cs.data();
+   if(!c.on)return toast(t("rc_off"));if(c.exp&&Date.now()>=c.exp)return toast(t("rc_exp"));if((c.used||0)>=(c.max||0))return toast(t("rc_full"));
+   const rid=code+"_"+user.uid;if((await getDoc(doc(db,"rdm",rid))).exists())return toast(t("rc_used"));
+   const B=writeBatch(db);B.set(doc(db,"rdm",rid),{uid:user.uid,code,amt:c.pts,name:nm(),email:user.email||"",ts:serverTimestamp(),at:Date.now()});B.update(doc(db,"codes",code),{used:increment(1)});B.update(doc(db,"users",user.uid),{points:increment(c.pts),rc:rid});
+   try{await B.commit()}catch(x){if(x.code=="permission-denied")return toast(t("rc_fail"));throw x}st.rc="";toast(fmt(t("rc_ok"),{n:c.pts}))}
+  else if(id=="buy"){if(S.pkgOn?.[sel]===false)return toast("Unavailable");const c=S.costs[sel],ff=st.ff.replace(/\D/g,"");if(ff.length<6||ff.length>14)return toast(t("ffbad"));if(W.points<c)return toast(t("low"));
+   const B=writeBatch(db);B.update(doc(db,"users",user.uid),{points:W.points-c,n:W.n+1});B.set(doc(db,"reqs",user.uid+"_"+W.n),{uid:user.uid,name:nm(),email:user.email||"",type:"order",pk:sel,ffid:ff,cost:c,status:"pending",at:Date.now()});await B.commit();st.ff="";toast(t("bought"))}
+  else if(id=="wm_es"||id=="wm_upi"){st.wm=id=="wm_upi"?"upi":"es";st.we="";st.wa="";render()}
+  else if(id=="wdb"){const a=parseInt(st.wa)||0,U=st.wm=="upi",ph=U?st.we.trim():st.we.replace(/\D/g,""),min=U?S.upiMin:S.minWd;if(U){if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(ph))return toast(({ne:"सही UPI ID लेख्नुहोस्",hi:"सही UPI ID डालें"})[L]||"Enter a valid UPI ID")}else if(ph.length!=10)return toast(t("phbad"));if(W.points<min)return toast(fmt(t("minna"),{n:min,p:W.points}));if(a>W.points)return toast(fmt(t("moreb"),{p:W.points}));if(a<min)return toast(fmt(t("minamt"),{n:min}));
+   const B=writeBatch(db);B.update(doc(db,"users",user.uid),{points:W.points-a,n:W.n+1});B.set(doc(db,"reqs",user.uid+"_"+W.n),{uid:user.uid,name:nm(),email:user.email||"",type:"wd",esewa:ph,method:U?"upi":"esewa",cost:a,rs:net(a,U,taxOf(U)),tax:taxOf(U),status:"pending",at:Date.now()});await B.commit();st.wa="";toast(t("wdok"))}
+  }catch(x){toast(t("e4")+" ("+(errT(x.code)||x.message)+")")}finally{busy=false}});
+
+document.addEventListener("click",async e=>{const a=e.target.closest("button[data-auto]");if(!a||!user||a.disabled)return;a.disabled=true;const r=await api({action:"task",task:a.dataset.auto});if(r.ok||r.err=="done"){TS[a.dataset.auto]="approved";render()}else a.disabled=false;toast(r.ok?"✅ +"+r.ok+" ⭐":r.err=="done"?tx("Already received","पोइन्ट पहिल्यै पाइसक्नुभयो","पॉइंट पहले ही मिल चुके"):emsg(r.err))});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&!user&&e.target.tagName=="INPUT")$("#go")&&$("#go").click()});
+</script>
+
+<script type="module" id="earnlink-admin-link">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+onAuthStateChanged(getAuth(getApp()),u=>{let b=document.getElementById("elx-launch");
+ if(!u||u.email!=="ffcrs139@gmail.com"){b?.remove();return}
+ if(b)return;b=document.createElement("button");b.id="elx-launch";b.textContent="✦ Admin Panel";b.style.cssText="position:fixed;right:12px;bottom:84px;z-index:40;padding:10px 14px;border:0;border-radius:20px;background:#22c55e;color:#fff;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.4)";b.onclick=()=>location.href="/admin.html";document.body.appendChild(b)});
+</script>
+
+<script type="module" id="live-loc">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,addDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const auth=getAuth(getApp()),db=getFirestore(getApp());
+let watch=null,last=0,uid=null,pill=null,prev=null;
+const far=(a,b)=>Math.hypot(a.lat-b.lat,(a.lng-b.lng)*Math.cos(a.lat*Math.PI/180))*111320;
+function keep(c){const now={lat:c.latitude,lng:c.longitude,t:Date.now()};if(prev&&far(prev,now)<100&&now.t-prev.t<600000)return;prev=now;addDoc(collection(db,"locHist"),{uid,lat:c.latitude,lng:c.longitude,acc:c.accuracy,at:serverTimestamp()}).catch(()=>{prev=null})}
+function beat(){if(uid&&document.visibilityState==="visible")setDoc(doc(db,"presence",uid),{email:auth.currentUser.email||"",at:serverTimestamp()}).catch(()=>{})}
+const gone=()=>{if(uid)deleteDoc(doc(db,"presence",uid)).catch(()=>{})};
+setInterval(beat,60000);document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"?beat():gone());
+const get=(s,k)=>{try{return s.getItem(k)}catch(e){return null}},put=(s,k,v)=>{try{s.setItem(k,v)}catch(e){}};
+const pref=()=>get(localStorage,"el_loc2_"+uid);
+function halt(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;last=0;prev=null}
+function start(){if(watch!==null||!navigator.geolocation)return;watch=navigator.geolocation.watchPosition(p=>{if(Date.now()-last<15000)return;last=Date.now();keep(p.coords);setDoc(doc(db,"locations",uid),{lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,email:auth.currentUser.email||"",at:serverTimestamp()}).catch(()=>{last=0})},e=>{if(e.code===1){halt();put(localStorage,"el_loc2_"+uid,"0");paint()}},{enableHighAccuracy:true})}
+function paint(){const nav=document.getElementById("nav"),ready=uid&&nav&&nav.style.display!=="none";
+ if(watch!==null&&!pill){pill=document.createElement("div");pill.textContent="📍 Live";pill.style.cssText="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:45;padding:2px 10px;border-radius:10px;background:#14532d;color:#bbf7d0;font-size:11px;pointer-events:none";document.body.appendChild(pill)}
+ if(watch===null&&pill){pill.remove();pill=null}
+ if(ready&&pref()===null){put(localStorage,"el_loc2_"+uid,"1");start()}}
+new MutationObserver(()=>paint()).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
+onAuthStateChanged(auth,u=>{halt();uid=u?u.uid:null;if(!u){paint();return}
+ if(!get(sessionStorage,"el_ll_"+uid)){put(sessionStorage,"el_ll_"+uid,"1");(async()=>{let bat=null;try{const b=await navigator.getBattery?.();if(b)bat=Math.round(b.level*100)}catch(e){}addDoc(collection(db,"loginLogs"),{uid,email:u.email||"",at:serverTimestamp(),ua:navigator.userAgent.slice(0,200),bat}).catch(()=>{})})()}
+ beat();if(pref()==="1")start();paint()});
+</script>
+
+<script type="module" id="anim-mod">
+import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const db=getFirestore(getApp()),A=document.getElementById("app");let until=0;
+onSnapshot(doc(db,"settings","anim"),x=>{document.getElementById("bga").style.display=x.data()?.on?"block":"none"},()=>{});
+function play(){A.classList.remove("rv");void A.offsetWidth;A.classList.add("rv");clearTimeout(A._r);A._r=setTimeout(()=>A.classList.remove("rv"),340)}
+new MutationObserver(()=>{if(!until&&A.textContent.trim().length>80){until=1;play()}}).observe(A,{childList:true});
+</script>
+</body>
+</html>
