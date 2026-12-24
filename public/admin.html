@@ -102,6 +102,7 @@ a{color:#86efac}
 @keyframes rvl{0%{opacity:0;filter:blur(3px);transform:translateY(8px) scale(.99)}50%{opacity:1;filter:blur(0px)}100%{opacity:1;filter:none;transform:none}}
 @media(prefers-reduced-motion:reduce){.rv>*,.acc .bd,.item .bd{animation:none}}
 </style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div id="bga"><i></i><i></i></div>
@@ -210,7 +211,7 @@ async function autoApprove(){if(!user||!S.autoApprove||aab)return;
 const readTs=s=>s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});
 onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];gotS=gotK=dlInit=false;D=null;
   if(u&&(u.email||"").toLowerCase()!==ADMIN.toLowerCase()){signOut(auth);msg="This account is not admin.";user=null;return draw()}
-  user=u;if(u){msg="";welcome();const er=e=>toast("Error: "+e.code);
+  user=u;if(!u){at="dash";sub={reqs:"wd",users:"list",promo:"codes"};OP=new Set(["d:hbg","s:ft"])}if(u){msg="";welcome();const er=e=>toast("Error: "+e.code);
    unsubs=[onSnapshot(query(collection(db,"claims"),orderBy("at","desc"),limit(300)),s=>{CL=s.docs.map(d=>({id:d.id,...d.data()}));draw();autoApprove()},er),
     onSnapshot(query(collection(db,"reqs"),orderBy("at","desc"),limit(300)),s=>{RQ=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
     onSnapshot(query(collection(db,"codes"),orderBy("at","desc"),limit(300)),s=>{CD=s.docs.map(d=>({id:d.id,...d.data()}));draw()},er),
@@ -472,6 +473,7 @@ function setHTML(){
   +acc("s:eco","wallet","Withdraw, Tax & Packages",`eSewa min ${esc(D.minWd)} • ${onN} packages ON`,ecoB)
   +acc("s:prime","shield","Prime Levels","Thresholds & per-link bonuses",primeB)
   +acc("s:notice","bell","Notice & Support Contact",S.notice?"Notice live":"No notice",noticeB)
+  +[["login","users","Customer Login page","Music, video, photo र रंग"],["home","home","Customer Home page","Music, video, photo"],["alogin","shield","Admin Login page","Music, video, photo"],["admin","set","Admin Home page","Music, video, photo"],["glass","design","Liquid glass","कम वा धेरै"]].map(([k,i,t,d])=>acc("s:m-"+k,i,t,d,`<div data-elm="${k}"></div>`)).join("")
   +`<div class="savebar"><button class="btn w" id="ss">Save all settings</button></div>`;
 }
 
@@ -481,6 +483,7 @@ const PAGES={dash:dashHTML,reqs:queueHTML,users:usersHTML,promo:promoHTML,design
 let NT=null;
 function draw(force){
  const app_=$("#app"),nav=$("#adnav");
+ app_.style.paddingLeft=user?"":"0";
  if(!user){nav.style.display="none";app_.innerHTML=`<div class="card" style="text-align:center;margin-top:18vh"><img class="lgb" src="${LOGO}" alt=""><h2 style="justify-content:center">EarnLink Admin</h2>${msg?`<p class="mu">${esc(msg)}</p>`:""}<button class="btn w" id="login">Sign in with Google</button></div>`;return}
  const a=document.activeElement;
  if(!force&&a&&app_.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;

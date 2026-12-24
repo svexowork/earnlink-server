@@ -4,7 +4,7 @@ import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.
 const db=getFirestore(getApp()),auth=getAuth(getApp()),ref=doc(db,"settings","media");
 const ADMIN="ffcrs139@gmail.com",isAdminPage=!!document.getElementById("adnav"),MAX=8e6,CH=900000;
 const SLOTS={login:"ग्राहक Login page",home:"ग्राहक Home page",alogin:"Admin Login page",admin:"Admin Panel"};
-let C={},user=null,cur="",quiet=false,seq=0;
+let C={},user=null,cur="",quiet=false,seq=0,loaded=false;
 try{quiet=localStorage.getItem("elm_q")=="1"}catch(e){}
 
 const css=document.createElement("style");
@@ -32,8 +32,8 @@ const slot=()=>isAdminPage?(document.getElementById("adnav").style.display=="non
 const play=el=>el.play().catch(()=>{if(el.tagName=="VIDEO"){el.muted=true;el.play().catch(()=>{})}});
 function sync(){
  const s=C[cur]||{},v=document.querySelector("video#elm-bg");
- if(v){v.muted=quiet||!s.sound;v.volume=(s.vol??60)/100;play(v)}
- audio.volume=(s.vol??60)/100;
+ if(v){v.muted=quiet||!s.sound;v.volume=(s.vvol??60)/100;play(v)}
+ audio.volume=(s.avol??60)/100;
  if(audio.src&&!quiet&&!document.hidden)play(audio);else audio.pause();
  mute.style.display=audio.src||(v&&s.sound)?"":"none";mute.textContent=quiet?"🔇":"🔊";
 }
@@ -52,12 +52,12 @@ mute.onclick=()=>{quiet=!quiet;try{localStorage.setItem("elm_q",quiet?"1":"0")}c
 // browser ले पहिलो touch अघि आवाज बजाउन दिँदैन
 document.addEventListener("click",e=>{if(e.target!==mute)sync()},{once:false,capture:false});
 document.addEventListener("visibilitychange",sync);
-const title=()=>document.querySelectorAll("[data-earn]").forEach(h=>{h.dataset.d??=h.textContent;const c=C.earnTitle,t=(typeof c=="string"?c:c?.[h.dataset.earn])||h.dataset.d;if(h.textContent!=t)h.textContent=t});
-new MutationObserver(title).observe(document.body,{childList:true,subtree:true});
-setInterval(()=>{title();const n=slot();if(n!=cur){cur=n;apply()}},600);
+setInterval(()=>{const n=slot();if(n!=cur){cur=n;apply()}},600);
+const ts=document.createElement("style");document.head.append(ts);
+const tag=()=>{const c=C.tagColor;ts.textContent=c?`.tagbig{color:color-mix(in srgb,${c} 30%,#fff)!important;-webkit-text-fill-color:color-mix(in srgb,${c} 30%,#fff)!important;background:none!important;text-shadow:0 0 8px ${c},0 0 20px ${c},0 0 36px ${c},0 1px 3px #000!important}`:""};
 const gs=document.createElement("style");document.head.append(gs);
 const glass=()=>{const g=C.glass;gs.textContent=g==null?"":`.card,.kpi,#adnav,#nav,.au,.mb,.savebar{backdrop-filter:blur(${g*.35}px) saturate(${100+g}%)!important;-webkit-backdrop-filter:blur(${g*.35}px) saturate(${100+g}%)!important;background-color:rgba(10,22,17,${(100-g)*.009})!important${g?"":";background-image:none!important"}}`};
-onSnapshot(ref,d=>{C=d.data()||{};glass();title();document.documentElement.style.setProperty("--acc",C.accent||"#facc15");cur=slot();apply()},()=>{});
+onSnapshot(ref,d=>{C=d.data()||{};loaded=true;glass();tag();document.documentElement.style.setProperty("--acc",C.accent||"#facc15");cur=slot();apply()},()=>{});
 
 /* ---------- admin controls ---------- */
 const save=data=>setDoc(ref,data,{merge:true});
@@ -71,37 +71,39 @@ async function upload(f,type,say){
  for(let i=0;i<n;i++){say(`Upload ${i+1}/${n}…`);await setDoc(doc(db,"settings",`mf_${id}_${i}`),{d:data.slice(i*CH,(i+1)*CH)})}
  return {id,n,type};
 }
-function panel(sel="login"){
- document.getElementById("elm-p")?.remove();
- const s=C[sel]||{},p=document.createElement("div");p.id="elm-p";
- const has=m=>m?(m.url?"URL राखिएको":"File राखिएको")+" ✓":"खाली";
- p.innerHTML=`<button data-x>✕ बन्द</button> <b>Media र रंग</b>
- <section><b>"कमाइ कहाँबाट आयो" को नाम</b><br>${[["en","English"],["ne","नेपाली"],["hi","हिन्दी"]].map(([k,n])=>`<input type="text" data-et="${k}" maxlength="30" placeholder="${n} (खाली छोडे पुरानै नाम)">`).join("")}<button data-t>नाम Save गर्ने</button></section>
- <section><b>Liquid glass कति राख्ने</b> (0 = बन्द)<br><input type="range" id="eg" min="0" max="100" value="${C.glass??60}" style="width:100%"></section>
- <section><b>Login page को रंग</b><br>${["#facc15","#22c55e","#38bdf8","#a78bfa","#f472b6","#fb923c","#f87171","#ffffff"].map(c=>`<button data-c="${c}" style="background:${c};width:34px;height:34px;border:${(C.accent||"#facc15")==c?"3px solid #fff":"1px solid #0008"}"></button>`).join("")} <input type="color" id="ec" value="${C.accent||"#facc15"}"></section>
- <select id="es">${Object.entries(SLOTS).map(([k,n])=>`<option value="${k}" ${k==sel?"selected":""}>${n}</option>`).join("")}</select>
- ${[["bg","Background (photo वा ३०s video)","image/*,video/mp4,video/webm"],["audio","Audio / गीत","audio/*"]].map(([k,n,a])=>`<section><b>${n}</b>: ${has(s[k])}<br><input type="file" data-f="${k}" accept="${a}"><input type="text" data-u="${k}" placeholder="वा URL (जस्तै /song.mp3)"><button data-s="${k}">URL राख्ने</button><button data-r="${k}">हटाउने</button></section>`).join("")}
- <section><label><input type="checkbox" id="ev" ${s.sound?"checked":""}> Video को आवाज खोल्ने</label><br>आवाज: <input type="range" id="eo" min="0" max="100" value="${s.vol??60}"></section><p id="em"></p>`;
- document.body.append(p);p.querySelectorAll("[data-et]").forEach(i=>i.value=C.earnTitle?.[i.dataset.et]||"");
- const say=t=>{const e=p.querySelector("#em");e.textContent=t;e.scrollIntoView()};
- const set=async(k,v)=>{const old=C[sel]?.[k];await save({[sel]:{[k]:v}});await drop(old);panel(sel)};
- const safe=f=>async e=>{try{await f(e)}catch(x){say("Error: "+(x.code||x.message))}};
- p.onclick=safe(async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if("x" in d)return p.remove();
-  if("t" in d){await save({earnTitle:Object.fromEntries([...p.querySelectorAll("[data-et]")].map(i=>[i.dataset.et,i.value.trim()]))});return say("✓ Save भयो")}
-  if(d.c){await save({accent:d.c});return panel(sel)}
-  if(d.r)return set(d.r,null);
-  if(d.s){const url=p.querySelector(`[data-u="${d.s}"]`).value.trim();if(!/^(https:\/\/|\/)/.test(url))return say("https:// वा / बाट सुरु हुने URL लेख्नुहोस्");return set(d.s,{url,type:d.s=="audio"?"audio":/\.(mp4|webm)(\?|$)/i.test(url)?"video":"image"})}});
- p.onchange=safe(async e=>{const t=e.target;
-  if(t.id=="es")return panel(t.value);
-  if(t.id=="eg")return save({glass:+t.value});
-  if(t.id=="ec"){await save({accent:t.value});return panel(sel)}
-  if(t.id=="ev")return save({[sel]:{sound:t.checked}});
-  if(t.id=="eo")return save({[sel]:{vol:+t.value}});
-  const f=t.files?.[0];if(!f)return;
-  const k=t.dataset.f,type=f.type.split("/")[0];await set(k,await upload(f,type,say))});
+const COLORS=["#facc15","#22c55e","#38bdf8","#a78bfa","#f472b6","#fb923c","#f87171","#ffffff"];
+const swatches=(key,val)=>COLORS.map(c=>`<button data-mc="${key}:${c}" style="background:${c};width:32px;height:32px;margin:3px;border:${val==c?"3px solid #fff":"1px solid #0008"};border-radius:9px"></button>`).join("")+`<input type="color" data-mk="${key}" value="${val||"#22c55e"}" style="width:100%;height:36px">`;
+const range=(k,v,label)=>`<label>${label}: <b>${v}</b></label><input type="range" data-mv="${k}" min="0" max="100" value="${v}" style="width:100%">`;
+const hosts={};
+function body(k){
+ if(k=="glass")return range("glass",C.glass??60,"Liquid glass (0 = बन्द)");
+ const s=C[k]||{},has=x=>x?"राखिएको ✓":"खाली";
+ const file=(f,n,a)=>`<p><b>${n}</b>: ${has(s[f])}</p><input type="file" data-mf="${f}" accept="${a}"><input type="text" data-mu="${f}" placeholder="वा URL" style="width:100%"><button class="btn s g" data-ms="${f}">URL राख्ने</button> <button class="btn s r" data-mr="${f}">हटाउने</button>`;
+ return (k=="login"?`<p><b>Login page को रंग</b></p>${swatches("accent",C.accent||"#facc15")}<p><b>तलको लेखाइको चमक रंग</b></p>${swatches("tagColor",C.tagColor)}`:"")
+  +file("bg","Video (३०s) वा photo","image/*,video/mp4,video/webm")
+  +`<p><label><input type="checkbox" data-mb="sound" ${s.sound?"checked":""} style="width:auto"> Video को आवाज खोल्ने</label></p>`+range("vvol",s.vvol??60,"Video को volume")
+  +file("audio","Music / Audio","audio/*")+range("avol",s.avol??60,"Music को volume")+`<p class="mu" data-say></p>`;
 }
-if(isAdminPage){
- const b=document.createElement("button");b.className="elm-b";b.textContent="🎵 Media र रंग";b.style.cssText="right:10px;bottom:92px;display:none";b.onclick=()=>panel();document.body.append(b);
- onAuthStateChanged(auth,u=>{user=u;b.style.display=u?.email?.toLowerCase()==ADMIN?"":"none"});
-}else onAuthStateChanged(auth,u=>{user=u});
+function wire(el,k){
+ const say=t=>{const e=el.querySelector("[data-say]");if(e)e.textContent=t};
+ const redo=()=>el.innerHTML=body(k);
+ const set=async(f,v)=>{const old=C[k]?.[f];await save({[k]:{[f]:v}});await drop(old);redo()};
+ const safe=fn=>async e=>{try{await fn(e)}catch(x){say("Error: "+(x.code||x.message))}};
+ el.onclick=safe(async e=>{const d=e.target.closest("button")?.dataset;if(!d)return;
+  if(d.mc){const [key,c]=d.mc.split(":");await save({[key]:c});return redo()}
+  if(d.mr)return set(d.mr,null);
+  if(d.ms){const url=el.querySelector(`[data-mu="${d.ms}"]`).value.trim();if(!/^(https:\/\/|\/)/.test(url))return say("https:// वा / बाट सुरु हुने URL लेख्नुहोस्");return set(d.ms,{url,type:d.ms=="audio"?"audio":/\.(mp4|webm)(\?|$)/i.test(url)?"video":"image"})}});
+ el.oninput=e=>{const t=e.target;if(t.dataset.mv)t.previousElementSibling.querySelector("b").textContent=t.value};
+ el.onchange=safe(async e=>{const t=e.target,d=t.dataset;
+  if(d.mk){await save({[d.mk]:t.value});return redo()}
+  if(d.mv)return save(d.mv=="glass"?{glass:+t.value}:{[k]:{[d.mv]:+t.value}});
+  if(d.mb)return save({[k]:{sound:t.checked}});
+  const f=t.files?.[0];if(!f||!d.mf)return;
+  await set(d.mf,await upload(f,f.type.split("/")[0],say))});
+}
+function mount(){
+ document.querySelectorAll("[data-elm]").forEach(h=>{const k=h.dataset.elm;if(!hosts[k]){hosts[k]=document.createElement("div");wire(hosts[k],k)}
+  if(hosts[k].parentElement!==h){if(!hosts[k].dataset.ready){hosts[k].innerHTML=body(k);if(loaded)hosts[k].dataset.ready=1}h.append(hosts[k])}});
+}
+if(isAdminPage)new MutationObserver(mount).observe(document.getElementById("app"),{childList:true,subtree:true});
+onAuthStateChanged(auth,u=>{user=u});

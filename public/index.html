@@ -126,6 +126,7 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
 @keyframes auopen{from{opacity:0;transform:perspective(900px) rotateX(-28deg) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.au.in{animation:none}}
 </style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -226,6 +227,10 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-open]");i
 
 document.addEventListener("change",e=>{if(e.target.id=="rem")remember=e.target.checked});
 
+function askOut(){if(document.getElementById("outq"))return;const o=document.createElement("div");o.id="outq";o.style.cssText="position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:#000b";
+o.innerHTML=`<div class="card" style="width:100%;max-width:320px;text-align:center"><h2 style="justify-content:center">${tx("Log out?","लग आउट गर्ने?","लॉग आउट करें?")}</h2><div style="display:flex;gap:10px"><button class="btn o" data-a="n">${tx("No","होइन","नहीं")}</button><button class="btn" data-a="y">${tx("Yes","हो","हाँ")}</button></div></div>`;
+o.onclick=ev=>{ev.stopPropagation();const a=ev.target.closest("[data-a]")?.dataset.a;if(!a&&ev.target!==o)return;o.remove();if(a=="y")signOut(auth)};document.body.append(o)}
+
 const autoPrime=p=>{const m=Array.isArray(S.primeMin)?S.primeMin:PDEF;let n=0;m.forEach((v,i)=>{if(v>0&&p>=v)n=i+1});return n};
 const earnedAll=()=>BG.earned??claims.filter(c=>c.status=="completed").reduce((a,c)=>a+Number(c.amt||0),0);
 const primeBase=()=>S.primeKeep===false?W.points:earnedAll();
@@ -272,7 +277,7 @@ onSnapshot(doc(db,"settings","homebg"),x=>{HBG=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};render()},()=>{});
 onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
 
-onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];GOT=[];TK=[];TS={};G={uid:"",amt:"100",to:null};vMsg="";
+onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;if(!u){tab="home";mode="login";ed=false}W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];GOT=[];TK=[];TS={};G={uid:"",amt:"100",to:null};vMsg="";
   if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);const w=mode=="signup"?(st.sid||"").trim():"";if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now(),...(w&&okId(st.sm||"esewa",w)?{wallet:st.sm||"esewa",walletId:w}:{})})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
    const er=e=>toast((e&&e.code)||"error");
    unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet,walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
@@ -396,7 +401,7 @@ $("#spl").src=LOGO;
 const actKey=()=>"el_act_"+user.uid,actGet=()=>{try{return JSON.parse(localStorage.getItem(actKey()))||{}}catch(e){return{}}};
 setInterval(()=>{if(!user||document.visibilityState!=="visible")return;const a=actGet(),d=dayN();a[d]=(a[d]||0)+15;delete a[d-7];try{localStorage.setItem(actKey(),JSON.stringify(a))}catch(e){}},15000);
 function actHTML(){const a=actGet(),d=dayN(),v=[6,5,4,3,2,1,0].map(n=>Math.round((a[d-n]||0)/60)),max=Math.max(1,...v),pts=v.map((m,i)=>`${10+i*23},${66-m/max*55}`).join(" "),sum=l=>l.reduce((s,r)=>s+Number(r.amt||r.amount||0),0),L1=sum(claims.filter(c=>c.status=="completed")),L2=sum(rdms),L3=sum(GOT.filter(g=>g.status=="approved")),T=L1+L2+L3,p=n=>T?n/T*360:0,bg=T?`conic-gradient(#4ade80 0 ${p(L1)}deg,#facc15 0 ${p(L1)+p(L2)}deg,#38bdf8 0)`:"#ffffff22";
- return `<div class="duo deskonly"><div class="card"><h2>My activity</h2><div class="mu">Today ${v[6]} min</div><svg class="chart" viewBox="0 0 160 76"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="1.2"/>${v.map((m,i)=>`<circle cx="${10+i*23}" cy="${66-m/max*55}" r="2" fill="#f4ffb8"/>`).join("")}</svg><div class="mu">Last 7 days</div></div><div class="card"><h2 data-earn="${L}">${tx("Where you earned","कमाइ कहाँबाट आयो","कमाई कहाँ से हुई")}</h2><div class="donut" style="background:${bg};width:128px;height:128px;box-shadow:0 0 18px #22c55e44"><b style="width:100px;height:100px;font-size:24px;line-height:1.1">${T}<small class="mu" style="font-size:11px">${tx("points","पोइन्ट","पॉइंट")}</small></b></div><div style="font-size:13px"><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#4ade80">● ${tx("Missions","लिङ्क मिसन","लिंक मिशन")}</span><b>${L1}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#facc15">● ${tx("Redeem codes","रिडिम कोड","रिडीम कोड")}</span><b>${L2}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#38bdf8">● ${tx("Gifts","उपहार","उपहार")}</span><b>${L3}</b></div></div></div></div>`}
+ return `<div class="duo deskonly"><div class="card"><h2>My activity</h2><div class="mu">Today ${v[6]} min</div><svg class="chart" viewBox="0 0 160 76"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="1.2"/>${v.map((m,i)=>`<circle cx="${10+i*23}" cy="${66-m/max*55}" r="2" fill="#f4ffb8"/>`).join("")}</svg><div class="mu">Last 7 days</div></div><div class="card"><h2>Earned From</h2><div class="donut" style="background:${bg};width:128px;height:128px;box-shadow:0 0 18px #22c55e44"><b style="width:100px;height:100px;font-size:24px;line-height:1.1">${T}<small class="mu" style="font-size:11px">${tx("points","पोइन्ट","पॉइंट")}</small></b></div><div style="font-size:13px"><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#4ade80">● ${tx("Missions","लिङ्क मिसन","लिंक मिशन")}</span><b>${L1}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#facc15">● ${tx("Redeem codes","रिडिम कोड","रिडीम कोड")}</span><b>${L2}</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#38bdf8">● ${tx("Gifts","उपहार","उपहार")}</span><b>${L3}</b></div></div></div></div>`}
 function homeHTML(){return bnrHTML()+(on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
 
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"${x.id?` data-wd="${esc(x.id)}" role="button" tabindex="0" style="cursor:pointer"`:""}><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
@@ -490,7 +495,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
   if(d.pk!==undefined){sel=+d.pk;return render()}
   if(d.lang){L=d.lang;ls.s("el_lang",L);document.documentElement.lang=L;return render()}
   if(id=="sw"){e.preventDefault();mode=mode=="login"?"signup":"login";return render()}
-  if(id=="out"||id=="logout"){return signOut(auth)}
+  if(id=="out"||id=="logout"){e.preventDefault();return askOut()}
   if(id=="fp"){e.preventDefault();return otpResetBox()}
   if(busy)return;
   try{busy=true;

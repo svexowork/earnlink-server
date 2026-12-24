@@ -1,0 +1,41 @@
+/* EarnLink: customer र admin दुवैको साझा सजावट */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;line-height:1.45}
+h1,h2,h3{letter-spacing:-.01em;line-height:1.25}
+::selection{background:#22c55e66}
+
+/* cards */
+.card{border-radius:22px!important;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(134,239,172,.38)}
+.card h2{margin-bottom:12px}
+
+/* buttons */
+.btn{min-height:44px;border-radius:14px!important;font-weight:700;letter-spacing:.01em;transition:transform .2s cubic-bezier(.34,1.7,.5,1),filter .2s}
+.btn.s{min-height:34px;border-radius:11px!important}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.95)}
+
+/* inputs */
+input:not([type=checkbox]):not([type=range]):not([type=color]),select,textarea{border-radius:13px!important;transition:border-color .2s,box-shadow .2s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(34,197,94,.3)}
+button:focus-visible,a:focus-visible{outline:2px solid #86efac;outline-offset:2px}
+input[type=checkbox],input[type=range]{accent-color:#22c55e}
+input[type=file]{width:100%;font-size:13px;color:#cbd5d1;padding:8px;border:1px dashed rgba(134,239,172,.45);background:rgba(34,197,94,.07)}
+input[type=file]::file-selector-button{margin-right:10px;border:0;border-radius:9px;padding:8px 12px;font-weight:700;color:#fff;background:linear-gradient(155deg,#22c55e,#15803d)}
+input[type=color]{border:0;background:none;padding:0;cursor:pointer}
+
+/* Settings भित्रको music/video भाग */
+[data-elm] p{margin:14px 0 6px}
+[data-elm] label{display:block;margin:12px 0 2px}
+[data-elm] input[type=text]{margin:8px 0}
+[data-elm] input[type=range]{padding:0;border:0;background:none}
+
+/* menu */
+#nav,#adnav{box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)!important}
+#nav button,#adnav button{transition:background .25s,color .25s,transform .2s}
+#nav button:active,#adnav button:active{transform:scale(.92)}
+
+img,video{max-width:100%}
+::-webkit-scrollbar{width:8px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(134,239,172,.3);border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
