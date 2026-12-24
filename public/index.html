@@ -126,6 +126,20 @@ nav button.drop{animation:drop .6s cubic-bezier(.3,1.5,.5,1)}
 .lgc{background:linear-gradient(145deg,#ffffff24,#22c55e14);border:1px solid #4ade8077;border-radius:28px;backdrop-filter:blur(20px);box-shadow:inset 0 1px #fff5,0 0 30px #22c55e33;animation:rise .5s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){.lgc,nav button.drop{animation:none}}
+.tagbig{margin:12vh 8px 24px;text-align:center;font-size:34px;line-height:1.3;font-weight:900;color:#d9ffe6;text-shadow:0 0 22px #22c55e}
+#splash{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(circle at 50% 42%,#0b4a1d,#04130a 70%);color:#eafff0;font-size:28px;pointer-events:none;animation:bye .2s .6s forwards}
+.orb{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 20%,#22c55e,#4ade80,#86efac,transparent 85%);-webkit-mask:radial-gradient(farthest-side,transparent 91%,#000 93%);mask:radial-gradient(farthest-side,transparent 91%,#000 93%);animation:spin .6s linear infinite}
+.orb img{width:124px;height:124px;border-radius:50%;object-fit:cover;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+#splash b{animation:pop .3s .1s backwards}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.chart{width:100%;height:auto;margin-top:10px}
+.chart text{font-size:11px;fill:#d7e8d0;text-anchor:middle}
+body:has(#nav[style*="flex"]) #app{padding-left:80px}
+#nav{left:6px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:68px;flex-direction:column;justify-content:center;padding:8px 5px;gap:8px;border-radius:24px}
+#nav button{flex:0 0 auto;width:100%;max-width:none;padding:9px 0;font-size:11px}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -135,6 +149,7 @@ OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"db
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div id="splash"><div class="orb"><img id="spl" alt=""></div><b>EarnLink Nepal</b></div>
 <nav id="nav" style="display:none"></nav>
 <div id="toast"></div>
 <div id="ov"></div>
@@ -321,13 +336,12 @@ const sOk=()=>{const t0=sT();return !!t0&&Date.now()-t0<7000000&&Number.isIntege
 const waitLeft=()=>sOk()&&ls.g("el_vk")?Math.max(0,Math.ceil((sT()+(S.minSec||45)*1000-Date.now())/1000)):0;
 
 function authHTML(){const su=mode=="signup";return `<div style="text-align:right"><button class="lcb" data-lo="1">🌐 ${LN[L]} ▾</button></div><img class="lgb" src="${LOGO}" alt=""><h1 class="ac">${BRAND} Nepal</h1><p class="mu ac">${t("sub")}</p>
-<p class="ac">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>
 <div class="card lgc"><h2>${su?t("signup"):t("login")}</h2><label>${t("em")}</label><input id="ae" data-k="em" type="email" inputmode="email" autocapitalize="none" value="${esc(st.em)}" autocomplete="email">
 <label>${t("pw")}</label><div class="pwf"><input id="ap" data-k="pw" type="${pwShow?"text":"password"}" value="${esc(st.pw)}" autocomplete="${su?"new-password":"current-password"}"><button type="button" class="eye" data-eye="1" aria-label="Show or hide password">${pwShow?"🙈":"👁️"}</button></div>
 <button class="btn" id="go">${t("go")}</button>
 <p class="mu" style="text-align:center;margin:12px 0 4px">${t("or")}</p><button class="btn o" id="gg">G &nbsp;${t("goog")}</button>
 ${su?"":`<p style="text-align:center;margin:14px 0 0"><a href="#" id="fp">${t("fp")}</a></p>`}
-<p style="text-align:center;margin:10px 0 0"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div>`}
+<p style="text-align:center;margin:10px 0 0"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div><p class="tagbig">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>`}
 
 const on=k=>S.ft?.[k]!==false&&!(k=="wd"&&BG.tag=="mod");
 const usedToday=()=>new Set(claims.filter(c=>c.day==dayN()&&c.status!="rejected").map(c=>c.li));
@@ -350,6 +364,14 @@ return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा �
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
 var BN={};
 const bnrHTML=()=>{const m=String(BN.media||""),tx_=String(BN.text||"");if(!BN.on||(!m&&!tx_))return"";return `<div class="card bnr">${m.startsWith("data:video/")?`<video src="${esc(m)}" autoplay muted loop playsinline></video>`:m?`<img src="${esc(m)}" alt="">`:""}<b>${esc(tx_)}</b></div>`};
+$("#spl").src=LOGO;
+const actKey=()=>"el_act_"+user.uid;
+const actGet=()=>{try{return JSON.parse(localStorage.getItem(actKey()))||{}}catch(e){return{}}};
+setInterval(()=>{if(!user||document.visibilityState!=="visible")return;const a=actGet(),d=dayN();a[d]=(a[d]||0)+15;delete a[d-7];try{localStorage.setItem(actKey(),JSON.stringify(a))}catch(e){}},15000);
+function actHTML(){const a=actGet(),d=dayN(),v=[6,5,4,3,2,1,0].map(n=>Math.round((a[d-n]||0)/60)),max=Math.max(1,...v),x=i=>22+i*46,y=m=>110-m/max*85;
+ const lines=v.slice(1).map((m,i)=>`<line x1="${x(i)}" y1="${y(v[i])}" x2="${x(i+1)}" y2="${y(m)}" stroke="${m>=v[i]?"#4ade80":"#f87171"}" stroke-width="3" stroke-linecap="round"/>`).join("");
+ const dots=v.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m)}" r="4" fill="#f4ffb8"/><text x="${x(i)}" y="${y(m)-9}">${m}m</text><text x="${x(i)}" y="132">${new Date((d-6+i)*864e5).toLocaleDateString("en",{weekday:"short",timeZone:"UTC"})}</text>`).join("");
+ return `<div class="card"><h2>📈 My activity</h2><div class="mu">Today: ${v[6]} min • last 7 days on this phone</div><svg class="chart" viewBox="0 0 320 140">${lines}${dots}</svg></div>`}
 function homeHTML(){return bnrHTML()+(on("notice")?noticeHTML():"")+dmHTML()+`${balHTML()}${vpCard()}${taskCard()}`}
 
 const rowsHTML=rows=>rows.length?rows.map(x=>`<div class="it"${x.id?` data-wd="${esc(x.id)}" role="button" tabindex="0" style="cursor:pointer"`:""}><div><b>${x.n}</b><div class="mu">${new Date(x.at).toLocaleString(LOC())}</div></div><div style="text-align:right"><div class="${x.sign>0?"pos":x.sign<0?"neg":"mu"}">${x.sign>0?"+":x.sign<0?"−":""}${x.a}</div><span class="st ${esc(x.s)}">${t(x.s)}</span></div></div>`).join(""):`<p class="mu">${t("none")}</p>`;
@@ -459,7 +481,7 @@ function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(docume
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
   N.style.display="flex";N.innerHTML=[["home","🏠",t("home")],["redeem","🎁",t("redeem")],["wd","💸",t("wdt")],["hist","🧾",t("hist")],["acct","👤",t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
   if(tab=="gift"?!on("gift"):!on(tab))tab="home";
-  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px">${W.photo?`<img src="${esc(W.photo)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">`:"👤"} ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():acctHTML())).replaceAll("⭐",STAR)}
+  A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px">${W.photo?`<img src="${esc(W.photo)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">`:"👤"} ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():actHTML()+acctHTML())).replaceAll("⭐",STAR)}
 
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(k){
   if(k=="we"&&st.wm!="upi")el.value=el.value.replace(/\D/g,"").slice(0,10);            // eSewa नम्बर: १० अंकभन्दा बढी हुँदैन

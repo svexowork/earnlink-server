@@ -7,7 +7,7 @@ let cache={t:"",exp:0};
 async function token(sa){
   if(Date.now()<cache.exp)return cache.t;
   const n=Math.floor(Date.now()/1000);
-  const body=str(JSON.stringify({alg:"RS256",typ:"JWT"}))+"."+str(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/datastore",aud:"https://oauth2.googleapis.com/token",iat:n,exp:n+3600}));
+  const body=str(JSON.stringify({alg:"RS256",typ:"JWT"}))+"."+str(JSON.stringify({iss:sa.client_email,scope:"https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/identitytoolkit",aud:"https://oauth2.googleapis.com/token",iat:n,exp:n+3600}));
   const der=Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----|\s/g,"")),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey("pkcs8",der,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]);
   const sig=b64(await crypto.subtle.sign("RSASSA-PKCS1-v1_5",key,new TextEncoder().encode(body)));
@@ -38,6 +38,19 @@ export default{async fetch(req,env){
    const r=await call(root+":runQuery",{structuredQuery:{from:[{collectionId:col}],where:{compositeFilter:{op:"AND",filters:f}}},transaction});
    return r.filter(x=>x.document).map(x=>({name:x.document.name,data:obj(x.document.fields)}))};
 
+  if(action==="wipe"){
+   if(me.email!=="ffcrs139@gmail.com"||!me.emailVerified)return out({err:"denied"},403);
+   const id=String(task||"");if(!/^[A-Za-z0-9]{10,128}$/.test(id)||id===uid)return out({err:"bad"},400);
+   const del=await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${sa.project_id}/accounts:delete`,{method:"POST",headers:{authorization:auth,"content-type":"application/json"},body:JSON.stringify({localId:id})});
+   if(!del.ok){const t=await del.text();if(!t.includes("USER_NOT_FOUND"))throw new Error(t)}
+   const names=[],old=await get("users/"+id);
+   for(const c of ["claims","reqs","rdm","tokens","taskSubmissions","loginLogs","locHist"])names.push(...(await query(c,{uid:id})).map(x=>x.name));
+   for(const c of ["badges","msgs","locations","presence","sess"])names.push(`${root}/${c}/${id}`);
+   if(old?.pid)names.push(`${root}/uidDirectory/${old.pid}`);
+   names.push(`${root}/users/${id}`);
+   for(let i=0;i<names.length;i+=400)await call(root+":commit",{writes:names.slice(i,i+400).map(n=>({delete:n}))});
+   return out({ok:1});
+  }
   const [u,st]=await Promise.all([get("users/"+uid),get("settings/main")]),S=st||{};
   if(!u||(u.banActive&&(!u.banUntil||u.banUntil>Date.now())))return out({err:"ban"});
   // Task: थिच्ने बित्तिकै पोइन्ट, एक खाताले एक पटक मात्र
