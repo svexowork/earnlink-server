@@ -1,5 +1,5 @@
-// EarnLink: Netlify link function को Cloudflare Pages संस्करण
-const API_KEY="AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg"; // index.html कै public key
+// EarnLink: Cloudflare Pages Worker
+const API_KEY="AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg";
 const out=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json"}});
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const str=s=>b64(new TextEncoder().encode(s));
@@ -38,15 +38,15 @@ async function otp(req,env){
   if(!user)return out({ok:1});
   const c=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
   await api(fs+name,{fields:fields({h:await sha(c+em+env.EMAILJS_PRIVATE_KEY),exp:Date.now()+900000,tries:0})},"PATCH");
-  const m=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({service_id:env.EMAILJS_SERVICE_ID,template_id:env.EMAILJS_TEMPLATE_ID,user_id:env.EMAILJS_PUBLIC_KEY,accessToken:env.EMAILJS_PRIVATE_KEY,template_params:{email:em,to_email:em,passcode:c,code:c,time:new Date(Date.now()+900000).toLocaleTimeString("en-US",{timeZone:"Asia/Kathmandu",hour:"numeric",minute:"2-digit"})}})});
-  if(!m.ok){console.error("emailjs",await m.text());return out({err:"mail"})}
+  const m=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({service_id:env.EMAILJS_SERVICE_ID,template_id:env.EMAILJS_TEMPLATE_ID,user_id:env.EMAILJS_PUBLIC_KEY,accessToken:env.EMAILJS_PRIVATE_KEY,template_params:{email:em,to_email:em,user_email:em,passcode:c,code:c,time:new Date(Date.now()+900000).toLocaleTimeString("en-US",{timeZone:"Asia/Kathmandu",hour:"numeric",minute:"2-digit"})}})});
+  if(!m.ok){const et=await m.text();console.error("emailjs",m.status,et);return out({err:"mail",st:m.status})}
   return out({ok:1});
  }
  const d=await api(fs+name,null,"GET");
  if(!user||!d)return out({err:"code"});
  const o=obj(d.fields);
  if(Date.now()>o.exp||await bump(name,"tries")>5)return out({err:"code"});
- if(o.h!==await sha(String(code)+em+env.EMAILJS_PRIVATE_KEY))return out({err:"code"});
+ if(o.h!==await sha(String(code||"").trim()+em+env.EMAILJS_PRIVATE_KEY))return out({err:"code"});
  if(action==="reset"&&String(password||"").length<6)return out({err:"pw"});
  await api(idp+"update",{localId:user.localId,emailVerified:true,...(action==="reset"?{password:String(password),validSince:String(Math.floor(Date.now()/1000))}:{})});
  await api(fs+name,null,"DELETE");
@@ -79,6 +79,7 @@ export default{async fetch(req,env){
    if(!del.ok){const t=await del.text();if(!t.includes("USER_NOT_FOUND"))throw new Error(t)}
    const names=[],old=await get("users/"+id);
    for(const c of ["claims","reqs","rdm","tokens","taskSubmissions","loginLogs","locHist"])names.push(...(await query(c,{uid:id})).map(x=>x.name));
+   names.push(...(await query("transferRequests",{fromUid:id})).map(x=>x.name));
    for(const c of ["badges","msgs","locations","presence","sess"])names.push(`${root}/${c}/${id}`);
    if(old?.pid)names.push(`${root}/uidDirectory/${old.pid}`);
    names.push(`${root}/users/${id}`);
@@ -101,9 +102,10 @@ export default{async fetch(req,env){
   }
   if(S.ft?.link===false)return out({err:"off"});
   const max=S.dayMax||5,mine=t=>query("claims",{uid,day},t);
+  const urlLen=(S.vpUrls?.values||[]).filter(x=>x&&x.stringValue).length;
 
   if(action==="start"){
-   if(!Number.isInteger(li)||li<0||li>99)return out({err:"server"});
+   if(!Number.isInteger(li)||li<0||li>99||(urlLen>0&&li>=urlLen))return out({err:"server"});
    const c=await mine();
    if(c.length>=max||c.some(d=>d.data.li===li))return out({err:"lim"});
    const path=`tokens/${uid}_${day}_${li}`,old=await get(path);
@@ -125,16 +127,14 @@ export default{async fetch(req,env){
    if(c.length>=max||c.some(d=>d.data.li===t.data.li))return stop({err:"lim"});
    const sec=(Date.now()-t.data.at.getTime())/1000,min=S.minSec||45;
    if(sec<min)return stop({wait:Math.ceil(min-sec)});
-   // Prime बोनस: सर्भरले नै हिसाब गर्छ
    const bd=(await get("badges/"+uid))||{},nums=v=>v?.values?.map(x=>Number(x.integerValue||0));
    const pm=nums(S.primeMin)||[500,1000,2000,3500,5000,7500,10000,20000],pb=nums(S.primeBonus)||[];
-   // लिङ्कबाट जम्मा कमाएको: पहिलो पटक पुराना दाबीबाट जोडिन्छ
    const earned=bd.earned??(await query("claims",{uid,status:"completed"},transaction)).reduce((a,x)=>a+Number(x.data.amt||0),0);
    const base_=S.primeKeep===false?(u.points||0):earned;
    let pr=0;pm.forEach((v,i)=>{if(v>0&&base_>=v)pr=i+1});pr=Math.max(pr,Math.min(8,bd.prime||0));
    const amt=S.claimPts+(pr?pb[pr-1]||0:0);
    await call(root+":commit",{transaction,writes:[
-    {update:{name:`${root}/claims/${uid}_${day}_${c.length}`,fields:fields({uid,name:u.name||"",email:me.email||"",amt,day,li:t.data.li,status:"completed",at:Date.now()})},currentDocument:{exists:false},updateTransforms:[{fieldPath:"ts",setToServerValue:"REQUEST_TIME"}]},
+    {update:{name:`${root}/claims/${uid}_${day}_${t.data.li}`,fields:fields({uid,name:u.name||"",email:me.email||"",amt,day,li:t.data.li,status:"completed",at:Date.now()})},currentDocument:{exists:false},updateTransforms:[{fieldPath:"ts",setToServerValue:"REQUEST_TIME"}]},
     {transform:{document:`${root}/users/${uid}`,fieldTransforms:[{fieldPath:"points",increment:enc(amt)}]}},
     {update:{name:`${root}/badges/${uid}`,fields:fields({earned:earned+amt})},updateMask:{fieldPaths:["earned"]}},
     {delete:t.name,currentDocument:{exists:true}}]});
