@@ -275,7 +275,7 @@ service cloud.firestore {
         && getAfter(userPath(request.auth.uid)).data.pid == publicUid;
     }
     match /transferRequests/{requestId} {
-      allow read: if isAdmin() || (signedIn() && resource.data.fromUid == request.auth.uid);
+      allow read: if isAdmin() || (signedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid));
       allow create: if signedIn() && !isBanned(request.auth.uid) && ftOn('gift')
         && request.resource.data.keys().hasOnly(['fromUid','fromName','toUid','toPublicUid','toName','amount','status','createdAt'])
         && request.resource.data.fromUid == request.auth.uid
