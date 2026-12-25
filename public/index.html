@@ -129,6 +129,7 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div id="boot" style="position:fixed;inset:0;z-index:998;background:#06100c;display:grid;place-content:center;color:#22c55e;font:800 26px system-ui;transition:opacity .3s">EarnLink</div><script>setTimeout(()=>document.getElementById("boot")?.remove(),8000)</script>
 <div class="wrap" id="app"></div>
 <div id="splash"><div class="orb"><img id="spl" alt=""></div><b>EarnLink Nepal</b></div>
 <nav id="nav" style="display:none"></nav>
@@ -142,7 +143,7 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
-const BRAND="EarnLink",LOGO0=document.querySelector('link[rel="icon"]')?.href||"";let LOGO=LOGO0;
+const BRAND="EarnLink",LOGO0=document.querySelector('link[rel="icon"]')?.href||"";let LOGO=LOGO0;try{LOGO=localStorage.getItem("el_logo")||LOGO0}catch(e){}
 const PKG=["115","240","355","480","610","725","850","965","1090","1240","2530","5060","wk","mo"];
 const RS=[110,220,330,440,550,670,820,910,1000,1050,2060,4100,210,1030];
 const DEF={claimPts:10,dayMax:5,rcOn:false,minWd:500,ptRs:10,upiPtRs:16,upiMin:800,minSec:45,vpUrls:[],wa:"",tg:"",chLink:"",notice:"",noticeAt:0,costs:RS.map(r=>r*10),pkgOn:Array(14).fill(true)};
@@ -216,7 +217,7 @@ const bimg=(k,title,z)=>S.badgeStyle!=="simple"&&window.BIMG?.[k]?`<img src="${w
 const primeSvg=(n,z=20)=>bimg(n,"Prime "+n,z)||svgB(medal(PCOL[n],num(n),n<4?10:n<7?14:18),"Prime "+n,z);
 const tagSvg=(k,z=20)=>TAGS[k]?bimg(k,TAGS[k][0],z)||svgB(medal(TAGS[k][1],k=="mod"?'<path d="M12 6.8l4.2 1.6v3.2c0 2.8-1.9 4.6-4.2 5.6-2.3-1-4.2-2.8-4.2-5.6V8.4z" fill="#fff"/>':k=="creator"?'<path d="M9.8 8.2l6 3.8-6 3.8z" fill="#fff"/>':'<path d="M8.6 8.5h6.8l2 2.7-5.4 5.6-5.4-5.6z" fill="#fff"/>'),TAGS[k][0],z):"";
 const BDEF={...(window.BIMG||{})};
-const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;let ps=document.getElementById("ptst");if(!ps){ps=document.createElement("style");ps.id="ptst";document.head.append(ps)}ps.textContent=window.BIMG.star?`.pt{background-image:url("${window.BIMG.star}")!important}`:"";const ic=document.querySelector('link[rel="icon"]');if(ic&&LOGO)ic.href=LOGO};
+const setLogos=c=>{window.BIMG={...BDEF};Object.entries(c||{}).forEach(([k,v])=>{if(typeof v=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(v))window.BIMG[k]=v});LOGO=window.BIMG.logo||LOGO0;try{localStorage.setItem("el_logo",LOGO)}catch(e){}let ps=document.getElementById("ptst");if(!ps){ps=document.createElement("style");ps.id="ptst";document.head.append(ps)}ps.textContent=window.BIMG.star?`.pt{background-image:url("${window.BIMG.star}")!important}`:"";const ic=document.querySelector('link[rel="icon"]');if(ic&&LOGO)ic.href=LOGO};
 let BDT=false,TK=[],TS={},BG={},gifts=[],GOT=[],BN={},LB={},HBG={},G={uid:"",amt:"100",to:null},vMsg="";
 const icoImg=(u,z=28)=>typeof u=="string"&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img src="${u}" alt="" width="${z}" height="${z}" style="border-radius:22%;object-fit:cover;vertical-align:middle;margin-right:8px">`:"";
 const isLink=u=>{try{return new URL(u).protocol=="https:"}catch(e){return false}};

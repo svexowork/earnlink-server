@@ -105,6 +105,7 @@ a{color:#86efac}
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div id="boot" style="position:fixed;inset:0;z-index:998;background:#06100c;display:grid;place-content:center;color:#22c55e;font:800 26px system-ui;transition:opacity .3s">EarnLink</div><script>setTimeout(()=>document.getElementById("boot")?.remove(),8000)</script>
 <div id="bga"><i></i><i></i></div>
 <div class="wrap" id="app"></div>
 <nav id="adnav" style="display:none"></nav>
@@ -481,8 +482,10 @@ function designTabs(){
  const s=sub.design||"glass",t=document.createElement("template");t.innerHTML=designHTML();
  const old=(...keys)=>keys.map(k=>t.content.querySelector(`[data-tg="${k}"]`)?.parentElement.outerHTML||"").join("");
  const mine=(k,i,n,d)=>acc("d:m-"+k,i,n,d,`<div data-elm="${k}"></div>`);
- const tabs=`<div class="subtabs">${[["glass","design","Glass"],["bg","photo","Background"],["brand","tag","Banner र Logo"]].map(([k,i,n])=>`<button data-sub="design:${k}" class="${s==k?"on":""}">${ic(i,14)} ${n}</button>`).join("")}</div>`;
+ const tabs=`<div class="subtabs">${[["glass","design","Glass"],["bg","photo","Background"],["brand","tag","Banner र Logo"],["maint","bolt","Maintenance"],["fx","design","Effect"]].map(([k,i,n])=>`<button data-sub="design:${k}" class="${s==k?"on":""}">${ic(i,14)} ${n}</button>`).join("")}</div>`;
  if(s=="glass")return tabs+mine("glassWeb","users","Customer web को Glass","धमिलो र गाढापन")+mine("glassAdmin","shield","Admin panel को Glass","धमिलो र गाढापन");
+ if(s=="maint")return tabs+mine("maint","bolt","Maintenance mode","On / Off");
+ if(s=="fx")return tabs+mine("fx","design","हिउँ र Effect","On / Off");
  if(s=="brand")return tabs+old("d:ban","d:logo");
  return tabs+mine("login","users","Customer Login page","Background, music, रंग")+mine("home","home","Customer Home page","Background र music")+mine("alogin","shield","Admin Login page","Background र music")+mine("admin","set","Admin Home page","Background र music")+old("d:hbg","d:lbg","d:anim");
 }
@@ -648,7 +651,7 @@ draw();
 </script>
 <script type="module" src="/media.js"></script>
 <style>
-.card,.kpi,#adnav,.mb,.savebar{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 45%,rgba(34,197,94,.09));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.card,.kpi,#adnav,.mb,.savebar{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 45%,rgba(34,197,94,.09));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
 .mb{background-color:rgba(10,24,18,.85)}
 .btn,.kpi,.subtabs button,#adnav button,.hd,.pill{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .25s,border-color .25s}
 .btn:active,.kpi:active,.subtabs button:active,#adnav button:active,.pill:active{transform:scale(.92)}

@@ -39,3 +39,20 @@ img,video{max-width:100%}
 ::-webkit-scrollbar{width:8px;height:6px}
 ::-webkit-scrollbar-thumb{background:rgba(134,239,172,.3);border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- cartoon animation: transform र opacity मात्र, त्यसैले हल्का ---- */
+.btn:not(.o):not(.r){position:relative;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.btn:not(.o):not(.r):active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn:not(.o):not(.r)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-120%) skewX(-20deg);animation:el-shine 4s ease-in-out infinite;pointer-events:none}
+@keyframes el-shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+.lgb,.lg{animation:el-bob 3.2s ease-in-out infinite}
+@keyframes el-bob{50%{transform:translateY(-6px) rotate(3deg)}}
+#nav button.on svg,#adnav button.on svg{animation:el-jelly .6s}
+@keyframes el-jelly{30%{transform:scale(1.35,.75)}50%{transform:scale(.85,1.2)}70%{transform:scale(1.1,.92)}}
+
+/* कमजोर फोन: भारी कुरा बन्द */
+body.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite .card,body.lite #nav,body.lite #adnav,body.lite .au{background-color:rgba(10,28,20,.9)!important}
+body.lite .elm-blur{filter:brightness(.6)}
+body.lite .btn::after,body.lite .lgb,body.lite .lg{animation:none!important}
+@media(prefers-reduced-motion:reduce){.btn::after,.lgb,.lg,#nav svg,#adnav svg{animation:none!important}}
