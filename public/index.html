@@ -272,26 +272,26 @@ else if(r.err==="server"&&srvFail<3){srvFail++;left=3;toast(emsg("server"))}
 else{srvFail=0;ls.r("el_tk");toast(r.ok?"✅ +"+r.ok+" ⭐":emsg(r.err))}
 fin=false},1000);
 
-onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};render()},()=>{});
-onSnapshot(doc(db,"settings","loginbg"),x=>{LB=x.data()||{};render()},()=>{});
-onSnapshot(doc(db,"settings","homebg"),x=>{HBG=x.data()||{};render()},()=>{});
-onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};render()},()=>{});
-onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());render()},()=>{});
+onSnapshot(doc(db,"settings","main"),x=>{S={...DEF,...(x.exists()?x.data():{})};soon()},()=>{});
+onSnapshot(doc(db,"settings","loginbg"),x=>{LB=x.data()||{};soon()},()=>{});
+onSnapshot(doc(db,"settings","homebg"),x=>{HBG=x.data()||{};soon()},()=>{});
+onSnapshot(doc(db,"settings","banner"),x=>{BN=x.data()||{};soon()},()=>{});
+onSnapshot(doc(db,"settings","badges"),x=>{setLogos(x.data());soon()},()=>{});
 
 onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];user=u;if(!u){tab="home";mode="login";ed=false}W={points:0,n:0,name:"",wa:"",tg:"",note:""};claims=[];reqs=[];rdms=[];SS=null;DM=null;BG={};gifts=[];GOT=[];TK=[];TS={};G={uid:"",amt:"100",to:null};vMsg="";
   if(u){try{const r=doc(db,"users",u.uid),s=await getDoc(r);const w=mode=="signup"?(st.sid||"").trim():"";if(!s.exists())await setDoc(r,{name:(u.displayName||st.nm||"").slice(0,40),email:u.email||"",points:0,n:0,at:Date.now(),...(w&&okId(st.sm||"esewa",w)?{wallet:st.sm||"esewa",walletId:w}:{})})}catch(e){toast(t("e4")+" ("+(e.code||"")+")")}
    const er=e=>toast((e&&e.code)||"error");
-   unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet,walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};render()},er),
-    onSnapshot(doc(db,"sess",u.uid),x=>{SS=x.exists()?x.data({serverTimestamps:"estimate"}):null;render()},er),
-    onSnapshot(query(collection(db,"claims"),where("uid","==",u.uid)),x=>{claims=x.docs.map(d=>({id:d.id,...d.data()}));render()},er),
+   unsubs=[onSnapshot(doc(db,"users",u.uid),x=>{const d=x.data()||{};if(x.exists()&&!d.pid&&!needSetup(d))makePid();if(x.exists()&&needSetup(d)&&!W.loaded)st.pn=d.name||u.displayName||"",st.sm="esewa",st.sid="";W={photo:d.photo||"",loaded:x.exists(),at:d.at||0,wallet:d.wallet,walletId:d.walletId||"",pid:d.pid||"",points:d.points||0,n:d.n||0,name:d.name||"",wa:d.wa||"",tg:d.tg||"",note:d.note||"",banActive:!!d.banActive,banUntil:d.banUntil||0};soon()},er),
+    onSnapshot(doc(db,"sess",u.uid),x=>{SS=x.exists()?x.data({serverTimestamps:"estimate"}):null;soon()},er),
+    onSnapshot(query(collection(db,"claims"),where("uid","==",u.uid)),x=>{claims=x.docs.map(d=>({id:d.id,...d.data()}));soon()},er),
     onSnapshot(query(collection(db,"reqs"),where("uid","==",u.uid)),x=>{reqs=x.docs.map(d=>({id:d.id,...d.data()}));render();checkDone()},er),
-    onSnapshot(query(collection(db,"rdm"),where("uid","==",u.uid)),x=>{rdms=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
-    onSnapshot(doc(db,"badges",u.uid),x=>{BG=x.exists()?x.data():{};render()},()=>{}),
-    onSnapshot(query(collection(db,"transferRequests"),where("toUid","==",u.uid)),x=>{GOT=x.docs.map(d=>d.data());render()},()=>{}),
-    onSnapshot(query(collection(db,"transferRequests"),where("fromUid","==",u.uid)),x=>{gifts=x.docs.map(d=>d.data());render()},()=>{}),
-    onSnapshot(query(collection(db,"manualTasks"),where("active","==",true)),x=>{TK=x.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}),
-    onSnapshot(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)),x=>{TS={};x.docs.forEach(d=>TS[d.data().taskId]=d.data().status);render()},()=>{}),
-    onSnapshot(doc(db,"msgs",u.uid),x=>{DM=x.exists()?x.data():null;render()},()=>{})]}
+    onSnapshot(query(collection(db,"rdm"),where("uid","==",u.uid)),x=>{rdms=x.docs.map(d=>({id:d.id,...d.data()}));soon()},()=>{}),
+    onSnapshot(doc(db,"badges",u.uid),x=>{BG=x.exists()?x.data():{};soon()},()=>{}),
+    onSnapshot(query(collection(db,"transferRequests"),where("toUid","==",u.uid)),x=>{GOT=x.docs.map(d=>d.data());soon()},()=>{}),
+    onSnapshot(query(collection(db,"transferRequests"),where("fromUid","==",u.uid)),x=>{gifts=x.docs.map(d=>d.data());soon()},()=>{}),
+    onSnapshot(query(collection(db,"manualTasks"),where("active","==",true)),x=>{TK=x.docs.map(d=>({id:d.id,...d.data()}));soon()},()=>{}),
+    onSnapshot(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)),x=>{TS={};x.docs.forEach(d=>TS[d.data().taskId]=d.data().status);soon()},()=>{}),
+    onSnapshot(doc(db,"msgs",u.uid),x=>{DM=x.exists()?x.data():null;soon()},()=>{})]}
   render()});
 
 function closeOv(){const o=$("#ov");o.classList.remove("on");o.innerHTML="";o.onclick=null;document.body.style.overflow="";setTimeout(checkDone,350)}
@@ -465,6 +465,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(
 document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.g;if(!k)return;el.value=el.value.replace(/\D/g,"").slice(0,k=="uid"?6:7);G[k]=el.value;if(k=="uid")G.to=null;const a=parseInt(G.amt)||0,s=$("#gsend");if(s)s.disabled=!(G.to&&a>=100&&a<=W.points)});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("#ov"))giftClick(b)});
 
+let rq=0;function soon(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})}
 function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){dirty=true;return}dirty=false;
   const A=$("#app"),N=$("#nav"),needVerify=needV(user);
   lbg(!user||needVerify);hbg(!!user&&!needVerify);
@@ -472,7 +473,7 @@ function render(){if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(docume
   if(!user){N.style.display="none";A.innerHTML=authHTML().replaceAll("⭐",STAR);return}
   if(W.banActive&&(!W.banUntil||W.banUntil>Date.now())){N.style.display="none";A.innerHTML=`<div class="card" style="margin-top:15vh;text-align:center"><h2>🚫 Account suspended</h2><p>This account is currently banned from EarnLink Nepal.</p>${W.banUntil?`<p>Unban time: ${new Date(W.banUntil).toLocaleString()}</p>`:"<p>Ban: permanent</p>"}<button class="btn o" id="logout">Log out</button></div>`;return}
   if(!W.loaded||needSetup(W)){N.style.display="none";A.innerHTML=W.loaded?setupHTML():`<p class="mu ac">…</p>`;return}
-  N.style.display="flex";N.innerHTML=[["home",'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',t("home")],["redeem",'<svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 6 12 7c7-1 3-5 0 0"/></svg>',t("redeem")],["wd",'<svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l13-4v4M16 13h2"/></svg>',t("wdt")],["hist",'<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/></svg>',t("hist")],["acct",'<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-7 15-7 16 0"/></svg>',t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("")+`<button id="logout" class="railout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Log out</button>`;
+  N.style.display="flex";const nv=[["home",'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>',t("home")],["redeem",'<svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 2 5 6 12 7c7-1 3-5 0 0"/></svg>',t("redeem")],["wd",'<svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l13-4v4M16 13h2"/></svg>',t("wdt")],["hist",'<svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6M4 4v4h4"/></svg>',t("hist")],["acct",'<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-7 15-7 16 0"/></svg>',t("acct")]].filter(x=>on(x[0])).map(x=>`<button data-tab="${x[0]}" class="${tab==x[0]?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("")+`<button id="logout" class="railout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Log out</button>`;if(N._h!==nv){N.innerHTML=nv;N._h=nv}
   if(tab=="gift"?!on("gift"):!on(tab))tab="home";
   A.innerHTML=(`<div class="top"><h1><img class="lg" src="${LOGO}" alt="">${BRAND}</h1><b>${W.points} ⭐</b></div><div style="margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px">${W.photo?`<img src="${esc(W.photo)}" alt="" width="32" height="32" style="border-radius:50%;object-fit:cover">`:"👤"} ${esc(nm())}${myBadges(18)}</div>`+(tab=="home"?homeHTML():tab=="redeem"?redeemHTML():tab=="wd"?wdHTML():tab=="gift"?giftHTML():tab=="hist"?histHTML():actHTML()+acctHTML())).replaceAll("⭐",STAR)}
 
@@ -578,5 +579,42 @@ for(const t of L){const f=document.createDocumentFragment();t.data.split("⭐").
 new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>n.isConnected&&fix(n)))).observe(document.body,{childList:true,subtree:true})})();
 </script>
 <script type="module" src="/media.js"></script>
+<style id="adm-look">
+:root{--bg:#060e0b;--b:rgba(255,255,255,.12);--mu:#94a89e}
+html{background:var(--bg)}
+body{background:radial-gradient(900px 450px at 0% -10%,rgba(16,85,55,.42),transparent),radial-gradient(700px 400px at 100% 0%,rgba(14,116,144,.2),transparent),var(--bg);font-variant-numeric:tabular-nums}
+body::before,body::after,.card::before{display:none}
+body.hashbg,body.haslbg{background:transparent}
+h1{font-size:19px}h2{font-size:16px}
+html body .wrap .card,html body .wrap .bal,html body .wrap .sts>div,html body .wrap .gh,#otp .card,#nav{background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.035) 45%,rgba(34,197,94,.09));border:1px solid var(--b);border-top-color:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.35)}
+.card,.bal,.sts>div,.gh{border-radius:22px!important}
+html body .wrap .notice{border-color:rgba(74,222,128,.55)}
+html body .wrap .dmc{border-color:rgba(96,165,250,.6)}
+.au{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.haslbg .lgc{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.haslbg #app{text-shadow:0 1px 2px rgba(0,0,0,.7)}
+input,select,textarea{background:rgba(0,0,0,.28);border-color:var(--b);border-radius:12px;box-shadow:none}
+.btn{border-radius:12px;background:linear-gradient(155deg,#22c55e,#16a34a);border:1px solid rgba(74,222,128,.35)}
+.btn.o{background:rgba(255,255,255,.06);border-color:var(--b)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e)}.btn.tg{background:linear-gradient(135deg,#2aabee,#229ed9)}
+#nav{left:10px;right:10px;gap:4px;padding:6px;border-radius:22px;z-index:25}
+#nav button{position:relative;max-width:90px;font-size:11px;font-weight:600;padding:6px 2px;border-radius:14px;font-family:inherit}
+#nav button.on{color:#fff;background:rgba(34,197,94,.22);border:1px solid rgba(74,222,128,.35);border-radius:14px;box-shadow:none}
+#nav svg{margin-bottom:3px}
+.btn,#nav button,.lrow,.pk,.lcb{overflow:hidden;transition:transform .35s cubic-bezier(.34,1.8,.5,1),background .25s,border-color .25s}
+.btn,.lrow,.pk,.lcb{position:relative}
+.btn:active,#nav button:active,.lrow:active,.pk:active,.lcb:active{transform:scale(.92)}
+.lq{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,transparent 70%);animation:lq .6s ease-out forwards}
+#nav .lq{display:block;font-size:0}
+@keyframes lq{from{transform:scale(0);opacity:1}to{transform:scale(2.4);opacity:0}}
+.rv>*{animation:rvl .24s cubic-bezier(.22,1,.36,1) both}
+@keyframes rvl{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lq{display:none}.rv>*{animation:none}}
+</style>
+<script>
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,#nav button,.lrow,.pk,.lcb");if(!b||b.disabled)return;
+const r=b.getBoundingClientRect(),z=parseFloat(document.documentElement.style.zoom)||1,d=Math.max(r.width,r.height),s=document.createElement("span");
+s.className="lq";s.style.cssText=`width:${d/z}px;height:${d/z}px;left:${(e.clientX-r.left-d/2)/z}px;top:${(e.clientY-r.top-d/2)/z}px`;b.append(s);setTimeout(()=>s.remove(),650)},true);
+</script>
 </body>
 </html>

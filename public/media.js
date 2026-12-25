@@ -75,7 +75,7 @@ const tag=()=>{const c=C.tagColor;ts.textContent=c?`.tagbig{color:color-mix(in s
 const gs=document.createElement("style");document.head.append(gs);
 const glass=()=>{const g=C[isAdminPage?"glassAdmin":"glassWeb"];if(!g){gs.textContent="";return}
  const b=(g.blur??30)*.24,o=(g.dark??35)*.009;
- gs.textContent=`html body .card,html body .kpi,html body #adnav,html body #nav,html body .au,html body .mb,html body .savebar{backdrop-filter:blur(${b}px)!important;-webkit-backdrop-filter:blur(${b}px)!important;background-color:rgba(10,18,16,${o})!important;background-image:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.01))!important}`};
+ gs.textContent=`html body .card,html body .kpi,html body #adnav,html body #nav,html body .au,html body .bal,html body .sts>div,html body .mb,html body .savebar{backdrop-filter:blur(${b}px)!important;-webkit-backdrop-filter:blur(${b}px)!important;background-color:rgba(10,18,16,${o})!important;background-image:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.01))!important}`};
 const paint=()=>{document.documentElement.style.setProperty("--acc",C.accent||"#facc15");glass();tag();maint()};
 function maint(){
  if(isAdminPage)return;const on=C.maint?.on&&user?.email?.toLowerCase()!=ADMIN;let o=document.getElementById("elm-mt");
