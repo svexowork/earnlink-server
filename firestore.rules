@@ -9,6 +9,10 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
     function signedIn() { return request.auth != null; }
+    function open() {
+      return !exists(/databases/$(database)/documents/settings/media)
+        || get(/databases/$(database)/documents/settings/media).data.get('maint', {}).get('on', false) != true;
+    }
     function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
     function codeP(id) { return /databases/$(database)/documents/codes/$(id); }
     function rdmP(id) { return /databases/$(database)/documents/rdm/$(id); }
@@ -61,6 +65,8 @@ service cloud.firestore {
         || (signedIn() && request.auth.uid == uid && !isBanned(uid)
           && profOk(request.resource.data) && pidOk(uid)
           && request.resource.data.n == resource.data.n
+          && open()
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['banActive','banUntil','banReason','email'])
           && request.resource.data.get('rc', '') != resource.data.get('rc', '')
           && request.resource.data.get('rc', '').matches('[A-Z0-9]{4,20}_' + request.auth.uid)
           && !exists(rdmP(request.resource.data.rc))
@@ -92,7 +98,8 @@ service cloud.firestore {
 
     match /reqs/{id} {
       allow read: if signedIn() && (isAdmin() || (resource.data.uid == request.auth.uid && !isBanned(request.auth.uid)));
-      allow create: if signedIn() && !isBanned(request.auth.uid)
+      allow create: if signedIn() && !isBanned(request.auth.uid) && open()
+        && request.resource.data.cost is int && request.resource.data.cost > 0
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == "pending"
         && ftOn(request.resource.data.type == 'wd' ? 'wd' : 'redeem')
@@ -105,6 +112,9 @@ service cloud.firestore {
         && getAfter(userPath(request.auth.uid)).data.points >= 0
         && (
           (request.resource.data.type == "order"
+            && request.resource.data.pk is int && request.resource.data.pk >= 0
+            && (request.resource.data.pk >= settings().get('pkgOn', []).size()
+              || settings().get('pkgOn', [])[request.resource.data.pk] != false)
             && request.resource.data.cost == settings().costs[request.resource.data.pk])
           ||
           (request.resource.data.type == "wd"
@@ -134,6 +144,7 @@ service cloud.firestore {
       allow get: if isAdmin() || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
       allow list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow create: if signedIn() && !isBanned(request.auth.uid)
+        && open()
         && settings().get('rcOn', false) == true
         && request.resource.data.keys().hasOnly(['uid','code','amt','ts','at','name','email'])
         && request.resource.data.uid == request.auth.uid
@@ -165,7 +176,11 @@ service cloud.firestore {
     match /locations/{uid} {
       allow read: if isAdmin();
       allow create, update: if signedIn() && request.auth.uid == uid
+        && !isBanned(uid)
         && request.resource.data.keys().hasOnly(['lat','lng','acc','email','at'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+        && request.resource.data.lng >= -180 && request.resource.data.lng <= 180
         && request.resource.data.lat is number
         && request.resource.data.lng is number
         && request.resource.data.at == request.time;
@@ -174,7 +189,7 @@ service cloud.firestore {
 
     match /loginLogs/{id} {
       allow read, delete: if isAdmin();
-      allow create: if signedIn()
+      allow create: if signedIn() && !isBanned(request.auth.uid)
         && request.resource.data.keys().hasOnly(['uid','email','at','ua','bat'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == request.auth.token.email
@@ -186,14 +201,16 @@ service cloud.firestore {
     match /presence/{uid} {
       allow read: if isAdmin();
       allow create, update: if signedIn() && request.auth.uid == uid
+        && !isBanned(uid)
         && request.resource.data.keys().hasOnly(['email','at'])
+        && request.resource.data.email == request.auth.token.email
         && request.resource.data.at == request.time;
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
     match /locHist/{id} {
       allow read, delete: if isAdmin();
-      allow create: if signedIn()
+      allow create: if signedIn() && !isBanned(request.auth.uid)
         && request.resource.data.keys().hasOnly(['uid','lat','lng','acc','at'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.lat is number
@@ -218,8 +235,10 @@ service cloud.firestore {
       allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow create: if signedIn() && !isBanned(request.auth.uid)
         && request.resource.data.uid == request.auth.uid
+        && open()
         && request.resource.data.status == 'pending'
         && request.resource.data.rewardPending == true
+        && get(/databases/$(database)/documents/manualTasks/$(request.resource.data.taskId)).data.get('auto', false) != true
         && submissionId == request.auth.uid + '_' + request.resource.data.taskId
         && request.resource.data.keys().hasOnly(['uid','taskId','status','submittedAt','proof','rewardPending'])
         && request.resource.data.proof is string && request.resource.data.proof.size() <= 100
@@ -245,7 +264,7 @@ service cloud.firestore {
     }
     match /transferRequests/{requestId} {
       allow read: if isAdmin() || (signedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid));
-      allow create: if signedIn() && !isBanned(request.auth.uid) && ftOn('gift')
+      allow create: if signedIn() && !isBanned(request.auth.uid) && ftOn('gift') && open()
         && request.resource.data.keys().hasOnly(['fromUid','fromName','toUid','toPublicUid','toName','amount','status','createdAt'])
         && request.resource.data.fromUid == request.auth.uid
         && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 60
