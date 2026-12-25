@@ -139,7 +139,7 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
   <script type="module">
 import {setPersistence,browserLocalPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,sendEmailVerification,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
@@ -344,7 +344,7 @@ ${su?pf("ap2","pw2",tx("Confirm password","पासवर्ड फेरि �
 <p class="sw"><a href="#" id="sw">${su?t("has_acc"):t("no_acc")}</a></p></div><p class="tagbig">${esc(BN?.tag??"सजिलै कमाउनुहोस्, विद्यार्थी जीवनमै")}</p>`}
 
 function verifyHTML(){
- return `<div class="card lgc" style="margin-top:14vh;text-align:center"><h2>📩 Verify your email</h2><p class="mu" style="margin:0 0 12px">Enter the 6-digit OTP code sent to<br><b style="color:var(--tx)">${esc(user.email)}</b></p><input id="voc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><div class="otp-row"><button class="btn o" id="voc_send">Send code</button><button class="btn" id="voc_ok">Verify</button></div>${vMsg?`<p class="mu" style="margin:10px 0 0;color:${vMsg.startsWith("✓")?"var(--ok)":"var(--wa)"}">${esc(vMsg)}</p>`:""}<button class="btn o" id="logout" style="margin-top:14px">Log out</button></div>`;
+ return `<div class="card lgc" style="margin-top:14vh;text-align:center"><h2>📩 Verify your email</h2><p class="mu" style="margin:0 0 12px">Open the link we emailed you (check Spam too), then press the button below.<br><b style="color:var(--tx)">${esc(user.email)}</b></p><div class="otp-row"><button class="btn o" id="voc_send">Resend link</button><button class="btn" id="voc_ok">I have verified</button></div>${vMsg?`<p class="mu" style="margin:10px 0 0;color:${vMsg.startsWith("✓")?"var(--ok)":"var(--wa)"}">${esc(vMsg)}</p>`:""}<button class="btn o" id="logout" style="margin-top:14px">Log out</button></div>`;
 }
 
 let making=false;
@@ -361,6 +361,7 @@ function balHTML(){const U=W.wallet=="upi",min=U?S.upiMin:S.minWd,out=reqs.filte
 return `<div class="bal"><div class="bl">${tx("Total balance","जम्मा ब्यालेन्स","कुल बैलेंस")}</div><div class="bn">⭐ ${W.points}</div><div class="bl">≈ ${U?"₹":"Rs "}${Math.floor(W.points/(U?S.upiPtRs:S.ptRs))}</div><div class="bnx">💸 ${tx("Minimum withdrawal","न्यूनतम निकासी","न्यूनतम निकासी")}: ${min} ${t("pts")} (${U?"UPI":"eSewa"})</div><div class="bb"><button id="earnm">${tx("Earn more","थप कमाउनुहोस्","और कमाएँ")}</button>${on("gift")?`<button class="o" data-tab="gift">🎁 ${tx("Gift","गिफ्ट","गिफ्ट")}</button>`:""}${on("wd")?`<button class="o" data-tab="wd">${t("wdt")}</button>`:""}</div></div>
 <div class="sts"><div><i>📈</i><b>+${earned()}</b><span>${tx("Today's earn","आजको कमाइ","आज की कमाई")}</span></div><div><i>🕘</i><b>${out}</b><span>${tx("Withdrawn","निकालिएको","निकाला गया")}</span></div></div>`}
 
+async function sendLink(){try{await sendEmailVerification(user||auth.currentUser);return "✓ Link sent. Check your email"}catch(e){return e.code=="auth/too-many-requests"?"Please wait a few minutes and try again":"Could not send email"}}
 async function sendOtp(email){
   const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"send",email})})).json();
   if(r.err=="limit")return "Too many codes today. Try tomorrow.";
@@ -501,15 +502,13 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a[i
   if(id=="fp"){e.preventDefault();return otpResetBox()}
   if(busy)return;
   try{busy=true;
-  if(id=="voc_send"&&user){vMsg="Sending...";render();vMsg=await sendOtp(user.email);render()}
-  else if(id=="voc_ok"&&user){const code=($("#voc")?.value||"").trim();if(!/^\d{6}$/.test(code)){vMsg="Enter 6-digit code";render();return}
-   const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"verify",email:user.email,code})})).json();
-   if(r.err){vMsg="Wrong or expired code";render()}else{vMsg="";await user.reload();await user.getIdToken(true);render()}}
+  if(id=="voc_send"&&user){vMsg="Sending...";render();vMsg=await sendLink();render()}
+  else if(id=="voc_ok"&&user){await user.reload();if(user.emailVerified){await user.getIdToken(true);vMsg=""}else vMsg="Not verified yet. Open the link first";render()}
   else if(d.tk){await setDoc(doc(db,"taskSubmissions",user.uid+"_"+d.tk),{uid:user.uid,taskId:d.tk,status:"pending",submittedAt:serverTimestamp(),proof:W.tg?"@"+W.tg:(W.name||user.email||""),rewardPending:true});toast(t("pend"))}
   else if(id=="go"){const em=st.em.trim(),pw=st.pw;if(!em||!pw)return toast(t("need"));
    if(mode=="signup"){if(pw!==st.pw2)return toast(tx("Passwords do not match","पासवर्ड मिलेन","पासवर्ड मेल नहीं खाता"));const w=(st.sid||"").trim();if(w&&!okId(st.sm||"esewa",w))return toast(tx("Check wallet number or leave it empty","वालेट नम्बर जाँच्नुहोस् वा खाली छोड्नुहोस्","वॉलेट नंबर जाँचें या खाली छोड़ें"))}
    await setPersistence(auth,mode=="login"&&!remember?browserSessionPersistence:browserLocalPersistence);
-   if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw);vMsg=await sendOtp(em);render()}
+   if(mode=="signup"){await createUserWithEmailAndPassword(auth,em,pw);vMsg=await sendLink();render()}
    else await signInWithEmailAndPassword(auth,em,pw)}
   else if(id=="gg"){try{await signInWithPopup(auth,(p=>(p.setCustomParameters({prompt:"select_account"}),p))(new GoogleAuthProvider()))}catch(x){if(x.code!="auth/popup-closed-by-user"&&x.code!="auth/cancelled-popup-request")toast(errT(x.code))}}
   else if(d.mi!==undefined){const r=await api({action:"start",li:+d.mi});if(r.url)location.href=r.url;else toast(emsg(r.err))}
