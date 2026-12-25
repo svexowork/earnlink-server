@@ -365,7 +365,7 @@ async function sendOtp(email){
   const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"send",email})})).json();
   if(r.err=="limit")return "Too many codes today. Try tomorrow.";
   if(r.err=="setup")return "Email service not set up in Cloudflare.";
-  if(r.err=="mail")return "Could not send email (check EmailJS non-browser API setting).";
+  if(r.err=="mail")return "Could not send email (EmailJS error "+(r.st||"?")+").";
   if(r.err)return "Could not send code.";
   return "✓ 6-digit code sent! Check Inbox & Spam.";
 }
@@ -609,6 +609,8 @@ input,select,textarea{background:rgba(0,0,0,.28);border-color:var(--b);border-ra
 @keyframes lq{from{transform:scale(0);opacity:1}to{transform:scale(2.4);opacity:0}}
 .rv>*{animation:rvl .24s cubic-bezier(.22,1,.36,1) both}
 @keyframes rvl{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+#otp{background:rgba(2,8,6,.88)}
+html body #otp .card{background:#0e1c17!important}
 @media(prefers-reduced-motion:reduce){.lq{display:none}.rv>*{animation:none}}
 </style>
 <script>
