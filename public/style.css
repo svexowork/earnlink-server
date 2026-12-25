@@ -56,3 +56,24 @@ body.lite .card,body.lite #nav,body.lite #adnav,body.lite .au{background-color:r
 body.lite .elm-blur{filter:brightness(.6)}
 body.lite .btn::after,body.lite .lgb,body.lite .lg{animation:none!important}
 @media(prefers-reduced-motion:reduce){.btn::after,.lgb,.lg,#nav svg,#adnav svg{animation:none!important}}
+
+/* ---- liquid glass: message, popup, toast ---- */
+html body #toast,html body #md .mb,html body #wl .wb,html body #ov>*,html body #outq>div,html body #otp .card,.lqg{
+ background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(34,197,94,.14))!important;
+ -webkit-backdrop-filter:blur(16px) saturate(170%)!important;backdrop-filter:blur(16px) saturate(170%)!important;
+ border:1px solid rgba(255,255,255,.28)!important;border-radius:24px!important;color:#fff;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 20px rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.4)!important}
+html body #md,html body #wl,html body #ov,html body #outq,html body #otp{background:rgba(3,10,8,.3)!important;-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
+html body #cdov{background:rgba(3,14,10,.45)!important;-webkit-backdrop-filter:blur(18px) saturate(170%)!important;backdrop-filter:blur(18px) saturate(170%)!important;text-shadow:0 0 24px #22c55e}
+body.elm-mtn #app,body.elm-mtn #nav{visibility:hidden}
+
+/* ---- smooth animation ---- */
+#toast{animation:el-rise .45s cubic-bezier(.22,1.3,.36,1)}
+#md .mb,#ov>*,#outq>div,#otp .card,.lqg,#au{animation:el-pop .45s cubic-bezier(.22,1.3,.36,1)}
+.lqi{animation:el-bob 2.4s ease-in-out infinite}
+@keyframes el-rise{from{opacity:0;translate:0 24px}}
+@keyframes el-pop{from{opacity:0;transform:translateY(18px) scale(.93)}}
+
+/* कमजोर फोन: blur बिना पढिने रंग */
+body.lite #toast,body.lite #md .mb,body.lite #wl .wb,body.lite #ov>*,body.lite #outq>div,body.lite #otp .card,body.lite .lqg{background:rgba(12,34,25,.92)!important}
+@media(prefers-reduced-motion:reduce){#toast,#md .mb,#ov>*,#outq>div,#otp .card,.lqg,#au,.lqi{animation:none!important}}

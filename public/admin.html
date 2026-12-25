@@ -114,8 +114,8 @@ a{color:#86efac}
 <div id="toast"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,writeBatch,runTransaction,query,orderBy,limit,onSnapshot,increment,where,getDocs,serverTimestamp,deleteField,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signOut,signInWithEmailAndPassword,updatePassword,EmailAuthProvider,linkWithCredential,reauthenticateWithCredential,reauthenticateWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,updateDoc,writeBatch,runTransaction,query,orderBy,limit,onSnapshot,increment,where,getDocs,serverTimestamp,deleteField,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
 const ADMIN="ffcrs139@gmail.com";
@@ -181,7 +181,8 @@ function ask(o){return new Promise(res=>{const m=$("#md");
   m.onclick=e=>{if(e.target===m)done(false)};if(v&&!o.area)v.onkeydown=e=>{if(e.key=="Enter")done(v.value);if(e.key=="Escape")done(false)}})}
 
 if(FB.apiKey.startsWith("PASTE")){$("#app").innerHTML='<div class="card"><h2>Setup needed</h2><p class="mu">Paste Firebase config in admin.html.</p></div>';throw new Error("no config")}
-const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(FB,"admin"),auth=getAuth(app),db=getFirestore(app);
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s.trim().toLowerCase())))].map(b=>b.toString(16).padStart(2,"0")).join("");
 let VT="",user=null,OP=new Set(["d:hbg","s:ft"]),RF="all",UF="all",D=null,at="dash",sub={reqs:"wd",users:"list",promo:"codes"},cq="",CL=[],RQ=[],CD=[],RD=[],RC={pts:"50",max:"1",dur:"24",unit:"h",custom:"",cnt:"1"},U=[],MG={},S={...DEF},SK=[],DL=[],gotS=false,gotK=false,dlInit=false,unsubs=[],busy=false,dirty=false,msg="",BD={},GF=[],LG={},TK=[],TSB=[],TF0={id:"",title:"",url:"",btn:"Follow",pts:"20",icon:"",auto:"1"},TF={...TF0},LBG={},HBG={},PR=[],LOCS={},ANIM=false,BNR={},BNF=null,BNT=null,BTG=null;
 
 const site=()=>{let t=String((D&&D.siteUrl)||S.siteUrl||DEFSITE).trim();return t.endsWith("/")?t:t+"/"};
@@ -210,6 +211,8 @@ async function autoApprove(){if(!user||!S.autoApprove||aab)return;
  catch(e){toast("Auto-approve error: "+(e.code||e.message))}finally{aab=false}}
 
 const readTs=s=>s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return {id:d.id,...x,t:x.at?x.at.toMillis():0}});
+try{const c=localStorage.getItem("el_logo");if(c)setLogos({logo:c})}catch(e){}
+getDoc(doc(db,"settings","badges")).then(s=>{setLogos(s.data()||{});try{if(window.BIMG.logo)localStorage.setItem("el_logo",window.BIMG.logo)}catch(e){}const i=document.querySelector("#au img");if(i&&window.BIMG.logo)i.src=LOGO}).catch(()=>{});
 onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];gotS=gotK=dlInit=false;D=null;
   if(u&&(u.email||"").toLowerCase()!==ADMIN.toLowerCase()){signOut(auth);msg="This account is not admin.";user=null;return draw()}
   user=u;if(!u){at="dash";sub={reqs:"wd",users:"list",promo:"codes"};OP=new Set(["d:hbg","s:ft"])}if(u){msg="";welcome();const er=e=>toast("Error: "+e.code);
@@ -469,7 +472,9 @@ function setHTML(){
   <label>Telegram username</label><input data-s="tg" value="${esc(D.tg)}" placeholder="@username" autocapitalize="none">
   <label>Telegram channel link</label><input data-s="chLink" inputmode="url" value="${esc(D.chLink)}" placeholder="https://t.me/..." autocapitalize="none">`;
 
- return acc("s:ft","set","Features ON / OFF","Enable or disable app sections",ftB)
+ const pwB=`<label>नयाँ username (खाली = नबदल्ने; सुरुमा "admin")</label><input id="pwn" autocomplete="off" autocapitalize="none" maxlength="30"><label>पुरानो password (पहिलो पटक वा बिर्से खाली छोड्ने)</label><input id="pwc" type="password" autocomplete="current-password"><label>नयाँ password</label><input id="pwp" type="password" autocomplete="new-password"><label>नयाँ password फेरि</label><input id="pwa" type="password" autocomplete="new-password"><button class="btn w g" id="pwsave">Login save गर्ने</button>`;
+ return acc("s:pw","shield","Admin Username र Password","Login बदल्ने",pwB)
+  +acc("s:ft","set","Features ON / OFF","Enable or disable app sections",ftB)
   +acc("s:links","link","Missions & Link Rules",`${DL.length} missions • ${esc(D.claimPts)} pts/link`,linksB)
   +acc("s:eco","wallet","Withdraw, Tax & Packages",`eSewa min ${esc(D.minWd)} • ${onN} packages ON`,ecoB)
   +acc("s:prime","shield","Prime Levels","Thresholds & per-link bonuses",primeB)
@@ -495,7 +500,9 @@ let NT=null;
 function draw(force){
  const app_=$("#app"),nav=$("#adnav");
  app_.style.paddingLeft=user?"":"0";
- if(!user){nav.style.display="none";app_.innerHTML=`<div class="card" style="text-align:center;margin-top:18vh"><img class="lgb" src="${LOGO}" alt=""><h2 style="justify-content:center">EarnLink Admin</h2>${msg?`<p class="mu">${esc(msg)}</p>`:""}<button class="btn w" id="login">Sign in with Google</button></div>`;return}
+ if(!user){nav.style.display="none";
+  if(!$("#au"))app_.innerHTML=`<form class="card" id="au" style="text-align:center;margin-top:12vh"><img class="lgb" src="${LOGO===LOGO0?"/logo.png":LOGO}" alt="" width="96" height="96" style="border-radius:50%;object-fit:cover"><h2 style="justify-content:center">EarnLink Admin</h2><p class="mu" id="aum"></p><input id="aun" placeholder="Username" autocomplete="username" autocapitalize="none" required><input id="aup" type="password" placeholder="Password" autocomplete="current-password" required><label style="display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 10px"><input type="checkbox" style="width:auto;margin:0" onchange="aup.type=this.checked?'text':'password'"> Password देखाउने</label><button class="btn w" id="aul">Login</button><p class="mu">पहिलो पटक वा password बिर्सनुभयो?</p><button type="button" class="btn w o" id="login">Sign in with Google</button></form>`;
+  $("#aum").textContent=msg||"";return}
  const a=document.activeElement;
  if(!force&&a&&app_.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
  app_.innerHTML=`<div class="top"><div class="brand"><img class="lg" src="${LOGO}" alt=""><h1>EarnLink Admin</h1></div><button class="pill" data-out>${ic("out",14)} Logout</button></div>${PAGES[at]()}`;
@@ -555,9 +562,35 @@ async function saveTask(){
  await run(async()=>{if(TF.id)await updateDoc(doc(db,"manualTasks",TF.id),d);else await addDoc(collection(db,"manualTasks"),{...d,active:true,at:Date.now()});TF={...TF0}},"Task saved");draw(1);
 }
 
+document.addEventListener("submit",async e=>{
+ if(e.target.id!="au")return;e.preventDefault();
+ const say=t=>{const m=$("#aum");if(m)m.textContent=t},n=$("#aun").value,p=$("#aup").value,btn=$("#aul");btn.disabled=true;say("Login हुँदैछ…");
+ try{const want=(await getDoc(doc(db,"settings","admin"))).data()?.u||await sha("admin");
+  if(n.trim().toLowerCase()!==ADMIN&&await sha(n)!==want)say("Username वा password मिलेन");
+  else{await signInWithEmailAndPassword(auth,ADMIN,p);msg=""}}
+ catch(x){say(x.code=="auth/too-many-requests"?"धेरै पटक गलत भयो, केही बेरपछि प्रयास गर्नुहोस्":x.code=="auth/network-request-failed"?"Internet जाँच्नुहोस्":"Username वा password मिलेन")}
+ btn.disabled=false});
+async function saveLogin(){
+ const u=auth.currentUser,name=$("#pwn").value.trim(),cur=$("#pwc").value,nw=$("#pwp").value,again=$("#pwa").value;
+ if(!name&&!nw)return toast("Username वा नयाँ password लेख्नुहोस्");
+ if(name&&!/^[A-Za-z0-9_.]{3,30}$/.test(name))return toast("Username: 3–30 अक्षर/अंक, space नराख्ने");
+ if(nw&&nw.length<8)return toast("Password कम्तीमा 8 अक्षर");
+ if(nw!==again)return toast("दुईवटा password मिलेन");
+ try{
+  if(nw){const has=u.providerData.some(p=>p.providerId=="password");
+   if(has&&cur)await reauthenticateWithCredential(u,EmailAuthProvider.credential(ADMIN,cur));
+   else await reauthenticateWithPopup(u,new GoogleAuthProvider());
+   if(has)await updatePassword(u,nw);else await linkWithCredential(u,EmailAuthProvider.credential(ADMIN,nw));
+   await u.reload()}
+  if(name)await setDoc(doc(db,"settings","admin"),{u:await sha(name)});
+  ["#pwn","#pwc","#pwp","#pwa"].forEach(i=>{const x=$(i);if(x)x.value=""});toast("✓ Login जानकारी save भयो")
+ }catch(x){toast(x.code=="auth/invalid-credential"||x.code=="auth/wrong-password"?"पुरानो password मिलेन":"Error: "+(x.code||x.message))}
+}
+
 document.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b||b.closest("#md"))return;
  const x=b.dataset,id=b.id,has=k=>x[k]!==undefined;
+ if(id=="pwsave")return saveLogin();
  if(id=="login")return run(()=>signInWithPopup(auth,new GoogleAuthProvider()));
  if(has("out"))return (await sure("Logout?",""))&&signOut(auth);
  if(has("nav")){at=x.nav;draw(1);return scrollTo(0,0)}

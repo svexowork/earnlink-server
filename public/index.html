@@ -375,7 +375,10 @@ function otpResetBox(){$("#otp")?.remove();const o=document.createElement("div")
  document.body.append(o);const e=o.querySelector("#oe");e.value=st.em||"";
  o.onclick=async ev=>{const id=ev.target.id,say=t=>o.querySelector("#om").textContent=t;if(id=="ox")return o.remove();if(id!="os")return;
   const em=e.value.trim();if(!em)return say("Enter your email");
-  ev.target.disabled=true;try{await sendPasswordResetEmail(auth,em);say("✓ If this email has an account, a link was sent. Check Spam too.")}
+  ev.target.disabled=true;say("Sending...");try{
+   const r=await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"link",email:em})}).then(x=>x.json()).catch(()=>({err:"server"}));
+   if(r.err=="limit"){say("Too many requests today. Try tomorrow.");ev.target.disabled=false;return}
+   if(!r.ok)await sendPasswordResetEmail(auth,em);say("✓ If this email has an account, a link was sent. Check Spam too.")}
   catch(x){say(x.code=="auth/invalid-email"?"Invalid email":x.code=="auth/too-many-requests"?"Please wait a few minutes":"Could not send, try again")}ev.target.disabled=false}}
 
 const needV=u=>!!u&&!u.emailVerified&&u.providerData.some(p=>p.providerId=="password")&&Date.parse(u.metadata.creationTime)>=Date.parse("2026-12-24T20:00:00Z");

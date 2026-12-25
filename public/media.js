@@ -1,7 +1,7 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const db=getFirestore(getApp()),auth=getAuth(getApp()),ref=doc(db,"settings","media");
+const app=getApp(document.getElementById("adnav")?"admin":undefined),db=getFirestore(app),auth=getAuth(app),ref=doc(db,"settings","media");
 const ADMIN="ffcrs139@gmail.com",isAdminPage=!!document.getElementById("adnav"),MAX=8e6,CH=900000;
 const SLOTS={login:"ग्राहक Login page",home:"ग्राहक Home page",alogin:"Admin Login page",admin:"Admin Panel"};
 let C={},user=null,cur="",quiet=false,seq=0,loaded=false;
@@ -78,9 +78,10 @@ const glass=()=>{const g=C[isAdminPage?"glassAdmin":"glassWeb"];if(!g){gs.textCo
  gs.textContent=`html body .card,html body .kpi,html body #adnav,html body #nav,html body .au,html body .bal,html body .sts>div,html body .mb,html body .savebar{backdrop-filter:blur(${b}px)!important;-webkit-backdrop-filter:blur(${b}px)!important;background-color:rgba(10,18,16,${o})!important;background-image:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.01))!important}`};
 const paint=()=>{document.documentElement.style.setProperty("--acc",C.accent||"#facc15");glass();tag();maint()};
 function maint(){
- if(isAdminPage)return;const on=C.maint?.on&&user?.email?.toLowerCase()!=ADMIN;let o=document.getElementById("elm-mt");
+ if(isAdminPage)return;const on=!location.pathname.startsWith("/reset")&&C.maint?.on&&user?.email?.toLowerCase()!=ADMIN;let o=document.getElementById("elm-mt");
+ document.body.classList.toggle("elm-mtn",!!on);
  if(!on){o?.remove();return}
- if(!o){o=document.createElement("div");o.id="elm-mt";o.style.cssText="position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center;background:#06100c;color:#fff;font:16px system-ui";o.innerHTML='<div style="font-size:54px">🛠️</div><h2 style="margin:0">Under Maintenance</h2><p style="max-width:320px;color:#cbd5d1"></p>';document.body.append(o)}
+ if(!o){o=document.createElement("div");o.id="elm-mt";o.style.cssText="position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#fff;font:16px system-ui";o.innerHTML='<div class="lqg" style="padding:30px 24px;max-width:340px"><div class="lqi" style="font-size:54px">🛠️</div><h2 style="margin:8px 0">Under Maintenance</h2><p style="color:#e2e8f0;margin:0"></p></div>';document.body.append(o)}
  o.querySelector("p").textContent=C.maint.text||"We are working on an update. Please come back soon.";quiet=true;audio.pause();
 }
 let booted=false,seen;

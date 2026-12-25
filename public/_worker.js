@@ -25,7 +25,7 @@ async function otp(req,env){
  if(req.method!=="POST")return out({err:"bad"},405);
  if(!env.EMAILJS_SERVICE_ID||!env.EMAILJS_TEMPLATE_ID||!env.EMAILJS_PUBLIC_KEY||!env.EMAILJS_PRIVATE_KEY)return out({err:"setup"});
  const {action,email,code,password}=await req.json().catch(()=>({}))||{},em=String(email||"").trim().toLowerCase();
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||em==="ffcrs139@gmail.com"||!["send","verify","reset"].includes(action))return out({err:"bad"});
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||em==="ffcrs139@gmail.com"||!["send","verify","reset","link"].includes(action))return out({err:"bad"});
  const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT),auth="Bearer "+await token(sa);
  const root=`projects/${sa.project_id}/databases/(default)/documents`,fs="https://firestore.googleapis.com/v1/";
  const api=async(u,body,method="POST")=>{const r=await fetch(u,{method,headers:{authorization:auth,"content-type":"application/json"},body:body&&JSON.stringify(body)});if(r.status===404)return null;const j=await r.json();if(!r.ok)throw new Error(JSON.stringify(j));return j};
@@ -33,6 +33,19 @@ async function otp(req,env){
  const id=await sha(em),name=`${root}/otp/${id}`,idp=`https://identitytoolkit.googleapis.com/v1/projects/${sa.project_id}/accounts:`;
  const bump=async(doc,field)=>Number((await api(fs+root+":commit",{writes:[{transform:{document:doc,fieldTransforms:[{fieldPath:field,increment:{integerValue:"1"}}]}}]})).writeResults[0].transformResults[0].integerValue);
  const user=(await api(idp+"lookup",{email:[em]}))?.users?.[0];
+ // logo सहितको password reset email
+ if(action==="link"){
+  if(!env.EMAILJS_RESET_TEMPLATE_ID)return out({err:"setup"});
+  if(!user)return out({ok:1});
+  const today=Math.floor(Date.now()/86400000),ip=await sha(req.headers.get("cf-connecting-ip")||"x");
+  if(await bump(`${root}/otpn/ip_${ip}_${today}`,"n")>10||await bump(`${root}/otpn/link_${id}_${today}`,"n")>3)return out({err:"limit"});
+  const g=await api(idp+"sendOobCode",{requestType:"PASSWORD_RESET",email:em,returnOobLink:true});
+  const oob=new URL(g.oobLink).searchParams.get("oobCode"),origin=new URL(req.url).origin;
+  const link=`${origin}/reset?mode=resetPassword&oobCode=${encodeURIComponent(oob)}`;
+  const m=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({service_id:env.EMAILJS_SERVICE_ID,template_id:env.EMAILJS_RESET_TEMPLATE_ID,user_id:env.EMAILJS_PUBLIC_KEY,accessToken:env.EMAILJS_PRIVATE_KEY,template_params:{email:em,to_email:em,user_email:em,link,logo:origin+"/logo.png"}})});
+  if(!m.ok){console.error("emailjs",m.status,await m.text());return out({err:"mail"})}
+  return out({ok:1});
+ }
  if(action==="send"){
   if(!user)return out({ok:1});
   const old=await api(fs+name,null,"GET"),od=old&&obj(old.fields);
