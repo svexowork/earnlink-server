@@ -139,7 +139,7 @@ body.haslbg .lgc{background:#06170d40;backdrop-filter:blur(7px) saturate(160%);-
   <script type="module">
 import {setPersistence,browserLocalPersistence,browserSessionPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,sendEmailVerification,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile,sendEmailVerification,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {runTransaction,getFirestore,collection,doc,setDoc,getDoc,updateDoc,serverTimestamp,query,where,onSnapshot,writeBatch,increment} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const FB={apiKey:"AIzaSyCkUr8jz6dT13Uu_vA38b3nJMTLzniOMdg",authDomain:"earnlink-nepal.firebaseapp.com",projectId:"earnlink-nepal",storageBucket:"earnlink-nepal.firebasestorage.app",messagingSenderId:"1098264530361",appId:"1:1098264530361:web:7e4ebd4b9c593306d6ba68"};
@@ -371,16 +371,12 @@ async function sendOtp(email){
   return "✓ 6-digit code sent! Check Inbox & Spam.";
 }
 function otpResetBox(){$("#otp")?.remove();const o=document.createElement("div");o.id="otp";
- o.innerHTML=`<div class="card lgc"><h2>Reset password</h2><input id="oe" type="email" placeholder="Email"><button class="btn o" id="os">Send 6-digit code</button><input id="oc" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><input id="op" type="password" placeholder="New password (min 6)"><input id="oq" type="password" placeholder="New password again"><button class="btn" id="ok2">Save new password</button><p class="mu" id="om"></p><button class="btn o" id="ox">Close</button></div>`;
+ o.innerHTML=`<div class="card lgc"><h2>Reset password</h2><input id="oe" type="email" placeholder="Email"><button class="btn" id="os">Send reset link</button><p class="mu" id="om"></p><button class="btn o" id="ox">Close</button></div>`;
  document.body.append(o);const e=o.querySelector("#oe");e.value=st.em||"";
- o.onclick=async ev=>{const id=ev.target.id,q=s=>o.querySelector(s),say=t=>q("#om").textContent=t;if(id=="ox")return o.remove();if(id!="os"&&id!="ok2")return;
-  if(id=="ok2"&&q("#op").value!==q("#oq").value)return say("The two passwords do not match");
-  ev.target.disabled=true;try{
-   if(id=="os"){say(await sendOtp(e.value.trim()))}
-   else{const r=await(await fetch("/api/code",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"reset",email:e.value.trim(),code:q("#oc").value.trim(),password:q("#op").value})})).json();
-    if(r.err)say({code:"Wrong or expired code",pw:"Password needs 6+ characters"}[r.err]||"Could not reset password");
-    else{o.remove();toast("✓ Password changed! Log in now.")}}
-  }catch(x){say("Network error, try again.")}ev.target.disabled=false}}
+ o.onclick=async ev=>{const id=ev.target.id,say=t=>o.querySelector("#om").textContent=t;if(id=="ox")return o.remove();if(id!="os")return;
+  const em=e.value.trim();if(!em)return say("Enter your email");
+  ev.target.disabled=true;try{await sendPasswordResetEmail(auth,em);say("✓ If this email has an account, a link was sent. Check Spam too.")}
+  catch(x){say(x.code=="auth/invalid-email"?"Invalid email":x.code=="auth/too-many-requests"?"Please wait a few minutes":"Could not send, try again")}ev.target.disabled=false}}
 
 const needV=u=>!!u&&!u.emailVerified&&u.providerData.some(p=>p.providerId=="password")&&Date.parse(u.metadata.creationTime)>=Date.parse("2026-12-24T20:00:00Z");
 function lbg(show){let el=$("#lbg");if(!el){el=document.createElement("div");el.id="lbg";document.body.prepend(el)}
