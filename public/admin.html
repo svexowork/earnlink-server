@@ -473,13 +473,21 @@ function setHTML(){
   +acc("s:eco","wallet","Withdraw, Tax & Packages",`eSewa min ${esc(D.minWd)} • ${onN} packages ON`,ecoB)
   +acc("s:prime","shield","Prime Levels","Thresholds & per-link bonuses",primeB)
   +acc("s:notice","bell","Notice & Support Contact",S.notice?"Notice live":"No notice",noticeB)
-  +[["login","users","Customer Login page","Music, video, photo र रंग"],["home","home","Customer Home page","Music, video, photo"],["alogin","shield","Admin Login page","Music, video, photo"],["admin","set","Admin Home page","Music, video, photo"],["glass","design","Liquid glass","कम वा धेरै"]].map(([k,i,t,d])=>acc("s:m-"+k,i,t,d,`<div data-elm="${k}"></div>`)).join("")
   +`<div class="savebar"><button class="btn w" id="ss">Save all settings</button></div>`;
 }
 
 IC.photo='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>';
+function designTabs(){
+ const s=sub.design||"glass",t=document.createElement("template");t.innerHTML=designHTML();
+ const old=(...keys)=>keys.map(k=>t.content.querySelector(`[data-tg="${k}"]`)?.parentElement.outerHTML||"").join("");
+ const mine=(k,i,n,d)=>acc("d:m-"+k,i,n,d,`<div data-elm="${k}"></div>`);
+ const tabs=`<div class="subtabs">${[["glass","design","Glass"],["bg","photo","Background"],["brand","tag","Banner र Logo"]].map(([k,i,n])=>`<button data-sub="design:${k}" class="${s==k?"on":""}">${ic(i,14)} ${n}</button>`).join("")}</div>`;
+ if(s=="glass")return tabs+mine("glassWeb","users","Customer web को Glass","धमिलो र गाढापन")+mine("glassAdmin","shield","Admin panel को Glass","धमिलो र गाढापन");
+ if(s=="brand")return tabs+old("d:ban","d:logo");
+ return tabs+mine("login","users","Customer Login page","Background, music, रंग")+mine("home","home","Customer Home page","Background र music")+mine("alogin","shield","Admin Login page","Background र music")+mine("admin","set","Admin Home page","Background र music")+old("d:hbg","d:lbg","d:anim");
+}
 const NAV=[["dash","home","Home"],["reqs","queue","Queue"],["users","users","Users"],["promo","promo","Promo"],["design","design","Design"],["set","set","Settings"]];
-const PAGES={dash:dashHTML,reqs:queueHTML,users:usersHTML,promo:promoHTML,design:designHTML,set:setHTML};
+const PAGES={dash:dashHTML,reqs:queueHTML,users:usersHTML,promo:promoHTML,design:designTabs,set:setHTML};
 let NT=null;
 function draw(force){
  const app_=$("#app"),nav=$("#adnav");

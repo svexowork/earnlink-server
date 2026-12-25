@@ -71,7 +71,9 @@ setInterval(()=>{const n=slot();if(n!=cur){cur=n;apply()}},600);
 const ts=document.createElement("style");document.head.append(ts);
 const tag=()=>{const c=C.tagColor;ts.textContent=c?`.tagbig{color:color-mix(in srgb,${c} 30%,#fff)!important;-webkit-text-fill-color:color-mix(in srgb,${c} 30%,#fff)!important;background:none!important;text-shadow:0 0 8px ${c},0 0 20px ${c},0 0 36px ${c},0 1px 3px #000!important}`:""};
 const gs=document.createElement("style");document.head.append(gs);
-const glass=()=>{const g=C.glass;gs.textContent=g==null?"":`.card,.kpi,#adnav,#nav,.au,.mb,.savebar{backdrop-filter:blur(${g*.35}px) saturate(${100+g}%)!important;-webkit-backdrop-filter:blur(${g*.35}px) saturate(${100+g}%)!important;background-color:rgba(10,22,17,${(100-g)*.009})!important${g?"":";background-image:none!important"}}`};
+const glass=()=>{const g=C[isAdminPage?"glassAdmin":"glassWeb"];if(!g){gs.textContent="";return}
+ const b=(g.blur??30)*.24,o=(g.dark??35)*.009;
+ gs.textContent=`html body .card,html body .kpi,html body #adnav,html body #nav,html body .au,html body .mb,html body .savebar{backdrop-filter:blur(${b}px)!important;-webkit-backdrop-filter:blur(${b}px)!important;background-color:rgba(10,18,16,${o})!important;background-image:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.01))!important}`};
 onSnapshot(ref,d=>{C=d.data()||{};loaded=true;glass();tag();document.documentElement.style.setProperty("--acc",C.accent||"#facc15");cur=slot();apply()},()=>{});
 
 /* ---------- admin controls ---------- */
@@ -91,7 +93,7 @@ const swatches=(key,val)=>COLORS.map(c=>`<button data-mc="${key}:${c}" style="ba
 const range=(k,v,label)=>`<label>${label}: <b>${v}</b></label><input type="range" data-mv="${k}" min="0" max="100" value="${v}" style="width:100%">`;
 const hosts={};
 function body(k){
- if(k=="glass")return range("glass",C.glass??60,"Liquid glass (0 = बन्द)");
+ if(k.startsWith("glass")){const g=C[k]||{};return range(k+".blur",g.blur??30,"धमिलो (blur), 0 = सफा")+range(k+".dark",g.dark??35,"गाढापन, 0 = पारदर्शी")}
  const s=C[k]||{},has=x=>x?"राखिएको ✓":"खाली";
  const file=(f,n,a)=>`<p><b>${n}</b>: ${has(s[f])}</p><input type="file" data-mf="${f}" accept="${a}"><input type="text" data-mu="${f}" placeholder="वा URL" style="width:100%"><button class="btn s g" data-ms="${f}">URL राख्ने</button> <button class="btn s r" data-mr="${f}">हटाउने</button>`;
  return (k=="login"?`<p><b>Login page को रंग</b></p>${swatches("accent",C.accent||"#facc15")}<p><b>तलको लेखाइको चमक रंग</b></p>${swatches("tagColor",C.tagColor)}`:"")
@@ -112,7 +114,7 @@ function wire(el,k){
  el.oninput=e=>{const t=e.target;if(t.dataset.mv)t.previousElementSibling.querySelector("b").textContent=t.value};
  el.onchange=safe(async e=>{const t=e.target,d=t.dataset;
   if(d.mk){await save({[d.mk]:t.value});return redo()}
-  if(d.mv)return save(d.mv=="glass"?{glass:+t.value}:{[k]:{[d.mv]:+t.value}});
+  if(d.mv){const [g,x]=d.mv.split(".");return save(x?{[g]:{[x]:+t.value}}:{[k]:{[g]:+t.value}})}
   if(d.mb)return save({[k]:{sound:t.checked}});
   if("mfit" in d)return save({[k]:{fit:t.checked?"cover":"contain"}});
   const f=t.files?.[0];if(!f||!d.mf)return;
